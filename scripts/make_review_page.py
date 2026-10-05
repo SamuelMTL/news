@@ -13,6 +13,7 @@ from news.db import connect
 
 MODEL = os.environ.get("NEWS_JUDGE_MODEL", "qwen2.5:7b")
 TAG = os.environ.get("REVIEW_TAG", "")  # sufixo p/ não colidir com a rodada anterior
+MIN_COS_ALL = float(os.environ.get("MIN_COS_ALL", "2"))  # rejeitados com cos >= isto entram todos
 N_REJEITADOS = int(os.environ.get("N_REJEITADOS", "40"))
 rng = random.Random(7)
 conn = connect()
@@ -28,8 +29,10 @@ rows = conn.execute("""SELECT j.*, a.title ta, a.lede la, a.url_original ua, a.p
 rows = [r for r in rows if f'{r["article_a"]}-{r["article_b"]}' not in done]
 yes = [r for r in rows if r["same_fact"]]
 no = [r for r in rows if not r["same_fact"]]
-rng.shuffle(no)
-chosen = yes + no[:N_REJEITADOS]
+top = [r for r in no if r["cosine"] >= MIN_COS_ALL]
+rest = [r for r in no if r["cosine"] < MIN_COS_ALL]
+rng.shuffle(rest)
+chosen = yes + top + rest[:N_REJEITADOS]
 rng.shuffle(chosen)
 
 def art(n, t, l, u, d):
@@ -47,4 +50,4 @@ html = (open("scripts/rotular_template.html", encoding="utf-8").read()
         .replace("__PAIRS__", json.dumps(pairs, ensure_ascii=False))
         .replace("__STORE__", f"news-revisao-v1{TAG}").replace("__OUT__", f"revisao_juiz_rotulado{TAG}.csv"))
 open(f"data/revisar{TAG}.html", "w", encoding="utf-8").write(html)
-print(f"{len(yes)} aprovados + {min(N_REJEITADOS, len(no))} rejeitados (de {len(no)}) = {len(pairs)} pares -> data/revisar{TAG}.html")
+print(f"{len(yes)} aprovados + {len(top)} rejeitados cos>={MIN_COS_ALL} (todos) + {min(N_REJEITADOS, len(rest))} sorteados de {len(rest)} = {len(pairs)} pares -> data/revisar{TAG}.html")
