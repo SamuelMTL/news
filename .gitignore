@@ -5,3 +5,4 @@ __pycache__/
 .env
 data/rotular.html
 data/revisar.html
+data/revisar_*.html

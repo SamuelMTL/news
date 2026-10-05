@@ -98,5 +98,5 @@ CREATE TABLE pair_judgement (
   reason      TEXT,
   model       TEXT NOT NULL,
   judged_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (article_a, article_b)
+  PRIMARY KEY (article_a, article_b, model)
 );
