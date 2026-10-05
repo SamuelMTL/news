@@ -48,7 +48,8 @@ CREATE TABLE article (
   title               TEXT NOT NULL,
   lede                TEXT,
   body                TEXT,
-  body_status         TEXT NOT NULL DEFAULT 'pending', -- pending | full | partial | paywalled | failed
+  body_status         TEXT NOT NULL DEFAULT 'pending', -- pending | full | partial | failed (completude do texto)
+  paywall_declared    BOOLEAN NOT NULL DEFAULT FALSE,  -- editor declara paywall (JSON-LD); não implica corpo truncado
   authors             TEXT[],
   published_at        TIMESTAMPTZ,
   published_inferred  BOOLEAN NOT NULL DEFAULT FALSE,  -- §6.1 item 0.6

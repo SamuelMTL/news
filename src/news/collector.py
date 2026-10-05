@@ -7,11 +7,30 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from psycopg.types.json import Jsonb
 
+from urllib.parse import urlsplit
+
 from .feed import parse_feed
+from .normalize import canonicalize_url
 
 USER_AGENT = "news-aggregator/0.1 (+https://github.com/SamuelMTL/news; contato: samuel.mtl11@gmail.com)"
 MAX_BACKOFF_MINUTES = 24 * 60
 CONCURRENCY = 10
+SHORTENERS = {"bbc.in", "bit.ly", "t.co", "ow.ly", "tinyurl.com", "glo.bo", "is.gd", "buff.ly"}
+
+
+async def resolve_shorteners(client: httpx.AsyncClient, entries, url_rules: dict) -> None:
+    """Resolve links curtos (1 salto, sem seguir) e recanoniza; falha mantém o original."""
+    for e in entries:
+        if urlsplit(e.url_canonical).netloc.lower() not in SHORTENERS:
+            continue
+        try:
+            r = await client.head(e.url_original, follow_redirects=False)
+            target = r.headers.get("location")
+        except httpx.HTTPError:
+            continue
+        if r.is_redirect and target:
+            e.url_original = target
+            e.url_canonical = canonicalize_url(target, url_rules)
 
 
 def next_interval(base_minutes: int, failures: int) -> int:
@@ -59,6 +78,7 @@ async def _poll(client: httpx.AsyncClient, sem, conn, src) -> None:
         else:
             resp.raise_for_status()
             entries = parse_feed(resp.content, src["field_map"], src["url_rules"])
+            await resolve_shorteners(client, entries, src["url_rules"])
             seen = len(entries)
             new = _insert_entries(conn, src["id"], entries)
             ttl = next((e.ttl_minutes for e in entries if e.ttl_minutes), None)

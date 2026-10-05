@@ -60,7 +60,56 @@ def test_backoff_is_exponential_and_capped():
 
 def test_classify():
     from news.extract import classify
-    assert classify(None, None, 0) == "failed"
-    assert classify("x" * 100, None, 0) == "partial"
-    assert classify("x" * 1000, 2000, 5) == "full"
-    assert classify("x" * 300, 2000, 50) == "paywalled"
+    assert classify(None) == "failed"
+    assert classify("x" * 100) == "partial"
+    assert classify("x" * 500) == "full"  # nota curta legítima não é parcial
+
+
+def _ld(body):
+    return '<script type="application/ld+json">' + body + '</script>'
+
+
+def test_paywall_declared_reads_article_node_only():
+    from news.extract import paywall_declared
+    assert paywall_declared(_ld('{"@type":"NewsArticle","isAccessibleForFree":false}'))
+    assert paywall_declared(_ld('{"@graph":[{"@type":"WebSite"},{"@type":["Article"],"isAccessibleForFree":"False"}]}'))
+    assert not paywall_declared(_ld('{"@type":"NewsArticle","isAccessibleForFree":"True"}'))
+    # `false` solto em nó que não é o artigo não conta (caso CartaCapital)
+    assert not paywall_declared(_ld('{"@graph":[{"@type":"NewsArticle","isAccessibleForFree":"True"},'
+                                    '{"@type":"Product","isAccessibleForFree":false}]}'))
+    # nós contraditórios (True e false) = ambíguo, não declara
+    assert not paywall_declared(_ld('{"@graph":[{"@type":"NewsArticle","isAccessibleForFree":"True"},'
+                                    '{"@type":"NewsArticle","isAccessibleForFree":"false"}]}'))
+    assert not paywall_declared("<html>sem json-ld</html>")
+
+
+def test_next_data_fallback():
+    from news.extract import body_from_next_data
+    html = ('<html><script id="__NEXT_DATA__" type="application/json">'
+            '{"props":{"pageProps":{"post":{"content":"<p>' + "Texto do artigo. " * 30 + '</p>"}}}}'
+            '</script></html>')
+    assert "Texto do artigo" in body_from_next_data(html)
+    assert body_from_next_data("<html></html>") is None
+
+
+def test_shortener_resolved_and_recanonicalized():
+    import asyncio
+
+    import httpx
+
+    from news.collector import resolve_shorteners
+    from news.feed import Entry
+
+    def handler(req):
+        return httpx.Response(301, headers={"location": "https://www.bbc.co.uk/portuguese/articles/c1?at_medium=RSS"})
+
+    rules = {"host_map": {"bbc.co.uk": "bbc.com"}, "strip_params": ["at_medium"]}
+    e = Entry("https://bbc.in/abc", "https://bbc.in/abc", "t", "", NOW, False, [])
+    ok = Entry("https://a.com/x", "https://a.com/x", "t", "", NOW, False, [])
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+            await resolve_shorteners(c, [e, ok], rules)
+    asyncio.run(run())
+    assert e.url_canonical == "https://www.bbc.com/portuguese/articles/c1"
+    assert ok.url_canonical == "https://a.com/x"
