@@ -11,6 +11,7 @@ from psycopg.types.json import Jsonb
 
 from .collector import collect_once
 from .db import connect
+from .embed import embed_pending
 from .extract import extract_pending
 
 SOURCES_FILE = Path(__file__).resolve().parents[2] / "sources.yaml"
@@ -45,7 +46,7 @@ def stats(conn) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "run", "stats"])
     args = ap.parse_args()
     conn = connect()
     if args.cmd == "seed":
@@ -54,6 +55,8 @@ def main() -> None:
         print(f"{asyncio.run(collect_once(conn))} fontes consultadas")
     elif args.cmd == "extract":
         print(f"{extract_pending(conn)} artigos extraídos")
+    elif args.cmd == "embed":
+        print(f"{embed_pending(conn)} artigos com embedding")
     elif args.cmd == "stats":
         stats(conn)
     else:  # run: loop simples; estágios independentes, a fila é o banco (§2)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -95,4 +96,7 @@ def strip_html(raw: Optional[str]) -> str:
     p = _Text()
     p.feed(raw)
     p.close()
-    return " ".join(html.unescape("".join(p.out)).split())
+    text = "".join(p.out)
+    # HTMLParser ignora tags com nome inválido (ex.: <_cdata> do Nexo): varre o resto
+    text = re.sub(r"<[^>]*>", " ", text)
+    return " ".join(html.unescape(text).split())

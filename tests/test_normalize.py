@@ -45,3 +45,8 @@ def test_unwrap_folha_redirector():
     rules = {"unwrap_after": "rss091/*"}
     assert canonicalize_url(u, rules) == "https://www1.folha.uol.com.br/mercado/2026/10/a.shtml"
     assert canonicalize_url("https://x.com/a", rules) == "https://x.com/a"
+
+
+def test_strip_html_odd_tags_from_feedparser():
+    raw = '<_cdata><p>Onde votar?</p> <media:content url="https://x/y.jpg" medium="image"/></_cdata>'
+    assert strip_html(raw) == "Onde votar?"

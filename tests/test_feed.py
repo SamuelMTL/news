@@ -113,3 +113,10 @@ def test_shortener_resolved_and_recanonicalized():
     asyncio.run(run())
     assert e.url_canonical == "https://www.bbc.com/portuguese/articles/c1"
     assert ok.url_canonical == "https://a.com/x"
+
+
+def test_embed_text_and_vector_format():
+    from news.embed import article_text, to_pgvector
+    assert article_text(" Título ", " Chamada ") == "passage: Título. Chamada"
+    assert article_text("Só título", "") == "passage: Só título"
+    assert to_pgvector([0.5, -1.0]) == "[0.500000,-1.000000]"
