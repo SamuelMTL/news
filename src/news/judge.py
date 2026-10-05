@@ -55,7 +55,7 @@ def same_fact(a: dict, b: dict, client: httpx.Client = None, examples=None) -> T
         fonte_a=a["fonte"], titulo_a=a["titulo"], chamada_a=(a["chamada"] or "(sem chamada)")[:500],
         fonte_b=b["fonte"], titulo_b=b["titulo"], chamada_b=(b["chamada"] or "(sem chamada)")[:500])
     body = {"model": MODEL, "stream": False, "format": "json",
-            "options": {"temperature": 0, "num_ctx": 4096},
+            "options": {"temperature": 0, "num_ctx": 8192},
             "messages": [{"role": "user", "content": prompt}]}
     own = client is None
     client = client or httpx.Client(timeout=120)
