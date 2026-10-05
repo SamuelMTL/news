@@ -59,8 +59,9 @@ def extract_pending(conn, limit: int = 100) -> int:
             body = None
             if robots.allowed(r["url_original"]):
                 try:
-                    html = client.get(r["url_original"]).text
-                    body = trafilatura.extract(html, include_comments=False)
+                    resp = client.get(r["url_original"])
+                    resp.raise_for_status()  # 403/anti-bot: não gravar a página de erro como corpo
+                    body = trafilatura.extract(resp.text, include_comments=False)
                 except httpx.HTTPError:
                     body = None
             med, n = _source_stats(conn, r["source_id"])

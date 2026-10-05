@@ -26,6 +26,7 @@ sources:
     feed_url: "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml"
     areas: [geral]
     outlet_type: jornal
+    url_rules: {unwrap_after: "rss091/*"}
   - name: BBC News Brasil
     homepage: "https://www.bbc.com/portuguese"
     feed_url: "https://feeds.bbci.co.uk/portuguese/rss.xml"

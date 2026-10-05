@@ -38,3 +38,10 @@ def test_missing_or_bad_date():
 
 def test_strip_html():
     assert strip_html('<p>Veja <a href="x">aqui</a><img src="y"/> isso &amp; aquilo</p>') == "Veja aqui isso & aquilo"
+
+
+def test_unwrap_folha_redirector():
+    u = "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/10/a.shtml"
+    rules = {"unwrap_after": "rss091/*"}
+    assert canonicalize_url(u, rules) == "https://www1.folha.uol.com.br/mercado/2026/10/a.shtml"
+    assert canonicalize_url("https://x.com/a", rules) == "https://x.com/a"

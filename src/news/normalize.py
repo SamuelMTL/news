@@ -18,9 +18,20 @@ def _host_mapped(host: str, host_map: dict) -> str:
     return host
 
 
+def unwrap_url(url: str, rules: Optional[dict] = None) -> str:
+    """Extrai a URL real de redirecionadores de feed (ex.: Folha: .../rss091/*https://...)."""
+    marker = (rules or {}).get("unwrap_after")
+    if marker and marker in url:
+        inner = url.split(marker, 1)[1]
+        if inner.startswith("http"):
+            return inner
+    return url
+
+
 def canonicalize_url(url: str, rules: Optional[dict] = None) -> str:
     """https, host em minúsculas (+ host_map), sem fragmento, sem tracking."""
     rules = rules or {}
+    url = unwrap_url(url, rules)
     parts = urlsplit(url.strip())
     host = _host_mapped(parts.netloc.lower(), rules.get("host_map", {}))
     strip = TRACKING_PARAMS | set(rules.get("strip_params", []))

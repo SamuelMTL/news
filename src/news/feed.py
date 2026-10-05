@@ -7,7 +7,7 @@ from typing import List, Optional
 
 import feedparser
 
-from .normalize import canonicalize_url, is_excluded, parse_date, strip_html
+from .normalize import canonicalize_url, is_excluded, parse_date, strip_html, unwrap_url
 
 # nome no field_map -> chave do feedparser
 FIELD_KEYS = {
@@ -63,7 +63,7 @@ def parse_feed(content: bytes, field_map: dict, url_rules: dict,
         # para manter o fuso declarado sob nosso controle.
         published = parse_date(e.get("published") or e.get("updated"))
         entries.append(Entry(
-            url_original=e.get("link") or raw_url,
+            url_original=unwrap_url(e.get("link") or raw_url, url_rules),
             url_canonical=canonicalize_url(raw_url, url_rules),
             title=strip_html(e["title"]),
             lede=_field(e, field_map.get("lede", "description")),
