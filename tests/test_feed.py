@@ -132,3 +132,66 @@ def test_complete_linkage_blocks_chain_through_false_edge():
     # grupos independentes
     assert sorted(map(sorted, complete_linkage([(1, 2, 0.9), (3, 4, 0.9)]))) == [[1, 2], [3, 4]]
     assert complete_linkage([]) == []
+
+
+def test_analysis_drops_nonliteral_quotes_and_bad_refs():
+    from news.analysis import normalize, verify_quotes
+    used = [{"n": 1, "text": "O governo diz que a medida é “necessária” segundo o ministro Silva."},
+            {"n": 2, "text": "A oposição chama a medida de arbitrária."}]
+    raw = {"consenso": [{"fato": "Medida anunciada", "fontes": [1, 2, 9]}, {"fato": "órfão", "fontes": [7]}],
+           "divergencias": [{"tema": "só uma posição", "posicoes": [{"fonte": 1, "resumo": "x"}]}],
+           "enquadramento": [{"fonte": 1, "lexico": ["necessária", "draconiana"], "vozes_citadas": ["ministro Silva", "ministro Inventado"]},
+                             {"fonte": 5, "lexico": ["x"]}]}
+    a = verify_quotes(normalize(raw, 2), used)
+    assert a["consenso"] == [{"fato": "Medida anunciada", "fontes": [1, 2]}]
+    assert a["divergencias"] == []                      # divergência precisa de >= 2 posições
+    assert [f["fonte"] for f in a["enquadramento"]] == [1]  # fonte inexistente cai
+    fr = a["enquadramento"][0]
+    assert fr["lexico"] == ["necessária"] and fr["vozes_citadas"] == ["ministro Silva"]
+    assert a["_descartados_nao_literais"] == 2
+    assert fr["omissoes"] == []  # sem exclusivas de outras fontes, não há omissão
+
+
+def test_input_hash_changes_with_articles():
+    from news.analysis import input_hash
+    assert input_hash([1, 2]) == input_hash([2, 1]) != input_hash([1, 2, 3])
+
+
+def test_match_existing_preserves_ids_and_never_shares():
+    from news.cluster import match_existing
+    old = {1: 10, 2: 10, 3: 20, 4: 20}
+    # grupo {1,2,5} herda 10; {3,4} herda 20; grupo novo {8,9} não herda nada
+    assert match_existing([{1, 2, 5}, {3, 4}, {8, 9}], old) == [10, 20, 0]
+    # a story 10 se partiu em dois grupos: só o maior fica com o id
+    assert sorted(match_existing([{1, 2}, {3}], {1: 10, 2: 10, 3: 10})) == [0, 10]
+
+
+def test_omissions_derived_from_exclusives_and_boilerplate_dropped():
+    from news.analysis import normalize
+    raw = {"exclusivas": [{"afirmacao": "Ministro cita 3 mortos", "fonte": 1},
+                          {"afirmacao": "Veja os gráficos abaixo", "fonte": 2}],
+           "enquadramento": [{"fonte": 1, "lexico": ["x " * 7]}, {"fonte": 2, "lexico": ["ok"]}]}
+    a = normalize(raw, 2)
+    assert [e["fonte"] for e in a["exclusivas"]] == [1]          # lixo de navegação removido
+    by = {f["fonte"]: f for f in a["enquadramento"]}
+    assert by[2]["omissoes"] == ["Ministro cita 3 mortos"]       # 2 omite o que só 1 traz
+    assert by[1]["omissoes"] == []
+    assert by[1]["lexico"] == []                                 # >6 palavras: parece título/trecho longo
+
+
+def test_exclusive_already_in_other_text_is_dropped_and_fake_divergence_removed():
+    from news.analysis import claim_in_text, is_fake_divergence, normalize
+    folha = "Flávio Bolsonaro vence em 16 capitais e Lula leva 11. Boa Vista teve 73,38% dos votos."
+    oeste = "O senador Flávio venceu 16 capitais; Em Vitória, Flávio obteve 49,44% contra 41,58% de Lula."
+    assert claim_in_text("Flávio Bolsonaro venceu em 16 capitais", folha)
+    assert not claim_in_text("Em Vitória, Flávio obteve 49,44% contra 41,58% de Lula", folha)
+    raw = {"exclusivas": [{"afirmacao": "Flávio Bolsonaro venceu em 16 capitais", "fonte": 2},
+                          {"afirmacao": "Em Vitória, Flávio obteve 49,44% contra 41,58% de Lula", "fonte": 2}],
+           "enquadramento": [{"fonte": 1}, {"fonte": 2}]}
+    a = normalize(raw, 2, {1: folha, 2: oeste})
+    assert [e["afirmacao"][:10] for e in a["exclusivas"]] == ["Em Vitória"]
+    assert {f["fonte"]: f["omissoes"] for f in a["enquadramento"]}[1] == ["Em Vitória, Flávio obteve 49,44% contra 41,58% de Lula"]
+    fake = {"posicoes": [{"fonte": 1, "resumo": "Lula 46,58% contra 42,13%, com detalhes"},
+                         {"fonte": 2, "resumo": "Lula 46,58% contra 42,13%"}]}
+    real = {"posicoes": [{"fonte": 1, "resumo": "Houve 3 mortos"}, {"fonte": 2, "resumo": "Houve 5 mortos"}]}
+    assert is_fake_divergence(fake) and not is_fake_divergence(real)

@@ -75,7 +75,9 @@ CREATE TABLE story_analysis (
   divergences   JSONB,
   exclusives    JSONB,
   framing       JSONB,
-  coverage_gap  JSONB
+  coverage_gap  JSONB,
+  text_basis    JSONB,            -- por artigo: analisado com 'corpo' ou só 'chamada' (§5.2)
+  dropped_quotes INT NOT NULL DEFAULT 0  -- trechos que o modelo citou e não existem no texto
 );
 
 CREATE TABLE fetch_log (

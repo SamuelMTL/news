@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 from psycopg.types.json import Jsonb
 
+from .analysis import analyze_pending
 from .cluster import rebuild_stories
 from .collector import collect_once
 from .db import connect
@@ -46,9 +47,40 @@ def stats(conn) -> None:
               f" {r['last_error'] or ''}")
 
 
+def show(conn, story_id: int) -> None:
+    st = conn.execute("SELECT * FROM story WHERE id=%s", (story_id,)).fetchone()
+    names = {r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM source")}
+    an = conn.execute("SELECT * FROM story_analysis WHERE story_id=%s", (story_id,)).fetchone()
+    print(f"STORY {story_id}: {st['title']}  ({st['article_count']} artigos, {st['distinct_source_count']} fontes)")
+    if not an:
+        print("  (sem análise)")
+        return
+    base = ", ".join(f"{names[b['source_id']]}={b['base']}" + (" (paywall declarado: texto pode estar truncado)"
+                     if b.get("paywall_declarado") else "") for b in an["text_basis"])
+    print(f"  texto analisado: {base} | trechos descartados por não serem literais: {an['dropped_quotes']}")
+    print("\n  CONSENSO")
+    for c in an["consensus"]:
+        print(f"   - {c['fato']}  [{', '.join(names[x] for x in c['fontes'])}]")
+    print("  DIVERGÊNCIAS")
+    for d in an["divergences"]:
+        print(f"   - {d['tema']}")
+        for p in d["posicoes"]:
+            print(f"       {names[p['source_id']]}: {p['resumo']}")
+    print("  EXCLUSIVAS")
+    for e in an["exclusives"]:
+        print(f"   - [{names[e['source_id']]}] {e['afirmacao']}")
+    print("  ENQUADRAMENTO")
+    for f in an["framing"]:
+        print(f"   {names[f['source_id']]}: léxico={f['lexico']} vozes={f['vozes_citadas']} omissões={f['omissoes']}")
+    if an["coverage_gap"]["fontes"]:
+        print("  NÃO APARECEM NA STORY (publicavam na janela): " + ", ".join(g["nome"] for g in an["coverage_gap"]["fontes"]))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "judge", "cluster", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "judge", "cluster", "analyze", "show", "run", "stats"])
+    ap.add_argument("story_id", nargs="?", type=int)
+    ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     conn = connect()
     if args.cmd == "seed":
@@ -63,6 +95,10 @@ def main() -> None:
         print(f"{judge_candidates(conn, limit=100000)} pares julgados")
     elif args.cmd == "cluster":
         print(f"{rebuild_stories(conn)} stories")
+    elif args.cmd == "analyze":
+        print(f"{analyze_pending(conn, limit=100000, force=args.force)} stories analisadas")
+    elif args.cmd == "show":
+        show(conn, args.story_id)
     elif args.cmd == "stats":
         stats(conn)
     else:  # run: loop simples; estágios independentes, a fila é o banco (§2)
@@ -73,6 +109,7 @@ def main() -> None:
             try:  # Ollama fora do ar não pode derrubar a coleta
                 if judge_candidates(conn, limit=50):
                     rebuild_stories(conn)
+                analyze_pending(conn, limit=2)
             except Exception as exc:  # noqa: BLE001
                 print(f"juiz indisponível: {exc}", flush=True)
             time.sleep(60)

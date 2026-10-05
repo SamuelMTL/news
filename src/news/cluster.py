@@ -36,22 +36,51 @@ def complete_linkage(edges: Iterable[Tuple[int, int, float]]) -> List[Set[int]]:
     return groups
 
 
+def match_existing(groups: List[Set[int]], old: Dict[int, int]) -> List[int]:
+    """Para cada grupo, o id da story existente com mais artigos em comum (ou 0 se não houver).
+
+    Cada story antiga é reaproveitada por no máximo um grupo, para o id e a análise já
+    gerada sobreviverem a um reagrupamento.
+    """
+    claimed: Set[int] = set()
+    result = [0] * len(groups)
+    for i in sorted(range(len(groups)), key=lambda i: (-len(groups[i]), min(groups[i]))):
+        votes: Dict[int, int] = {}
+        for art in groups[i]:
+            if art in old:
+                votes[old[art]] = votes.get(old[art], 0) + 1
+        for sid in sorted(votes, key=lambda k: (-votes[k], k)):
+            if sid not in claimed:
+                claimed.add(sid)
+                result[i] = sid
+                break
+    return result
+
+
 def rebuild_stories(conn) -> int:
-    """Recria as stories a partir dos julgamentos. Idempotente."""
+    """Atualiza as stories a partir dos julgamentos, preservando ids. Idempotente."""
     edges = [(r["article_a"], r["article_b"], r["cosine"]) for r in conn.execute(
         "SELECT article_a, article_b, cosine FROM pair_judgement WHERE model=%s AND same_fact", (MODEL,))]
     groups = complete_linkage(edges)
+    old = {r["id"]: r["story_id"] for r in conn.execute(
+        "SELECT id, story_id FROM article WHERE story_id IS NOT NULL")}
+    reuse = match_existing(groups, old)
 
     with conn.transaction():
-        conn.execute("UPDATE article SET story_id=NULL")
-        conn.execute("DELETE FROM story")
-        for g in sorted(groups, key=lambda s: min(s)):
-            ids = sorted(g)
-            sid = conn.execute(
-                """INSERT INTO story (first_seen_at, last_seen_at, article_count, distinct_source_count)
-                   SELECT min(published_at), max(published_at), count(*), count(DISTINCT source_id)
-                   FROM article WHERE id = ANY(%s) RETURNING id""", (ids,)).fetchone()["id"]
-            conn.execute("UPDATE article SET story_id=%s WHERE id = ANY(%s)", (sid, ids))
+        conn.execute("UPDATE article SET story_id=NULL WHERE story_id IS NOT NULL")
+        keep = []
+        for g, sid in zip(groups, reuse):
+            if not sid:
+                sid = conn.execute("INSERT INTO story (first_seen_at, last_seen_at) VALUES (now(), now()) "
+                                   "RETURNING id").fetchone()["id"]
+            keep.append(sid)
+            conn.execute("UPDATE article SET story_id=%s WHERE id = ANY(%s)", (sid, sorted(g)))
+        conn.execute("DELETE FROM story WHERE id <> ALL(%s)", (keep,))
+        conn.execute("""UPDATE story s SET first_seen_at=x.f, last_seen_at=x.l, article_count=x.n,
+                               distinct_source_count=x.d
+                        FROM (SELECT story_id, min(published_at) f, max(published_at) l, count(*) n,
+                                     count(DISTINCT source_id) d FROM article WHERE story_id IS NOT NULL
+                              GROUP BY story_id) x WHERE x.story_id=s.id""")
         conn.execute("""UPDATE story s SET centroid=(SELECT avg(embedding) FROM article a WHERE a.story_id=s.id),
                         areas=(SELECT array_agg(DISTINCT ar) FROM article a JOIN source so ON so.id=a.source_id,
                                unnest(so.areas) ar WHERE a.story_id=s.id)""")

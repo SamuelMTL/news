@@ -20,3 +20,10 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 O embedding só gera candidatos (cosseno ≥ 0,88 e ≤ 6h entre publicações); a decisão final usa um
 LLM local via Ollama (`brew install ollama && ollama pull qwen2.5:7b`). Avaliação em
 `scripts/eval_judge.py` contra `data/reference_pairs_rotulado.csv`.
+
+## Análise contrastiva (Fase 2)
+
+`news analyze` gera, por story, consenso / divergências / exclusivas / enquadramento com o mesmo LLM local
+(`news show <id>` imprime). Garantias: trechos de léxico e vozes são verificados contra o texto; exclusivas
+que já constam na outra matéria e divergências com os mesmos números são descartadas por programa; omissões
+são derivadas das exclusivas; fontes com paywall declarado são sinalizadas (texto pode estar truncado).
