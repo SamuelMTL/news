@@ -78,10 +78,14 @@ def show(conn, story_id: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "judge", "cluster", "analyze", "show", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
     ap.add_argument("story_id", nargs="?", type=int)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
+    if args.cmd == "web":
+        import uvicorn
+        uvicorn.run("news.web.app:app", host="127.0.0.1", port=8000)
+        return
     conn = connect()
     if args.cmd == "seed":
         print(f"{seed(conn)} fontes cadastradas")

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Artigos · news{% endblock %}
+{% block content %}
+<h1>Artigos</h1>
+<form class="filters" method="get">
+  <label>Fonte <select name="fonte" onchange="this.form.submit()"><option value="">todas</option>
+    {% for s in sources %}<option value="{{ s.id }}" {{ 'selected' if s.id == fonte }}>{{ s.name }}</option>{% endfor %}</select></label>
+  <label>Área <select name="area" onchange="this.form.submit()"><option value="">todas</option>
+    {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a }}</option>{% endfor %}</select></label>
+  <span class="mute">{{ rows|length }} mais recentes</span>
+</form>
+<div class="card" style="padding:6px 10px"><table>
+  <tr><th>Data</th><th>Fonte</th><th>Título</th><th>Texto</th><th>Story</th></tr>
+  {% for r in rows %}<tr>
+    <td class="mute" style="white-space:nowrap">{{ r.published_at|dt }}</td><td>{{ r.source_name }}</td>
+    <td><a href="{{ r.url_original }}" target="_blank" rel="noopener">{{ r.title }}</a></td>
+    <td><span class="chip {{ 'warn' if r.body_status == 'failed' }}">{{ r.body_status }}</span>{% if r.paywall_declared %}<span class="chip warn">paywall</span>{% endif %}</td>
+    <td>{% if r.story_id %}<a href="/story/{{ r.story_id }}">#{{ r.story_id }}</a>{% endif %}</td>
+  </tr>{% endfor %}
+</table></div>
+{% endblock %}

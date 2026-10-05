@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Fontes · news{% endblock %}
+{% block content %}
+<h1>Saúde das fontes</h1>
+<p class="mute">Falhas consecutivas aumentam o intervalo de coleta (circuit breaker).</p>
+<div class="card" style="padding:6px 10px"><table>
+  <tr><th>Fonte</th><th>Tipo</th><th>Última coleta ok</th><th>Falhas</th><th>Artigos</th><th>Texto completo</th><th>Falhou</th><th>Paywall declarado</th></tr>
+  {% for r in rows %}<tr>
+    <td><b>{{ r.name }}</b><div class="mute">{% for a in r.areas %}{{ a }}{{ ', ' if not loop.last }}{% endfor %}</div></td>
+    <td>{{ r.outlet_type or '—' }}</td><td>{{ r.last_ok_at|dt }}</td>
+    <td>{% if r.consecutive_failures %}<span class="chip warn">{{ r.consecutive_failures }}</span><div class="mute">{{ r.last_error }}</div>{% else %}<span class="chip ok">ok</span>{% endif %}</td>
+    <td>{{ r.articles }}</td><td>{{ r.full_n }}</td><td>{{ r.failed_n }}</td><td>{{ r.paywall_n }}</td>
+  </tr>{% endfor %}
+</table></div>
+{% endblock %}

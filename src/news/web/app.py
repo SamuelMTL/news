@@ -1,0 +1,109 @@
+"""Interface web (leitura): stories lado a lado, artigos por fonte/área, saúde das fontes."""
+from __future__ import annotations
+
+import re
+from datetime import datetime
+from pathlib import Path
+from typing import List, Optional
+from zoneinfo import ZoneInfo
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.templating import Jinja2Templates
+
+from ..db import connect
+
+TZ = ZoneInfo("America/Sao_Paulo")
+app = FastAPI(title="news")
+templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+
+
+def fmt_dt(dt: Optional[datetime]) -> str:
+    return dt.astimezone(TZ).strftime("%d/%m %H:%M") if dt else "—"
+
+
+def excerpt(text: str, n: int = 700) -> str:
+    """Corta em fim de frase ou palavra, sem passar de n caracteres."""
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    stop = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+    return (cut[: stop + 1] if stop > n * 0.5 else cut.rsplit(" ", 1)[0]) + " …"
+
+
+templates.env.filters["dt"] = fmt_dt
+templates.env.filters["excerpt"] = excerpt
+
+
+def _render(request: Request, name: str, **ctx):
+    return templates.TemplateResponse(request, name, ctx)
+
+
+@app.get("/")
+def index(request: Request, area: Optional[str] = None):
+    conn = connect()
+    areas = [r["a"] for r in conn.execute(
+        "SELECT DISTINCT unnest(areas) a FROM story ORDER BY a")]
+    stories = conn.execute("""
+        SELECT s.id, s.title, s.areas, s.article_count, s.distinct_source_count, s.last_seen_at, s.status,
+               (an.story_id IS NOT NULL) analyzed,
+               (SELECT array_agg(so.name ORDER BY so.name) FROM article a JOIN source so ON so.id=a.source_id
+                WHERE a.story_id=s.id) sources
+        FROM story s LEFT JOIN story_analysis an ON an.story_id=s.id
+        WHERE (%s::text IS NULL OR %s = ANY(s.areas))
+        ORDER BY s.last_seen_at DESC""", (area, area)).fetchall()
+    return _render(request, "index.html", stories=stories, areas=areas, area=area)
+
+
+@app.get("/story/{story_id}")
+def story(request: Request, story_id: int):
+    conn = connect()
+    st = conn.execute("SELECT * FROM story WHERE id=%s", (story_id,)).fetchone()
+    if not st:
+        raise HTTPException(404, "story não encontrada")
+    arts = conn.execute("""SELECT a.id, a.source_id, a.title, a.lede, a.body, a.body_status, a.paywall_declared,
+                                  a.url_original, a.published_at, so.name source_name, so.outlet_type
+                           FROM article a JOIN source so ON so.id=a.source_id
+                           WHERE a.story_id=%s ORDER BY a.published_at""", (story_id,)).fetchall()
+    an = conn.execute("SELECT * FROM story_analysis WHERE story_id=%s", (story_id,)).fetchone()
+    names = {a["source_id"]: a["source_name"] for a in arts}
+    names.update({r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM source")})
+
+    cols = []
+    for a in arts:
+        sid = a["source_id"]
+        framing = next((f for f in (an["framing"] if an else []) if f["source_id"] == sid), None)
+        basis = next((b for b in (an["text_basis"] if an else []) if b["article_id"] == a["id"]), None)
+        text = a["body"] if a["body_status"] in ("full", "partial") and a["body"] else a["lede"]
+        cols.append({"a": a, "framing": framing, "basis": basis["base"] if basis else None,
+                     "exclusives": [e for e in (an["exclusives"] if an else []) if e["source_id"] == sid],
+                     "text": text or ""})
+    return _render(request, "story.html", st=st, cols=cols, an=an, names=names)
+
+
+@app.get("/artigos")
+def articles(request: Request, fonte: Optional[int] = None, area: Optional[str] = None):
+    conn = connect()
+    rows = conn.execute("""
+        SELECT a.id, a.title, a.url_original, a.published_at, a.body_status, a.paywall_declared, a.story_id,
+               so.id source_id, so.name source_name
+        FROM article a JOIN source so ON so.id=a.source_id
+        WHERE (%s::int IS NULL OR so.id=%s) AND (%s::text IS NULL OR %s = ANY(so.areas))
+        ORDER BY a.published_at DESC LIMIT 200""", (fonte, fonte, area, area)).fetchall()
+    sources = conn.execute("SELECT id, name FROM source ORDER BY name").fetchall()
+    areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
+    return _render(request, "articles.html", rows=rows, sources=sources, areas=areas, fonte=fonte, area=area)
+
+
+@app.get("/fontes")
+def sources(request: Request):
+    conn = connect()
+    rows = conn.execute("""
+        SELECT so.id, so.name, so.outlet_type, so.areas, so.active, so.last_ok_at, so.consecutive_failures,
+               so.last_error, so.poll_interval_minutes, count(a.id) articles,
+               count(*) FILTER (WHERE a.body_status='full') full_n,
+               count(*) FILTER (WHERE a.body_status='failed') failed_n,
+               count(*) FILTER (WHERE a.paywall_declared) paywall_n
+        FROM source so LEFT JOIN article a ON a.source_id=so.id
+        GROUP BY so.id ORDER BY so.name""").fetchall()
+    return _render(request, "sources.html", rows=rows)

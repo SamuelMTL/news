@@ -27,3 +27,8 @@ LLM local via Ollama (`brew install ollama && ollama pull qwen2.5:7b`). Avaliaç
 (`news show <id>` imprime). Garantias: trechos de léxico e vozes são verificados contra o texto; exclusivas
 que já constam na outra matéria e divergências com os mesmos números são descartadas por programa; omissões
 são derivadas das exclusivas; fontes com paywall declarado são sinalizadas (texto pode estar truncado).
+
+## Interface web
+
+`news web` sobe em http://127.0.0.1:8000: stories com comparação lado a lado (`/story/<id>`), artigos por fonte e
+área (`/artigos`) e saúde das fontes (`/fontes`). Somente leitura; só escuta em localhost.
