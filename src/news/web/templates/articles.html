@@ -15,7 +15,7 @@
     <td class="mute" style="white-space:nowrap">{{ r.published_at|dt }}</td><td>{{ r.source_name }}</td>
     <td><a href="{{ r.url_original }}" target="_blank" rel="noopener">{{ r.title }}</a></td>
     <td><span class="chip {{ 'warn' if r.body_status == 'failed' }}">{{ r.body_status }}</span>{% if r.paywall_declared %}<span class="chip warn">paywall</span>{% endif %}</td>
-    <td>{% if r.story_id %}<a href="/story/{{ r.story_id }}">#{{ r.story_id }}</a>{% endif %}</td>
+    <td>{% if r.story_id %}<a href="/story/{{ r.story_id }}">#{{ r.story_id }}</a>{% endif %}{% if r.republication_of %} <span class="chip">cópia</span>{% endif %}</td>
   </tr>{% endfor %}
 </table></div>
 {% endblock %}

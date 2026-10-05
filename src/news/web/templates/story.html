@@ -3,7 +3,7 @@
 {% block content %}
 <p class="mute"><a href="/">← Stories</a></p>
 <h1>{{ st.title }}</h1>
-<p class="mute">{{ st.article_count }} artigos de {{ st.distinct_source_count }} fontes · {{ st.first_seen_at|dt }} a {{ st.last_seen_at|dt }}
+<p class="mute">{{ st.article_count }} artigos, {{ st.distinct_source_count }} fonte{{ '' if st.distinct_source_count == 1 else 's' }} com texto próprio · {{ st.first_seen_at|dt }} a {{ st.last_seen_at|dt }}
   {% for a in (st.areas or []) %} · {{ a }}{% endfor %}</p>
 
 <style>
@@ -18,7 +18,9 @@
 </style>
 
 <div class="stack">
-{% if not an %}
+{% if st.distinct_source_count < 2 %}
+  <div class="card"><b>Sem comparação possível.</b> <span class="mute">Só há um texto original nesta story; as demais matérias são republicações do mesmo texto.</span></div>
+{% elif not an %}
   <div class="card"><b>Análise pendente.</b> <span class="mute">As matérias abaixo já estão agrupadas; a comparação é gerada em segundo plano (<code>news analyze</code>).</span></div>
 {% else %}
   <div class="card">
@@ -46,13 +48,15 @@
   <div class="cols">
   {% for c in cols %}
     <div class="card col">
-      <div><span class="src">{{ c.a.source_name }}</span> <span class="mute">· {{ c.a.published_at|dt }}</span></div>
+      <div><span class="src">{{ c.a.source_name }}</span>{% if c.a.is_agency %} <span class="chip" title="Agência: produz conteúdo que outros veículos republicam">agência</span>{% endif %} <span class="mute">· {{ c.a.published_at|dt }}</span></div>
       <h3><a href="{{ c.a.url_original }}" target="_blank" rel="noopener">{{ c.a.title }}</a></h3>
       <div>
         {% if c.basis == 'corpo' or (not c.basis and c.a.body_status in ('full','partial')) %}<span class="chip">texto da matéria</span>
         {% else %}<span class="chip warn">só a chamada</span>{% endif %}
         {% if c.a.paywall_declared %}<span class="chip warn" title="O veículo declara este conteúdo como pago. O texto coletado pode estar truncado, e omissões abaixo podem ser da coleta.">paywall declarado</span>{% endif %}
       </div>
+      {% if c.copies %}<div class="mute" style="margin-top:8px;font-size:14px">Texto praticamente idêntico também em:
+        {% for k in c.copies %}<a href="{{ k.url_original }}" target="_blank" rel="noopener">{{ k.source_name }}</a>{{ ', ' if not loop.last }}{% endfor %}</div>{% endif %}
       <p class="text" style="margin-top:10px">{{ c.text|excerpt(600) }}</p>
       {% if c.text|length > 700 %}<details><summary>ver texto coletado</summary><p class="text">{{ c.text[:6000] }}</p></details>{% endif %}
 

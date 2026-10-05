@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import Dict, Iterable, List, Set, Tuple
 
 from .judge import MODEL
+from .simhash import find_republications
 
 STORY_WINDOW_HOURS = 72
 
@@ -57,6 +58,19 @@ def match_existing(groups: List[Set[int]], old: Dict[int, int]) -> List[int]:
     return result
 
 
+def _mark_republications(conn) -> None:
+    """Dentro de cada story, marca cópias (quase) idênticas de outro veículo; não contam como fonte distinta."""
+    conn.execute("UPDATE article SET republication_of=NULL WHERE republication_of IS NOT NULL")
+    rows = conn.execute("""SELECT id, story_id, source_id, published_at, simhash, body FROM article
+                           WHERE story_id IS NOT NULL AND simhash IS NOT NULL""").fetchall()
+    by_story: Dict[int, list] = {}
+    for r in rows:
+        by_story.setdefault(r["story_id"], []).append(r)
+    for items in by_story.values():
+        for copy_id, original_id in find_republications(items).items():
+            conn.execute("UPDATE article SET republication_of=%s WHERE id=%s", (original_id, copy_id))
+
+
 def rebuild_stories(conn) -> int:
     """Atualiza as stories a partir dos julgamentos, preservando ids. Idempotente."""
     edges = [(r["article_a"], r["article_b"], r["cosine"]) for r in conn.execute(
@@ -76,10 +90,12 @@ def rebuild_stories(conn) -> int:
             keep.append(sid)
             conn.execute("UPDATE article SET story_id=%s WHERE id = ANY(%s)", (sid, sorted(g)))
         conn.execute("DELETE FROM story WHERE id <> ALL(%s)", (keep,))
+        _mark_republications(conn)
         conn.execute("""UPDATE story s SET first_seen_at=x.f, last_seen_at=x.l, article_count=x.n,
                                distinct_source_count=x.d
                         FROM (SELECT story_id, min(published_at) f, max(published_at) l, count(*) n,
-                                     count(DISTINCT source_id) d FROM article WHERE story_id IS NOT NULL
+                                     count(DISTINCT source_id) FILTER (WHERE republication_of IS NULL) d
+                              FROM article WHERE story_id IS NOT NULL
                               GROUP BY story_id) x WHERE x.story_id=s.id""")
         conn.execute("""UPDATE story s SET centroid=(SELECT avg(embedding) FROM article a WHERE a.story_id=s.id),
                         areas=(SELECT array_agg(DISTINCT ar) FROM article a JOIN source so ON so.id=a.source_id,

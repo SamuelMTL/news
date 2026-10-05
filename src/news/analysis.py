@@ -198,8 +198,8 @@ def coverage_gap(conn, story_id: int) -> dict:
 
 def _articles(conn, story_id: int) -> List[dict]:
     return conn.execute("""SELECT a.id, a.source_id, so.name source_name, a.title, a.lede, a.body, a.body_status, a.paywall_declared
-        FROM article a JOIN source so ON so.id=a.source_id WHERE a.story_id=%s ORDER BY a.published_at""",
-                        (story_id,)).fetchall()
+        FROM article a JOIN source so ON so.id=a.source_id
+        WHERE a.story_id=%s AND a.republication_of IS NULL ORDER BY a.published_at""", (story_id,)).fetchall()
 
 
 def analyze_story(conn, story_id: int, client: httpx.Client, force: bool = False) -> Optional[str]:

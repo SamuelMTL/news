@@ -2,7 +2,7 @@
 # TODO: trocar G1 e Folha pelos feeds por editoria (§6.1) depois de verificá-los;
 #       as URLs de editoria citadas no doc ainda não foram testadas.
 sources:
-  - {name: Agência Brasil, homepage: "https://agenciabrasil.ebc.com.br", feed_url: "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", areas: [geral], outlet_type: oficial}
+  - {name: Agência Brasil, homepage: "https://agenciabrasil.ebc.com.br", feed_url: "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", areas: [geral], outlet_type: oficial, is_agency: true}
   - {name: Poder360, homepage: "https://www.poder360.com.br", feed_url: "https://www.poder360.com.br/feed/", areas: [politica, economia], outlet_type: jornal}
   - {name: Metrópoles, homepage: "https://www.metropoles.com", feed_url: "https://www.metropoles.com/feed", areas: [geral, df], outlet_type: jornal}
   - {name: Nexo Jornal, homepage: "https://www.nexojornal.com.br", feed_url: "https://www.nexojornal.com.br/rss.xml", areas: [analise, contexto], outlet_type: jornal}

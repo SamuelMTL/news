@@ -48,7 +48,8 @@ def index(request: Request, area: Optional[str] = None):
         SELECT s.id, s.title, s.areas, s.article_count, s.distinct_source_count, s.last_seen_at, s.status,
                (an.story_id IS NOT NULL) analyzed,
                (SELECT array_agg(so.name ORDER BY so.name) FROM article a JOIN source so ON so.id=a.source_id
-                WHERE a.story_id=s.id) sources
+                WHERE a.story_id=s.id AND a.republication_of IS NULL) sources,
+               (SELECT count(*) FROM article a WHERE a.story_id=s.id AND a.republication_of IS NOT NULL) copies
         FROM story s LEFT JOIN story_analysis an ON an.story_id=s.id
         WHERE (%s::text IS NULL OR %s = ANY(s.areas))
         ORDER BY s.last_seen_at DESC""", (area, area)).fetchall()
@@ -62,21 +63,29 @@ def story(request: Request, story_id: int):
     if not st:
         raise HTTPException(404, "story não encontrada")
     arts = conn.execute("""SELECT a.id, a.source_id, a.title, a.lede, a.body, a.body_status, a.paywall_declared,
-                                  a.url_original, a.published_at, so.name source_name, so.outlet_type
+                                  a.url_original, a.published_at, a.republication_of, so.name source_name, so.outlet_type,
+                                  so.is_agency
                            FROM article a JOIN source so ON so.id=a.source_id
                            WHERE a.story_id=%s ORDER BY a.published_at""", (story_id,)).fetchall()
     an = conn.execute("SELECT * FROM story_analysis WHERE story_id=%s", (story_id,)).fetchone()
     names = {a["source_id"]: a["source_name"] for a in arts}
     names.update({r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM source")})
 
+    copies = {}
+    for a in arts:
+        if a["republication_of"]:
+            copies.setdefault(a["republication_of"], []).append(a)
     cols = []
     for a in arts:
+        if a["republication_of"]:
+            continue  # cópia: aparece como "também publicado por" na coluna do original
         sid = a["source_id"]
         framing = next((f for f in (an["framing"] if an else []) if f["source_id"] == sid), None)
         basis = next((b for b in (an["text_basis"] if an else []) if b["article_id"] == a["id"]), None)
         text = a["body"] if a["body_status"] in ("full", "partial") and a["body"] else a["lede"]
         cols.append({"a": a, "framing": framing, "basis": basis["base"] if basis else None,
                      "exclusives": [e for e in (an["exclusives"] if an else []) if e["source_id"] == sid],
+                     "copies": copies.get(a["id"], []),
                      "text": text or ""})
     return _render(request, "story.html", st=st, cols=cols, an=an, names=names)
 
@@ -86,6 +95,7 @@ def articles(request: Request, fonte: Optional[int] = None, area: Optional[str] 
     conn = connect()
     rows = conn.execute("""
         SELECT a.id, a.title, a.url_original, a.published_at, a.body_status, a.paywall_declared, a.story_id,
+               a.republication_of,
                so.id source_id, so.name source_name
         FROM article a JOIN source so ON so.id=a.source_id
         WHERE (%s::int IS NULL OR so.id=%s) AND (%s::text IS NULL OR %s = ANY(so.areas))

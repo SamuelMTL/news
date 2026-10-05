@@ -195,3 +195,22 @@ def test_exclusive_already_in_other_text_is_dropped_and_fake_divergence_removed(
                          {"fonte": 2, "resumo": "Lula 46,58% contra 42,13%"}]}
     real = {"posicoes": [{"fonte": 1, "resumo": "Houve 3 mortos"}, {"fonte": 2, "resumo": "Houve 5 mortos"}]}
     assert is_fake_divergence(fake) and not is_fake_divergence(real)
+
+
+def test_simhash_and_republication_detection():
+    from datetime import datetime, timedelta, timezone
+    from news.simhash import find_republications, hamming, simhash, to_signed, to_unsigned
+    base = ("O presidente avalia anunciar o vice como ministro da Fazenda em um eventual novo mandato "
+            "para reforçar suas credenciais junto ao mercado financeiro e atrair apoio político. ") * 6
+    copia = "Publicidade " + base
+    outra = ("Chuvas fortes atingem o litoral e deixam milhares de moradores sem energia elétrica em várias "
+             "cidades, segundo a defesa civil, que mantém equipes de prontidão durante toda a madrugada. ") * 6
+    h1, h2, h3 = simhash(base), simhash(copia), simhash(outra)
+    assert hamming(h1, h2) <= 12 < hamming(h1, h3)
+    assert to_unsigned(to_signed(h1)) == h1 and simhash("curto") is None
+    t0 = datetime(2026, 10, 5, 12, tzinfo=timezone.utc)
+    mk = lambda i, src, dt, h, body: {"id": i, "source_id": src, "published_at": t0 + timedelta(hours=dt),
+                                      "simhash": to_signed(h) if h else None, "body": body}
+    items = [mk(1, 10, 0, h1, base), mk(2, 20, 1, h2, copia), mk(3, 30, 2, h3, outra), mk(4, 40, 3, None, "")]
+    assert find_republications(items) == {2: 1}                       # 2 copia 1; 3 é outro texto; 4 sem hash fica de fora
+    assert find_republications([mk(1, 10, 0, h1, base), mk(2, 10, 1, h2, copia)]) == {}  # mesma fonte não conta

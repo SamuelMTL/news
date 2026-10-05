@@ -16,6 +16,7 @@ from .db import connect
 from .embed import embed_pending
 from .extract import extract_pending
 from .pairs import judge_candidates
+from .simhash import backfill as simhash_backfill
 
 SOURCES_FILE = Path(__file__).resolve().parents[2] / "sources.yaml"
 
@@ -28,7 +29,7 @@ def seed(conn) -> int:
                                    field_map, url_rules)
                VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
                ON CONFLICT (feed_url) DO UPDATE SET name=EXCLUDED.name, areas=EXCLUDED.areas,
-                 outlet_type=EXCLUDED.outlet_type, field_map=EXCLUDED.field_map,
+                 outlet_type=EXCLUDED.outlet_type, is_agency=EXCLUDED.is_agency, field_map=EXCLUDED.field_map,
                  url_rules=EXCLUDED.url_rules""",
             (s["name"], s["homepage"], s["feed_url"], s.get("areas", []), s.get("outlet_type"),
              s.get("is_agency", False), Jsonb(s.get("field_map", {})), Jsonb(s.get("url_rules", {}))))
@@ -78,7 +79,7 @@ def show(conn, story_id: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
     ap.add_argument("story_id", nargs="?", type=int)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
@@ -95,6 +96,8 @@ def main() -> None:
         print(f"{extract_pending(conn)} artigos extraídos")
     elif args.cmd == "embed":
         print(f"{embed_pending(conn)} artigos com embedding")
+    elif args.cmd == "simhash":
+        print(f"{simhash_backfill(conn)} hashes calculados; {rebuild_stories(conn)} stories reagrupadas")
     elif args.cmd == "judge":
         print(f"{judge_candidates(conn, limit=100000)} pares julgados")
     elif args.cmd == "cluster":
@@ -110,6 +113,7 @@ def main() -> None:
             asyncio.run(collect_once(conn))
             extract_pending(conn)
             embed_pending(conn)
+            simhash_backfill(conn)
             try:  # Ollama fora do ar não pode derrubar a coleta
                 if judge_candidates(conn, limit=50):
                     rebuild_stories(conn)
