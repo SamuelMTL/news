@@ -47,7 +47,8 @@ CREATE TABLE article (
   url_original        TEXT NOT NULL,
   title               TEXT NOT NULL,
   lede                TEXT,
-  body                TEXT,
+  body                TEXT,                   -- corpo limpo de boilerplate (news.boilerplate)
+  body_raw            TEXT,                   -- corpo como extraído, p/ refazer a limpeza
   body_status         TEXT NOT NULL DEFAULT 'pending', -- pending | full | partial | failed (completude do texto)
   paywall_declared    BOOLEAN NOT NULL DEFAULT FALSE,  -- editor declara paywall (JSON-LD); não implica corpo truncado
   authors             TEXT[],

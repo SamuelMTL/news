@@ -10,6 +10,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 import trafilatura
 
+from .boilerplate import clean_body
 from .collector import USER_AGENT
 
 PARTIAL_BELOW = 400     # chars: abaixo disso o corpo é tratado como parcial
@@ -93,8 +94,8 @@ def classify(body: Optional[str]) -> str:
 
 def extract_pending(conn, limit: int = 100) -> int:
     rows = conn.execute(
-        "SELECT id, source_id, url_original FROM article WHERE body_status='pending' "
-        "ORDER BY fetched_at LIMIT %s", (limit,)).fetchall()
+        "SELECT a.id, a.source_id, a.url_original, so.name source_name FROM article a "
+        "JOIN source so ON so.id=a.source_id WHERE a.body_status='pending' ORDER BY a.fetched_at LIMIT %s", (limit,)).fetchall()
     done = 0
     with httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": USER_AGENT}) as client:
         robots = Robots(client)
@@ -107,7 +108,23 @@ def extract_pending(conn, limit: int = 100) -> int:
                     body, paywall = extract_body(resp.text), paywall_declared(resp.text)
                 except httpx.HTTPError:
                     body = None
-            conn.execute("UPDATE article SET body=%s, body_status=%s, paywall_declared=%s WHERE id=%s",
-                         (body, classify(body), paywall, r["id"]))
+            clean = clean_body(r["source_name"], body)
+            conn.execute("UPDATE article SET body=%s, body_raw=%s, body_status=%s, paywall_declared=%s WHERE id=%s",
+                         (clean, body, classify(clean), paywall, r["id"]))
             done += 1
     return done
+
+
+def reclean_bodies(conn) -> int:
+    """Refaz a limpeza dos corpos já gravados (sem baixar nada). Devolve quantos mudaram."""
+    conn.execute("UPDATE article SET body_raw=body WHERE body_raw IS NULL AND body IS NOT NULL")
+    rows = conn.execute("""SELECT a.id, a.body, a.body_raw, a.body_status, so.name source_name FROM article a
+                           JOIN source so ON so.id=a.source_id WHERE a.body_raw IS NOT NULL""").fetchall()
+    changed = 0
+    for r in rows:
+        new = clean_body(r["source_name"], r["body_raw"])
+        if new != r["body"]:
+            status = classify(new) if r["body_status"] in ("full", "partial", "failed") else r["body_status"]
+            conn.execute("UPDATE article SET body=%s, body_status=%s, simhash=NULL WHERE id=%s", (new, status, r["id"]))
+            changed += 1
+    return changed

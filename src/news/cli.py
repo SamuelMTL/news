@@ -14,7 +14,7 @@ from .cluster import rebuild_stories
 from .collector import collect_once
 from .db import connect
 from .embed import embed_pending
-from .extract import extract_pending
+from .extract import extract_pending, reclean_bodies
 from .pairs import judge_candidates
 from .simhash import backfill as simhash_backfill
 
@@ -79,7 +79,7 @@ def show(conn, story_id: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "clean", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
     ap.add_argument("story_id", nargs="?", type=int)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
@@ -96,6 +96,10 @@ def main() -> None:
         print(f"{extract_pending(conn)} artigos extraídos")
     elif args.cmd == "embed":
         print(f"{embed_pending(conn)} artigos com embedding")
+    elif args.cmd == "clean":
+        n = reclean_bodies(conn)
+        simhash_backfill(conn)
+        print(f"{n} corpos limpos; {rebuild_stories(conn)} stories reagrupadas")
     elif args.cmd == "simhash":
         print(f"{simhash_backfill(conn)} hashes calculados; {rebuild_stories(conn)} stories reagrupadas")
     elif args.cmd == "judge":

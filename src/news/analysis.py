@@ -165,8 +165,10 @@ def call_llm(prompt: str, client: httpx.Client) -> Optional[dict]:
     return None
 
 
-def input_hash(article_ids: List[int]) -> str:
-    return hashlib.sha256(f"{PROMPT_VERSION}|{MODEL}|{sorted(article_ids)}".encode()).hexdigest()[:16]
+def input_hash(article_ids: List[int], texts: Optional[List[str]] = None) -> str:
+    """Muda se mudar o conjunto de artigos, o modelo, o prompt ou o texto (ex.: nova limpeza de boilerplate)."""
+    blob = f"{PROMPT_VERSION}|{MODEL}|{sorted(article_ids)}|{'|'.join(sorted(texts or []))}"
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
 TOPIC_COS = 0.85  # e5 comprime scores: abaixo disso nem o assunto é parecido
@@ -204,7 +206,7 @@ def _articles(conn, story_id: int) -> List[dict]:
 
 def analyze_story(conn, story_id: int, client: httpx.Client, force: bool = False) -> Optional[str]:
     arts = _articles(conn, story_id)
-    h = input_hash([a["id"] for a in arts])
+    h = input_hash([a["id"] for a in arts], [(a["body"] or a["lede"] or "") for a in arts])
     if not force and conn.execute("SELECT 1 FROM story_analysis WHERE story_id=%s AND input_hash=%s",
                                   (story_id, h)).fetchone():
         return None  # cache: nada mudou
