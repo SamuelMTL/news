@@ -1,0 +1,88 @@
+-- Schema da Fase 0 (docs/arquitetura.md §3 e §6.1).
+-- Ordem: story antes de article (FK). Tabelas de clusterização/análise
+-- ficam criadas desde já para não exigir migração na Fase 1.
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE source (
+  id                    SERIAL PRIMARY KEY,
+  name                  TEXT NOT NULL,
+  homepage              TEXT NOT NULL,
+  feed_url              TEXT UNIQUE NOT NULL,
+  feed_type             TEXT NOT NULL DEFAULT 'rss',
+  country               CHAR(2) NOT NULL DEFAULT 'BR',
+  language              TEXT NOT NULL DEFAULT 'pt-BR',
+  areas                 TEXT[] NOT NULL DEFAULT '{}',
+  outlet_type           TEXT,
+  is_agency             BOOLEAN NOT NULL DEFAULT FALSE,
+  editorial_note        TEXT,
+  active                BOOLEAN NOT NULL DEFAULT TRUE,
+  poll_interval_minutes INT NOT NULL DEFAULT 15,
+  last_ok_at            TIMESTAMPTZ,
+  last_error            TEXT,
+  consecutive_failures  INT NOT NULL DEFAULT 0,
+  next_poll_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+  etag                  TEXT,
+  last_modified         TEXT,
+  field_map             JSONB NOT NULL DEFAULT '{}',
+  url_rules             JSONB NOT NULL DEFAULT '{}'
+);
+
+CREATE TABLE story (
+  id                    BIGSERIAL PRIMARY KEY,
+  centroid              VECTOR(768),
+  title                 TEXT,
+  areas                 TEXT[],
+  first_seen_at         TIMESTAMPTZ NOT NULL,
+  last_seen_at          TIMESTAMPTZ NOT NULL,
+  article_count         INT NOT NULL DEFAULT 0,
+  distinct_source_count INT NOT NULL DEFAULT 0,
+  status                TEXT NOT NULL DEFAULT 'open'
+);
+CREATE INDEX ON story (status, last_seen_at DESC);
+
+CREATE TABLE article (
+  id                  BIGSERIAL PRIMARY KEY,
+  source_id           INT NOT NULL REFERENCES source(id),
+  url_canonical       TEXT UNIQUE NOT NULL,
+  url_original        TEXT NOT NULL,
+  title               TEXT NOT NULL,
+  lede                TEXT,
+  body                TEXT,
+  body_status         TEXT NOT NULL DEFAULT 'pending', -- pending | full | partial | paywalled | failed
+  authors             TEXT[],
+  published_at        TIMESTAMPTZ,
+  published_inferred  BOOLEAN NOT NULL DEFAULT FALSE,  -- §6.1 item 0.6
+  fetched_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+  simhash             BIGINT,
+  embedding           VECTOR(768),
+  entities            JSONB,
+  story_id            BIGINT REFERENCES story(id),
+  republication_of    BIGINT REFERENCES article(id)
+);
+CREATE INDEX ON article USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX ON article (published_at DESC);
+CREATE INDEX ON article (story_id);
+CREATE INDEX ON article (source_id, published_at DESC);
+CREATE INDEX ON article (body_status) WHERE body_status = 'pending';
+
+CREATE TABLE story_analysis (
+  story_id      BIGINT PRIMARY KEY REFERENCES story(id) ON DELETE CASCADE,
+  generated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  model         TEXT NOT NULL,
+  input_hash    TEXT NOT NULL,
+  consensus     JSONB,
+  divergences   JSONB,
+  exclusives    JSONB,
+  framing       JSONB,
+  coverage_gap  JSONB
+);
+
+CREATE TABLE fetch_log (
+  id             BIGSERIAL PRIMARY KEY,
+  source_id      INT NOT NULL REFERENCES source(id),
+  started_at     TIMESTAMPTZ NOT NULL,
+  http_status    INT,
+  items_seen     INT,
+  items_new      INT,
+  error          TEXT
+);

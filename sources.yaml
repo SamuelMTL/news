@@ -1,0 +1,38 @@
+# Fontes verificadas como ativas em 09/09/2026 (docs/arquitetura.md §6).
+# TODO: trocar G1 e Folha pelos feeds por editoria (§6.1) depois de verificá-los;
+#       as URLs de editoria citadas no doc ainda não foram testadas.
+sources:
+  - {name: Agência Brasil, homepage: "https://agenciabrasil.ebc.com.br", feed_url: "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", areas: [geral], outlet_type: oficial}
+  - {name: Poder360, homepage: "https://www.poder360.com.br", feed_url: "https://www.poder360.com.br/feed/", areas: [politica, economia], outlet_type: jornal}
+  - {name: Metrópoles, homepage: "https://www.metropoles.com", feed_url: "https://www.metropoles.com/feed", areas: [geral, df], outlet_type: jornal}
+  - {name: Nexo Jornal, homepage: "https://www.nexojornal.com.br", feed_url: "https://www.nexojornal.com.br/rss.xml", areas: [analise, contexto], outlet_type: jornal}
+  - {name: CartaCapital, homepage: "https://www.cartacapital.com.br", feed_url: "https://www.cartacapital.com.br/feed/", areas: [politica], outlet_type: revista}
+  - {name: Gazeta do Povo (República), homepage: "https://www.gazetadopovo.com.br", feed_url: "https://www.gazetadopovo.com.br/feed/rss/republica.xml", areas: [politica], outlet_type: jornal}
+  - {name: Revista Oeste, homepage: "https://revistaoeste.com", feed_url: "https://revistaoeste.com/feed/", areas: [politica], outlet_type: revista}
+  - {name: Brasil de Fato, homepage: "https://www.brasildefato.com.br", feed_url: "https://www.brasildefato.com.br/feed/", areas: [politica, movimentos], outlet_type: independente}
+  - {name: Intercept Brasil, homepage: "https://www.intercept.com.br", feed_url: "https://www.intercept.com.br/feed/", areas: [investigativo], outlet_type: independente}
+  - {name: Agência Pública, homepage: "https://apublica.org", feed_url: "https://apublica.org/feed/", areas: [investigativo], outlet_type: independente}
+  - {name: InfoMoney, homepage: "https://www.infomoney.com.br", feed_url: "https://www.infomoney.com.br/feed/", areas: [economia, mercado], outlet_type: especializada}
+  - {name: Tecnoblog, homepage: "https://tecnoblog.net", feed_url: "https://tecnoblog.net/feed/", areas: [tecnologia], outlet_type: especializada}
+  - {name: Olhar Digital, homepage: "https://olhardigital.com.br", feed_url: "https://olhardigital.com.br/feed/", areas: [tecnologia, ciencia], outlet_type: especializada}
+  - name: G1
+    homepage: "https://g1.globo.com"
+    feed_url: "https://g1.globo.com/rss/g1/"
+    areas: [geral]
+    outlet_type: jornal
+    field_map: {lede: atom_subtitle, canonical: guid, body_fallback: description}
+  - name: Folha de S.Paulo
+    homepage: "https://www.folha.uol.com.br"
+    feed_url: "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml"
+    areas: [geral]
+    outlet_type: jornal
+  - name: BBC News Brasil
+    homepage: "https://www.bbc.com/portuguese"
+    feed_url: "https://feeds.bbci.co.uk/portuguese/rss.xml"
+    areas: [internacional, geral]
+    outlet_type: jornal
+    field_map: {lede: description, canonical: link, image: media_thumbnail}
+    url_rules:
+      host_map: {bbc.co.uk: bbc.com}
+      strip_params: [at_medium, at_campaign]
+      exclude_path: [/live/]
