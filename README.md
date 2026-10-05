@@ -14,3 +14,9 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
 
 `DATABASE_URL` sobrescreve a conexão padrão (`postgresql://news:news@localhost:5432/news`).
+
+## Juiz de "mesmo fato" (local, sem API)
+
+O embedding só gera candidatos (cosseno ≥ 0,88 e ≤ 6h entre publicações); a decisão final usa um
+LLM local via Ollama (`brew install ollama && ollama pull qwen2.5:7b`). Avaliação em
+`scripts/eval_judge.py` contra `data/reference_pairs_rotulado.csv`.
