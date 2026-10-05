@@ -18,6 +18,7 @@ with open("data/reference_pairs.csv", encoding="utf-8") as f:
         pairs.append({"key": f'{row["id_a"]}-{row["id_b"]}', "a": arts[0], "b": arts[1]})
 
 TEMPLATE = open("scripts/rotular_template.html", encoding="utf-8").read()
-html = TEMPLATE.replace("__PAIRS__", json.dumps(pairs, ensure_ascii=False))
+html = (TEMPLATE.replace("__PAIRS__", json.dumps(pairs, ensure_ascii=False))
+        .replace("__STORE__", "news-rotulos-v1").replace("__OUT__", "reference_pairs_rotulado.csv"))
 open("data/rotular.html", "w", encoding="utf-8").write(html)
 print(len(pairs), "pares ->", "data/rotular.html")

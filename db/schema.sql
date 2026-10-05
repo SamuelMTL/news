@@ -87,3 +87,16 @@ CREATE TABLE fetch_log (
   items_new      INT,
   error          TEXT
 );
+
+-- Julgamentos "mesmo fato?" do LLM local sobre pares candidatos (Fase 1)
+CREATE TABLE pair_judgement (
+  article_a   BIGINT NOT NULL REFERENCES article(id) ON DELETE CASCADE,
+  article_b   BIGINT NOT NULL REFERENCES article(id) ON DELETE CASCADE,
+  cosine      REAL NOT NULL,
+  dt_hours    REAL NOT NULL,
+  same_fact   BOOLEAN NOT NULL,
+  reason      TEXT,
+  model       TEXT NOT NULL,
+  judged_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (article_a, article_b)
+);

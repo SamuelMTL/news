@@ -51,7 +51,7 @@
 </main>
 <script>
 const PAIRS = __PAIRS__;
-const STORE = "news-rotulos-v1";
+const STORE = "__STORE__";
 let labels = {};
 try { labels = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
 let i = Math.max(0, PAIRS.findIndex(p => !(p.key in labels)));
@@ -106,7 +106,7 @@ function exportCsv() {
   }
   const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(",")).join("\n")], {type: "text/csv;charset=utf-8"});
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "reference_pairs_rotulado.csv"; a.click();
+  a.href = URL.createObjectURL(blob); a.download = "__OUT__"; a.click();
 }
 
 document.addEventListener("keydown", e => {
