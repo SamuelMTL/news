@@ -10,7 +10,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 import trafilatura
 
-from .boilerplate import clean_body
+from .boilerplate import AUTO_GENERATED_PATTERN, clean_body, is_auto_generated
 from .collector import USER_AGENT
 
 PARTIAL_BELOW = 400     # chars: abaixo disso o corpo é tratado como parcial
@@ -109,8 +109,8 @@ def extract_pending(conn, limit: int = 100) -> int:
                 except httpx.HTTPError:
                     body = None
             clean = clean_body(r["source_name"], body)
-            conn.execute("UPDATE article SET body=%s, body_raw=%s, body_status=%s, paywall_declared=%s WHERE id=%s",
-                         (clean, body, classify(clean), paywall, r["id"]))
+            conn.execute("UPDATE article SET body=%s, body_raw=%s, body_status=%s, paywall_declared=%s, auto_generated=%s "
+                         "WHERE id=%s", (clean, body, classify(clean), paywall, is_auto_generated(body), r["id"]))
             done += 1
     return done
 
@@ -118,6 +118,8 @@ def extract_pending(conn, limit: int = 100) -> int:
 def reclean_bodies(conn) -> int:
     """Refaz a limpeza dos corpos já gravados (sem baixar nada). Devolve quantos mudaram."""
     conn.execute("UPDATE article SET body_raw=body WHERE body_raw IS NULL AND body IS NOT NULL")
+    conn.execute("UPDATE article SET auto_generated = (body_raw ~ %s) WHERE body_raw IS NOT NULL",
+                 (AUTO_GENERATED_PATTERN,))
     rows = conn.execute("""SELECT a.id, a.body, a.body_raw, a.body_status, so.name source_name FROM article a
                            JOIN source so ON so.id=a.source_id WHERE a.body_raw IS NOT NULL""").fetchall()
     changed = 0

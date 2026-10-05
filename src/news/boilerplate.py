@@ -66,3 +66,13 @@ def clean_body(source_name: str, body: Optional[str]) -> Optional[str]:
     drops = [re.compile(p) for p in rule.get("drop", [])]
     lines = [ln for ln in lines if not any(d.fullmatch(ln.strip()) for d in drops)]
     return "\n".join(lines)
+
+
+# Aviso que o G1 publica nas reportagens geradas a partir de dados do TSE.
+AUTO_GENERATED_PATTERN = r"Esta reportagem foi (gerada|produzida) (automaticamente|de modo automatizado)"
+AUTO_RE = re.compile(AUTO_GENERATED_PATTERN)
+
+
+def is_auto_generated(raw_body: Optional[str]) -> bool:
+    """Detecta pelo aviso no texto ORIGINAL (antes da limpeza, que remove o aviso)."""
+    return bool(raw_body and AUTO_RE.search(raw_body))

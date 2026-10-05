@@ -32,3 +32,11 @@ def test_cut_marker_in_middle_of_long_article_keeps_content():
     body = "Início da matéria.\nLEIA TAMBÉM:\nVeja na lista abaixo os eleitos:\n" + lista + "\nFim."
     out = clean_body("G1", body)
     assert "LEIA TAMBÉM" not in out and "Candidato número 39" in out and out.endswith("Fim.")
+
+
+def test_auto_generated_detected_from_raw_before_cleaning():
+    from news.boilerplate import clean_body, is_auto_generated
+    raw = "Resultado em Caeté.\nEsta reportagem foi gerada automaticamente com base nos dados do TSE."
+    assert is_auto_generated(raw)
+    assert not is_auto_generated(clean_body("G1", raw))  # a limpeza tira o aviso: por isso detecta no original
+    assert not is_auto_generated("Reportagem normal.") and not is_auto_generated(None)

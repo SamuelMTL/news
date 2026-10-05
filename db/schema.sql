@@ -49,6 +49,7 @@ CREATE TABLE article (
   lede                TEXT,
   body                TEXT,                   -- corpo limpo de boilerplate (news.boilerplate)
   body_raw            TEXT,                   -- corpo como extraído, p/ refazer a limpeza
+  auto_generated      BOOLEAN NOT NULL DEFAULT FALSE,  -- reportagem gerada por máquina (ex.: resultado por município no G1)
   body_status         TEXT NOT NULL DEFAULT 'pending', -- pending | full | partial | failed (completude do texto)
   paywall_declared    BOOLEAN NOT NULL DEFAULT FALSE,  -- editor declara paywall (JSON-LD); não implica corpo truncado
   authors             TEXT[],

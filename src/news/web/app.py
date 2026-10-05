@@ -91,18 +91,19 @@ def story(request: Request, story_id: int):
 
 
 @app.get("/artigos")
-def articles(request: Request, fonte: Optional[int] = None, area: Optional[str] = None):
+def articles(request: Request, fonte: Optional[int] = None, area: Optional[str] = None, auto: int = 0):
     conn = connect()
     rows = conn.execute("""
         SELECT a.id, a.title, a.url_original, a.published_at, a.body_status, a.paywall_declared, a.story_id,
-               a.republication_of,
+               a.republication_of, a.auto_generated,
                so.id source_id, so.name source_name
         FROM article a JOIN source so ON so.id=a.source_id
         WHERE (%s::int IS NULL OR so.id=%s) AND (%s::text IS NULL OR %s = ANY(so.areas))
-        ORDER BY a.published_at DESC LIMIT 200""", (fonte, fonte, area, area)).fetchall()
+          AND (%s = 1 OR NOT a.auto_generated)
+        ORDER BY a.published_at DESC LIMIT 200""", (fonte, fonte, area, area, auto)).fetchall()
     sources = conn.execute("SELECT id, name FROM source ORDER BY name").fetchall()
     areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
-    return _render(request, "articles.html", rows=rows, sources=sources, areas=areas, fonte=fonte, area=area)
+    return _render(request, "articles.html", rows=rows, sources=sources, areas=areas, fonte=fonte, area=area, auto=auto)
 
 
 @app.get("/fontes")

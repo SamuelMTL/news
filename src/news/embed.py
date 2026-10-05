@@ -36,7 +36,7 @@ def encode(texts: List[str]):
 
 def embed_pending(conn, limit: int = 1000) -> int:
     rows = conn.execute(
-        "SELECT id, title, lede FROM article WHERE embedding IS NULL "
+        "SELECT id, title, lede FROM article WHERE embedding IS NULL AND NOT auto_generated "
         "ORDER BY published_at DESC LIMIT %s", (limit,)).fetchall()
     for i in range(0, len(rows), BATCH):
         chunk = rows[i:i + BATCH]

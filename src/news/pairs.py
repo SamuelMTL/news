@@ -14,6 +14,7 @@ _CANDIDATES = """
   FROM article a JOIN article b ON a.id<b.id AND a.source_id<>b.source_id
   JOIN source sa ON sa.id=a.source_id JOIN source sb ON sb.id=b.source_id
   WHERE a.embedding IS NOT NULL AND b.embedding IS NOT NULL
+    AND NOT a.auto_generated AND NOT b.auto_generated
     AND 1-(a.embedding<=>b.embedding) >= %s
     AND abs(extract(epoch from a.published_at-b.published_at)) <= %s*3600
     AND NOT EXISTS (SELECT 1 FROM pair_judgement j
