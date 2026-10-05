@@ -24,7 +24,7 @@ Responda false se:
 
 Na dúvida, responda false.
 
-MATÉRIA A ({fonte_a}):
+{exemplos}MATÉRIA A ({fonte_a}):
 Título: {titulo_a}
 Chamada: {chamada_a}
 
@@ -35,13 +35,26 @@ Chamada: {chamada_b}
 Responda apenas JSON: {{"motivo": "<uma frase>", "mesmo_fato": true|false}}"""
 
 
-def same_fact(a: dict, b: dict, client: httpx.Client = None) -> Tuple[bool, str]:
+def format_examples(examples) -> str:
+    """examples: [{a:{titulo,chamada}, b:{...}, mesmo_fato: bool, motivo: str}] -> bloco few-shot."""
+    if not examples:
+        return ""
+    out = ["EXEMPLOS DE DECISÕES CORRETAS (siga este mesmo rigor):\n"]
+    for n, e in enumerate(examples, 1):
+        out.append(f"Exemplo {n}:\n  A: {e['a']['titulo']} — {(e['a']['chamada'] or '')[:160]}\n"
+                   f"  B: {e['b']['titulo']} — {(e['b']['chamada'] or '')[:160]}\n"
+                   f"  Resposta: {json.dumps({'motivo': e['motivo'], 'mesmo_fato': e['mesmo_fato']}, ensure_ascii=False)}\n")
+    return "\n".join(out) + "\nAgora a comparação real:\n\n"
+
+
+def same_fact(a: dict, b: dict, client: httpx.Client = None, examples=None) -> Tuple[bool, str]:
     """a, b: dicts com fonte, titulo, chamada. Retorna (mesmo_fato, motivo)."""
     prompt = PROMPT.format(
+        exemplos=format_examples(examples),
         fonte_a=a["fonte"], titulo_a=a["titulo"], chamada_a=(a["chamada"] or "(sem chamada)")[:500],
         fonte_b=b["fonte"], titulo_b=b["titulo"], chamada_b=(b["chamada"] or "(sem chamada)")[:500])
     body = {"model": MODEL, "stream": False, "format": "json",
-            "options": {"temperature": 0, "num_ctx": 2048},
+            "options": {"temperature": 0, "num_ctx": 4096},
             "messages": [{"role": "user", "content": prompt}]}
     own = client is None
     client = client or httpx.Client(timeout=120)
