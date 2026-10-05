@@ -1,6 +1,7 @@
 """Few-shot vs. prompt base, com split: exemplos só da metade 'treino', medição só na metade 'teste'."""
 import csv
 import json
+import os
 import random
 import time
 
@@ -61,6 +62,8 @@ def report(name, res, region_only=False):
 
 t0 = time.time()
 base = run(None); print(f"base: {time.time()-t0:.0f}s", flush=True)
+if os.environ.get("ONLY_BASE") == "1":
+    report("base (todos)", base); report("base (região candidata)", base, True); raise SystemExit
 few = run(examples); print(f"few-shot: {time.time()-t0:.0f}s", flush=True)
 for nm, res in (("base", base), ("few-shot", few)):
     report(nm + " (todos)", res); report(nm + " (região candidata)", res, True)

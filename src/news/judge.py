@@ -5,12 +5,13 @@ O embedding só gera candidatos; a decisão final lê título + chamada dos dois
 from __future__ import annotations
 
 import json
+import os
 from typing import Tuple
 
 import httpx
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "qwen2.5:7b"
+MODEL = os.environ.get("NEWS_JUDGE_MODEL", "qwen2.5:7b")
 
 PROMPT = """Você compara duas matérias de jornal e decide se elas relatam O MESMO FATO ESPECÍFICO.
 
