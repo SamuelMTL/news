@@ -5,7 +5,7 @@ import httpx
 
 from .judge import MODEL, same_fact
 
-COS, HORAS = 0.88, 6  # candidatos: cosseno >= COS e <= HORAS entre publicações
+COS, HORAS = 0.90, 6  # candidatos: cosseno >= COS e <= HORAS entre publicações (0,88 até 05/10; subiu p/ reduzir a fila do juiz)
 
 _CANDIDATES = """
   SELECT a.id ia, b.id ib, 1-(a.embedding<=>b.embedding) cos,
