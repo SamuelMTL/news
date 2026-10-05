@@ -9,10 +9,12 @@ from pathlib import Path
 import yaml
 from psycopg.types.json import Jsonb
 
+from .cluster import rebuild_stories
 from .collector import collect_once
 from .db import connect
 from .embed import embed_pending
 from .extract import extract_pending
+from .pairs import judge_candidates
 
 SOURCES_FILE = Path(__file__).resolve().parents[2] / "sources.yaml"
 
@@ -46,7 +48,7 @@ def stats(conn) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "judge", "cluster", "run", "stats"])
     args = ap.parse_args()
     conn = connect()
     if args.cmd == "seed":
@@ -57,12 +59,22 @@ def main() -> None:
         print(f"{extract_pending(conn)} artigos extraídos")
     elif args.cmd == "embed":
         print(f"{embed_pending(conn)} artigos com embedding")
+    elif args.cmd == "judge":
+        print(f"{judge_candidates(conn, limit=100000)} pares julgados")
+    elif args.cmd == "cluster":
+        print(f"{rebuild_stories(conn)} stories")
     elif args.cmd == "stats":
         stats(conn)
     else:  # run: loop simples; estágios independentes, a fila é o banco (§2)
         while True:
             asyncio.run(collect_once(conn))
             extract_pending(conn)
+            embed_pending(conn)
+            try:  # Ollama fora do ar não pode derrubar a coleta
+                if judge_candidates(conn, limit=50):
+                    rebuild_stories(conn)
+            except Exception as exc:  # noqa: BLE001
+                print(f"juiz indisponível: {exc}", flush=True)
             time.sleep(60)
 
 

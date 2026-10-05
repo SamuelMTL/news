@@ -120,3 +120,15 @@ def test_embed_text_and_vector_format():
     assert article_text(" Título ", " Chamada ") == "passage: Título. Chamada"
     assert article_text("Só título", "") == "passage: Só título"
     assert to_pgvector([0.5, -1.0]) == "[0.500000,-1.000000]"
+
+
+def test_complete_linkage_blocks_chain_through_false_edge():
+    from news.cluster import complete_linkage
+    # A~B e B~C aprovados, A~C não: só o par mais forte (A,B) agrupa; C fica de fora
+    groups = complete_linkage([(1, 2, 0.95), (2, 3, 0.91)])
+    assert groups == [{1, 2}]
+    # triângulo completo vira um grupo só
+    assert complete_linkage([(1, 2, 0.95), (2, 3, 0.91), (1, 3, 0.90)]) == [{1, 2, 3}]
+    # grupos independentes
+    assert sorted(map(sorted, complete_linkage([(1, 2, 0.9), (3, 4, 0.9)]))) == [[1, 2], [3, 4]]
+    assert complete_linkage([]) == []

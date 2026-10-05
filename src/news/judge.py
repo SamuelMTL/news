@@ -11,7 +11,7 @@ from typing import Tuple
 import httpx
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = os.environ.get("NEWS_JUDGE_MODEL", "qwen2.5:7b")
+MODEL = os.environ.get("NEWS_JUDGE_MODEL", "qwen2.5:14b")
 
 PROMPT = """Você compara duas matérias de jornal e decide se elas relatam O MESMO FATO ESPECÍFICO.
 
