@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import urlencode
 from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
@@ -48,6 +49,18 @@ def highlight(text: str) -> Markup:
 
 templates.env.filters["excerpt"] = excerpt
 templates.env.filters["hl"] = highlight
+templates.env.filters["qs"] = lambda d: urlencode({k: v for k, v in d.items() if v})
+
+
+PAGE = 40
+
+
+def _date(v: Optional[str]) -> Optional[str]:
+    """Aceita só YYYY-MM-DD válido; qualquer outra coisa vira 'sem filtro'."""
+    try:
+        return datetime.strptime(v, "%Y-%m-%d").date().isoformat() if v else None
+    except ValueError:
+        return None
 
 
 def _render(request: Request, name: str, **ctx):
@@ -55,7 +68,10 @@ def _render(request: Request, name: str, **ctx):
 
 
 @app.get("/")
-def index(request: Request, area: Optional[str] = None):
+def index(request: Request, area: Optional[str] = None, de: Optional[str] = None,
+          ate: Optional[str] = None, pagina: int = 1):
+    de, ate = _date(de), _date(ate)
+    pagina = max(pagina, 1)
     conn = connect()
     areas = [r["a"] for r in conn.execute(
         "SELECT DISTINCT unnest(areas) a FROM story ORDER BY a")]
@@ -67,8 +83,13 @@ def index(request: Request, area: Optional[str] = None):
                (SELECT count(*) FROM article a WHERE a.story_id=s.id AND a.republication_of IS NOT NULL) copies
         FROM story s LEFT JOIN story_analysis an ON an.story_id=s.id
         WHERE (%s::text IS NULL OR %s = ANY(s.areas))
-        ORDER BY s.last_seen_at DESC""", (area, area)).fetchall()
-    return _render(request, "index.html", stories=stories, areas=areas, area=area)
+          AND (%s::date IS NULL OR s.last_seen_at >= %s::date::timestamp AT TIME ZONE 'America/Sao_Paulo')
+          AND (%s::date IS NULL OR s.last_seen_at < (%s::date + 1)::timestamp AT TIME ZONE 'America/Sao_Paulo')
+        ORDER BY s.last_seen_at DESC LIMIT %s OFFSET %s""",
+        (area, area, de, de, ate, ate, PAGE + 1, (pagina - 1) * PAGE)).fetchall()
+    more = len(stories) > PAGE
+    return _render(request, "index.html", stories=stories[:PAGE], areas=areas, area=area,
+                   de=de, ate=ate, pagina=pagina, more=more)
 
 
 @app.get("/story/{story_id}")

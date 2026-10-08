@@ -32,5 +32,5 @@ são derivadas das exclusivas; fontes com paywall declarado são sinalizadas (te
 
 ## Interface web
 
-`news web` sobe em http://127.0.0.1:8000: stories com comparação lado a lado (`/story/<id>`), artigos por fonte e
+`news web` sobe em http://127.0.0.1:8000: busca textual (`/busca`, português sem acento, aceita "frase" e -termo), stories com comparação lado a lado (`/story/<id>`), artigos por fonte e
 área (`/artigos`) e saúde das fontes (`/fontes`). Somente leitura; só escuta em localhost.

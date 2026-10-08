@@ -9,7 +9,10 @@
       <option value="">todas</option>
       {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a }}</option>{% endfor %}
     </select></label>
-  <span class="mute">{{ stories|length }} stor{{ 'y' if stories|length == 1 else 'ies' }}</span>
+  <label>De <input type="date" name="de" value="{{ de or '' }}" onchange="this.form.submit()"></label>
+  <label>até <input type="date" name="ate" value="{{ ate or '' }}" onchange="this.form.submit()"></label>
+  {% if area or de or ate %}<a href="/">limpar</a>{% endif %}
+  <span class="mute">{{ stories|length }}{{ '+' if more }} stor{{ 'y' if stories|length == 1 else 'ies' }}</span>
 </form>
 <div class="stack">
 {% for s in stories %}
@@ -27,4 +30,11 @@
   <p class="mute">Nenhuma story ainda{% if area %} nesta área{% endif %}.</p>
 {% endfor %}
 </div>
+{% if pagina > 1 or more %}
+<p style="display:flex;gap:16px;justify-content:space-between;margin-top:20px">
+  <span>{% if pagina > 1 %}<a href="?{{ {'area':area,'de':de,'ate':ate,'pagina':pagina-1}|qs }}">← mais recentes</a>{% endif %}</span>
+  <span class="mute">página {{ pagina }}</span>
+  <span>{% if more %}<a href="?{{ {'area':area,'de':de,'ate':ate,'pagina':pagina+1}|qs }}">mais antigas →</a>{% endif %}</span>
+</p>
+{% endif %}
 {% endblock %}
