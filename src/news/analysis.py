@@ -152,7 +152,7 @@ def normalize(raw: dict, n: int, texts: Optional[Dict[int, str]] = None) -> dict
 
 
 def call_llm(prompt: str, client: httpx.Client) -> Optional[dict]:
-    body = {"model": MODEL, "stream": False, "format": "json",
+    body = {"model": MODEL, "stream": False, "format": "json", "keep_alive": "30s",
             "options": {"temperature": 0, "num_ctx": 8192},
             "messages": [{"role": "user", "content": prompt}]}
     for _ in range(2):  # uma nova tentativa se o JSON vier quebrado

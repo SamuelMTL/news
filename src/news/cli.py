@@ -82,6 +82,8 @@ def main() -> None:
     ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "clean", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
     ap.add_argument("story_id", nargs="?", type=int)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--with-llm", action="store_true",
+                    help="run: também julga pares e analisa stories a cada ciclo (mantém o Ollama carregado)")
     args = ap.parse_args()
     if args.cmd == "web":
         import uvicorn
@@ -103,7 +105,7 @@ def main() -> None:
     elif args.cmd == "simhash":
         print(f"{simhash_backfill(conn)} hashes calculados; {rebuild_stories(conn)} stories reagrupadas")
     elif args.cmd == "judge":
-        print(f"{judge_candidates(conn, limit=100000)} pares julgados")
+        print(f"{judge_candidates(conn, limit=100000)} pares julgados; {rebuild_stories(conn)} stories")
     elif args.cmd == "cluster":
         print(f"{rebuild_stories(conn)} stories")
     elif args.cmd == "analyze":
@@ -118,12 +120,13 @@ def main() -> None:
             extract_pending(conn)
             embed_pending(conn)
             simhash_backfill(conn)
-            try:  # Ollama fora do ar não pode derrubar a coleta
-                if judge_candidates(conn, limit=50):
-                    rebuild_stories(conn)
-                analyze_pending(conn, limit=2)
-            except Exception as exc:  # noqa: BLE001
-                print(f"juiz indisponível: {exc}", flush=True)
+            if args.with_llm:
+                try:  # Ollama fora do ar não pode derrubar a coleta
+                    if judge_candidates(conn, limit=50):
+                        rebuild_stories(conn)
+                    analyze_pending(conn, limit=2)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"juiz indisponível: {exc}", flush=True)
             time.sleep(60)
 
 
