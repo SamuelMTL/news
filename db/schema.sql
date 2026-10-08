@@ -104,3 +104,17 @@ CREATE TABLE pair_judgement (
   judged_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (article_a, article_b, model)
 );
+
+-- Feedback manual na UI (agrupamento por artigo, área por story). Gabarito para melhorar juiz e classificação de área.
+CREATE TABLE IF NOT EXISTS feedback (
+  id          BIGSERIAL PRIMARY KEY,
+  story_id    BIGINT NOT NULL,
+  kind        TEXT NOT NULL,          -- grouping (article_id) | area (area avaliada) | area_missing (area que faltou)
+  verdict     TEXT NOT NULL,          -- ok | no
+  article_id  BIGINT,
+  area        TEXT,
+  story_title TEXT,
+  story_article_ids BIGINT[],         -- snapshot: stories são reconstruídas, o rótulo precisa sobreviver
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS feedback_key ON feedback (story_id, kind, COALESCE(article_id, 0), COALESCE(area, ''));

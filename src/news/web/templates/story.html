@@ -7,6 +7,11 @@
   {% for a in (st.areas or []) %} · {{ a }}{% endfor %}</p>
 
 <style>
+  .fb { display:inline-flex; gap:4px; vertical-align:middle; }
+  .fb button { padding:1px 9px; min-height:0; font-size:13px; cursor:pointer; }
+  .fb button.sel-ok { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .fb button.sel-no { background:#b3261e; color:#fff; border-color:#b3261e; }
+  .areafb { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin:0 0 14px; font-size:14px; }
   .cols { display:grid; grid-template-columns:repeat({{ [cols|length, 3]|min }}, minmax(0,1fr)); gap:16px; align-items:start; }
   @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
   .col h3 { font-size:19px; line-height:1.3; margin:6px 0 8px; }
@@ -16,6 +21,19 @@
   .pos { border-left:3px solid var(--line); padding-left:10px; margin:6px 0; }
   details summary { cursor:pointer; color:var(--accent); font-size:14px; margin:4px 0; }
 </style>
+
+{% macro fbbtns(kind, article_id, area) %}{% set v = fb.get((kind, article_id or area)) %}
+<span class="fb" data-kind="{{ kind }}" data-article="{{ article_id or '' }}" data-area="{{ area or '' }}">
+  <button type="button" data-v="ok" class="{{ 'sel-ok' if v == 'ok' }}" title="Faz sentido">✓</button><button type="button" data-v="no" class="{{ 'sel-no' if v == 'no' }}" title="Não faz sentido">✗</button>
+</span>{% endmacro %}
+
+<div class="areafb"><span class="mute">Esta story é de:</span>
+  {% for a in (st.areas or []) %}<span><span class="chip">{{ a }}</span>{{ fbbtns('area', None, a) }}</span>{% endfor %}
+  <span class="mute">faltou área?</span>
+  <select id="area-missing"><option value="">—</option>
+    {% for a in all_areas if a not in (st.areas or []) %}<option value="{{ a }}" {{ 'selected' if fb.get(('area_missing', a)) == 'ok' }}>{{ a }}</option>{% endfor %}
+  </select>
+</div>
 
 <div class="stack">
 {% if st.distinct_source_count < 2 %}
@@ -48,7 +66,8 @@
   <div class="cols">
   {% for c in cols %}
     <div class="card col">
-      <div><span class="src">{{ c.a.source_name }}</span>{% if c.a.is_agency %} <span class="chip" title="Agência: produz conteúdo que outros veículos republicam">agência</span>{% endif %} <span class="mute">· {{ c.a.published_at|dt }}</span></div>
+      <div><span class="src">{{ c.a.source_name }}</span>{% if c.a.is_agency %} <span class="chip" title="Agência: produz conteúdo que outros veículos republicam">agência</span>{% endif %} <span class="mute">· {{ c.a.published_at|dt }}</span>
+        <div style="margin-top:4px"><span class="mute" style="font-size:13px">Pertence a esta story?</span> {{ fbbtns('grouping', c.a.id, None) }}</div></div>
       <h3><a href="{{ c.a.url_original }}" target="_blank" rel="noopener">{{ c.a.title }}</a></h3>
       <div>
         {% if c.basis == 'corpo' or (not c.basis and c.a.body_status in ('full','partial')) %}<span class="chip">texto da matéria</span>
@@ -87,4 +106,29 @@
     exclusivas e omissões são verificadas por programa. Isto descreve diferenças observáveis, não atribui orientação política nem diz quem está certo.</p>
 {% endif %}
 </div>
+<script>
+const STORY = {{ st.id }};
+async function send(body) {
+  const r = await fetch('/feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({story_id:STORY, ...body})});
+  if (!r.ok) throw new Error(await r.text());
+}
+document.querySelectorAll('.fb').forEach(box => box.addEventListener('click', async e => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  const verdict = btn.classList.contains('sel-' + btn.dataset.v) ? null : btn.dataset.v;
+  const kind = box.dataset.kind;
+  try {
+    await send({kind, verdict, article_id: kind === 'grouping' ? +box.dataset.article : null, area: box.dataset.area || null});
+    box.querySelectorAll('button').forEach(b => b.className = '');
+    if (verdict) btn.className = 'sel-' + verdict;
+  } catch (err) { alert('Não salvou: ' + err.message); }
+}));
+const miss = document.getElementById('area-missing'); let prev = miss.value;
+miss.addEventListener('change', async () => {
+  try {
+    if (prev) await send({kind:'area_missing', verdict:null, area:prev});
+    if (miss.value) await send({kind:'area_missing', verdict:'ok', area:miss.value});
+    prev = miss.value;
+  } catch (err) { alert('Não salvou: ' + err.message); miss.value = prev; }
+});
+</script>
 {% endblock %}

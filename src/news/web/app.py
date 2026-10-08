@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.templating import Jinja2Templates
 
 from ..db import connect
@@ -31,6 +31,13 @@ def excerpt(text: str, n: int = 700) -> str:
     return (cut[: stop + 1] if stop > n * 0.5 else cut.rsplit(" ", 1)[0]) + " …"
 
 
+def _ensure_feedback_table() -> None:
+    schema = (Path(__file__).parents[3] / "db" / "schema.sql").read_text()
+    conn = connect()
+    conn.execute(schema[schema.index("CREATE TABLE IF NOT EXISTS feedback"):])
+
+
+_ensure_feedback_table()
 templates.env.filters["dt"] = fmt_dt
 templates.env.filters["excerpt"] = excerpt
 
@@ -87,7 +94,38 @@ def story(request: Request, story_id: int):
                      "exclusives": [e for e in (an["exclusives"] if an else []) if e["source_id"] == sid],
                      "copies": copies.get(a["id"], []),
                      "text": text or ""})
-    return _render(request, "story.html", st=st, cols=cols, an=an, names=names)
+    fb = {}
+    for r in conn.execute("SELECT kind, verdict, article_id, area FROM feedback WHERE story_id=%s", (story_id,)):
+        fb[(r["kind"], r["article_id"] or r["area"])] = r["verdict"]
+    all_areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
+    return _render(request, "story.html", st=st, cols=cols, an=an, names=names, fb=fb, all_areas=all_areas)
+
+
+@app.post("/feedback")
+def feedback(payload: dict = Body(...)):
+    """verdict 'ok'/'no' grava (upsert); verdict null desfaz."""
+    kind, verdict = payload.get("kind"), payload.get("verdict")
+    story_id, article_id, area = payload.get("story_id"), payload.get("article_id"), payload.get("area")
+    if kind not in ("grouping", "area", "area_missing") or verdict not in ("ok", "no", None):
+        raise HTTPException(422, "feedback inválido")
+    if (kind == "grouping") != (article_id is not None) or (kind != "grouping" and not area):
+        raise HTTPException(422, "grouping exige article_id; area/area_missing exigem area")
+    conn = connect()
+    st = conn.execute("SELECT title FROM story WHERE id=%s", (story_id,)).fetchone()
+    if not st:
+        raise HTTPException(404, "story não encontrada")
+    key = (story_id, kind, article_id or 0, area or "")
+    if verdict is None:
+        conn.execute("DELETE FROM feedback WHERE story_id=%s AND kind=%s AND COALESCE(article_id,0)=%s AND COALESCE(area,'')=%s", key)
+    else:
+        ids = [r["id"] for r in conn.execute("SELECT id FROM article WHERE story_id=%s ORDER BY id", (story_id,))]
+        conn.execute("""INSERT INTO feedback (story_id, kind, verdict, article_id, area, story_title, story_article_ids)
+                        VALUES (%s,%s,%s,%s,%s,%s,%s)
+                        ON CONFLICT (story_id, kind, COALESCE(article_id,0), COALESCE(area,''))
+                        DO UPDATE SET verdict=EXCLUDED.verdict, created_at=now(),
+                                      story_title=EXCLUDED.story_title, story_article_ids=EXCLUDED.story_article_ids""",
+                     (story_id, kind, verdict, article_id, area, st["title"], ids))
+    return {"ok": True}
 
 
 @app.get("/artigos")
