@@ -10,7 +10,7 @@
   <label><input type="checkbox" name="auto" value="1" {{ 'checked' if auto }} onchange="this.form.submit()"> mostrar reportagens automáticas</label>
   <span class="mute">{{ rows|length }} mais recentes</span>
 </form>
-<div class="card" style="padding:6px 10px"><table>
+<div class="card tablewrap" style="padding:6px 10px"><table>
   <tr><th>Data</th><th>Fonte</th><th>Título</th><th>Texto</th><th>Story</th></tr>
   {% for r in rows %}<tr>
     <td class="mute" style="white-space:nowrap">{{ r.published_at|dt }}</td><td>{{ r.source_name }}</td>
