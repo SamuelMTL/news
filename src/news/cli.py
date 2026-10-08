@@ -82,6 +82,8 @@ def main() -> None:
     ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "clean", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
     ap.add_argument("story_id", nargs="?", type=int)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--since-hours", type=float, default=None,
+                    help="judge: só pares em que os dois artigos foram publicados nas últimas N horas")
     ap.add_argument("--with-llm", action="store_true",
                     help="run: também julga pares e analisa stories a cada ciclo (mantém o Ollama carregado)")
     args = ap.parse_args()
@@ -105,7 +107,7 @@ def main() -> None:
     elif args.cmd == "simhash":
         print(f"{simhash_backfill(conn)} hashes calculados; {rebuild_stories(conn)} stories reagrupadas")
     elif args.cmd == "judge":
-        print(f"{judge_candidates(conn, limit=100000)} pares julgados; {rebuild_stories(conn)} stories")
+        print(f"{judge_candidates(conn, limit=100000, since_hours=args.since_hours)} pares julgados; {rebuild_stories(conn)} stories")
     elif args.cmd == "cluster":
         print(f"{rebuild_stories(conn)} stories")
     elif args.cmd == "analyze":

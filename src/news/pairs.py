@@ -17,13 +17,15 @@ _CANDIDATES = """
     AND NOT a.auto_generated AND NOT b.auto_generated
     AND 1-(a.embedding<=>b.embedding) >= %s
     AND abs(extract(epoch from a.published_at-b.published_at)) <= %s*3600
+    AND (%s::float IS NULL OR (a.published_at > now() - make_interval(secs => %s*3600)
+                               AND b.published_at > now() - make_interval(secs => %s*3600)))
     AND NOT EXISTS (SELECT 1 FROM pair_judgement j
                     WHERE j.article_a=a.id AND j.article_b=b.id AND j.model=%s)
   ORDER BY cos DESC LIMIT %s"""
 
 
-def judge_candidates(conn, limit: int = 200, log=print) -> int:
-    rows = conn.execute(_CANDIDATES, (COS, HORAS, MODEL, limit)).fetchall()
+def judge_candidates(conn, limit: int = 200, log=print, since_hours: float = None) -> int:
+    rows = conn.execute(_CANDIDATES, (COS, HORAS, since_hours, since_hours, since_hours, MODEL, limit)).fetchall()
     done = 0
     with httpx.Client(timeout=300) as c:
         for r in rows:
