@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Busca · news{% endblock %}
+{% block content %}
+<h1>Busca</h1>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="termos, \"frase exata\", -excluir" style="width:min(360px,100%)">
+  <select name="area" onchange="this.form.submit()"><option value="">todas as áreas</option>
+    {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a }}</option>{% endfor %}</select>
+  <button type="submit">Buscar</button>
+  {% if q %}<span class="mute">{{ hits|length }}{{ '+' if hits|length == 100 }} resultado{{ '' if hits|length == 1 else 's' }}</span>{% endif %}
+</form>
+<div class="stack">
+{% for h in hits %}
+  <div class="card">
+    <div class="mute">{{ h.source_name }} · {{ h.published_at|dt }}{% if h.republication_of %} · <span class="chip">cópia</span>{% endif %}</div>
+    <div style="font-weight:600;font-size:17px;line-height:1.3"><a href="{{ h.url_original }}" target="_blank" rel="noopener">{{ h.title }}</a></div>
+    {% if h.snippet %}<div class="mute" style="margin-top:4px">{{ h.snippet|hl }}</div>{% endif %}
+    {% if h.story_id %}<div style="margin-top:6px;font-size:14px">Story: <a href="/story/{{ h.story_id }}">{{ h.story_title }}</a></div>{% endif %}
+  </div>
+{% else %}
+  {% if q %}<p class="mute">Nada encontrado para “{{ q }}”.</p>{% else %}<p class="mute">Busca em título, chamada e texto das matérias coletadas. Aceita "frase exata" e -termo para excluir.</p>{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

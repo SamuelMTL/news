@@ -118,3 +118,14 @@ CREATE TABLE IF NOT EXISTS feedback (
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS feedback_key ON feedback (story_id, kind, COALESCE(article_id, 0), COALESCE(area, ''));
+
+-- Busca textual (Fase 3): português, sem acento; título pesa mais que chamada, que pesa mais que corpo.
+CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE OR REPLACE FUNCTION f_unaccent(text) RETURNS text
+  LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT AS $$ SELECT public.unaccent('public.unaccent', $1) $$;
+ALTER TABLE article ADD COLUMN IF NOT EXISTS search_tsv tsvector GENERATED ALWAYS AS (
+  setweight(to_tsvector('portuguese', f_unaccent(coalesce(title, ''))), 'A') ||
+  setweight(to_tsvector('portuguese', f_unaccent(coalesce(lede, ''))), 'B') ||
+  setweight(to_tsvector('portuguese', f_unaccent(coalesce(left(body, 20000), ''))), 'C')
+) STORED;
+CREATE INDEX IF NOT EXISTS article_search_idx ON article USING gin (search_tsv);

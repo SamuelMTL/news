@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup, escape
 
 from ..db import connect
 
@@ -39,7 +40,14 @@ def _ensure_feedback_table() -> None:
 
 _ensure_feedback_table()
 templates.env.filters["dt"] = fmt_dt
+def highlight(text: str) -> Markup:
+    """Snippet do ts_headline: escapa o HTML e só então troca os marcadores por <mark>."""
+    safe = str(escape(text or ""))
+    return Markup(safe.replace("\x01", "<mark>").replace("\x02", "</mark>"))
+
+
 templates.env.filters["excerpt"] = excerpt
+templates.env.filters["hl"] = highlight
 
 
 def _render(request: Request, name: str, **ctx):
@@ -126,6 +134,29 @@ def feedback(payload: dict = Body(...)):
                                       story_title=EXCLUDED.story_title, story_article_ids=EXCLUDED.story_article_ids""",
                      (story_id, kind, verdict, article_id, area, st["title"], ids))
     return {"ok": True}
+
+
+@app.get("/busca")
+def search(request: Request, q: str = "", area: Optional[str] = None):
+    q = q.strip()[:200]
+    conn = connect()
+    areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
+    hits = []
+    if q:
+        rows = conn.execute("""
+            WITH qq AS (SELECT websearch_to_tsquery('portuguese', f_unaccent(%s)) tsq, websearch_to_tsquery('portuguese', %s) raw)
+            SELECT a.id, a.title, a.url_original, a.published_at, a.story_id, a.republication_of,
+                   so.name source_name, ts_rank_cd(a.search_tsv, qq.tsq) rank,
+                   ts_headline('portuguese', coalesce(nullif(a.lede, ''), left(a.body, 1500), ''), qq.raw,
+                               'MaxWords=35, MinWords=15, StartSel=\u0001, StopSel=\u0002') snippet
+            FROM article a JOIN source so ON so.id=a.source_id, qq
+            WHERE a.search_tsv @@ qq.tsq AND NOT a.auto_generated
+              AND (%s::text IS NULL OR %s = ANY(so.areas))
+            ORDER BY rank DESC, a.published_at DESC LIMIT 100""", (q, q, area, area)).fetchall()
+        titles = {r["id"]: r["title"] for r in conn.execute(
+            "SELECT id, title FROM story WHERE id = ANY(%s)", ([r["story_id"] for r in rows if r["story_id"]],))}
+        hits = [{**r, "story_title": titles.get(r["story_id"])} for r in rows]
+    return _render(request, "search.html", q=q, area=area, areas=areas, hits=hits)
 
 
 @app.get("/artigos")

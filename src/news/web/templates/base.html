@@ -30,6 +30,8 @@
   .tablewrap table { min-width:640px; }
   table { width:100%; border-collapse:collapse; font-size:14px; } th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--mute); font-weight:600; }
+  input[type=search] { font:inherit; font-size:15px; padding:4px 10px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); width:150px; }
+  mark { background:var(--warn-bg); color:inherit; border-radius:2px; padding:0 1px; }
   select, button { font:inherit; padding:5px 10px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
   @media (max-width:600px) { main { padding:16px 12px 40px; } .card { padding:14px; } h1 { font-size:21px; } select, button { min-height:40px; } }
   .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center; }
@@ -40,6 +42,7 @@
   <b>news</b>
   <a href="/" class="{{ 'on' if request.url.path == '/' or request.url.path.startswith('/story') }}">Stories</a>
   <a href="/artigos" class="{{ 'on' if request.url.path.startswith('/artigos') }}">Artigos</a>
+  <form action="/busca" method="get" style="margin:0"><input type="search" name="q" value="{{ q or '' }}" placeholder="Buscar" aria-label="Buscar"></form>
   <a href="/fontes" class="{{ 'on' if request.url.path.startswith('/fontes') }}">Fontes</a>
 </div></nav>
 <main>{% block content %}{% endblock %}</main>
