@@ -5,6 +5,7 @@ import httpx
 
 from .judge import MODEL, same_fact
 
+MAX_FALHAS_SEGUIDAS = 5
 COS, HORAS = 0.90, 6  # candidatos: cosseno >= COS e <= HORAS entre publicações (0,88 até 05/10; subiu p/ reduzir a fila do juiz)
 
 _CANDIDATES = """
@@ -26,11 +27,20 @@ _CANDIDATES = """
 
 def judge_candidates(conn, limit: int = 200, log=print, since_hours: float = None) -> int:
     rows = conn.execute(_CANDIDATES, (COS, HORAS, since_hours, since_hours, since_hours, MODEL, limit)).fetchall()
-    done = 0
+    done = fails = 0
     with httpx.Client(timeout=300) as c:
         for r in rows:
-            ok, why = same_fact({"fonte": r["na"], "titulo": r["ta"], "chamada": r["la"]},
-                                {"fonte": r["nb"], "titulo": r["tb"], "chamada": r["lb"]}, c)
+            try:
+                ok, why = same_fact({"fonte": r["na"], "titulo": r["ta"], "chamada": r["la"]},
+                                    {"fonte": r["nb"], "titulo": r["tb"], "chamada": r["lb"]}, c)
+                fails = 0
+            except httpx.HTTPError as exc:  # um timeout não pode perder o lote inteiro; o par fica na fila
+                fails += 1
+                log(f"  falha no par {r['ia']}/{r['ib']}: {type(exc).__name__}")
+                if fails >= MAX_FALHAS_SEGUIDAS:
+                    log("  Ollama parece fora do ar; interrompendo o lote")
+                    break
+                continue
             conn.execute("""INSERT INTO pair_judgement
                             (article_a, article_b, cosine, dt_hours, same_fact, reason, model)
                             VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
