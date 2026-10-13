@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from psycopg.types.json import Jsonb
 
-from .analysis import analyze_pending
+from .analysis import analyze_pending, refresh_coverage
 from .cluster import rebuild_stories
 from .collector import collect_once
 from .db import connect
@@ -86,6 +86,8 @@ def main() -> None:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--since-hours", type=float, default=None,
                     help="judge: só pares em que os dois artigos foram publicados nas últimas N horas; feedback: só avaliações do período")
+    ap.add_argument("--coverage", action="store_true",
+                    help="analyze: só recalcula a cobertura por fonte das análises existentes (sem LLM)")
     ap.add_argument("--with-llm", action="store_true",
                     help="run: também julga pares e analisa stories a cada ciclo (mantém o Ollama carregado)")
     args = ap.parse_args()
@@ -113,6 +115,9 @@ def main() -> None:
         print(f"{classify_pending(conn)} stories classificadas")  # story nova/renomeada ainda não tem área
     elif args.cmd == "cluster":
         print(f"{rebuild_stories(conn)} stories")
+    elif args.cmd == "analyze" and args.coverage:
+        total, changed = refresh_coverage(conn)
+        print(f"{total} análises; cobertura alterada em {changed}")
     elif args.cmd == "analyze":
         print(f"{analyze_pending(conn, limit=100000, force=args.force)} stories analisadas")
     elif args.cmd == "classify":

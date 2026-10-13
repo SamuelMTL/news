@@ -53,6 +53,8 @@ def report(conn, since_hours: Optional[float] = None, log=print) -> None:
         for r in still:
             log(f"    ✗ {r['area']}: {(r['story_title'] or '')[:80]}  (hoje: {', '.join(r['areas_hoje'])})")
 
+    _report_missing_members(conn, rows, log)
+
     m = [r for r in rows if r["kind"] == "area_missing" and r["verdict"] == "ok"]
     if m:
         pend = [r for r in m if r["area"] not in (r["areas_hoje"] or [])]
@@ -72,3 +74,42 @@ def export(conn, path: Path = EXPORT, since_hours: Optional[float] = None) -> in
         for r in rows:
             w.writerow([",".join(r[c]) if c == "areas_hoje" and r[c] else r[c] for c in cols])
     return len(rows)
+
+
+_MISSING = """SELECT f.story_id, f.verdict, a.title, so.name source_name,
+                (SELECT max(1-(a.embedding <=> m.embedding)) FROM article m WHERE m.id = ANY(f.story_article_ids)) cos,
+                (SELECT bool_or(pj.same_fact) FROM pair_judgement pj
+                  WHERE (pj.article_a=a.id AND pj.article_b = ANY(f.story_article_ids))
+                     OR (pj.article_b=a.id AND pj.article_a = ANY(f.story_article_ids))) juiz,
+                EXISTS (SELECT 1 FROM pair_judgement pj
+                  WHERE (pj.article_a=a.id AND pj.article_b = ANY(f.story_article_ids))
+                     OR (pj.article_b=a.id AND pj.article_a = ANY(f.story_article_ids))) julgado,
+                f.story_title
+         FROM feedback f JOIN article a ON a.id=f.article_id JOIN source so ON so.id=a.source_id
+         WHERE f.id = ANY(%s)"""
+
+
+def _report_missing_members(conn, rows, log) -> None:
+    """Recall do agrupamento: ✓ = era do mesmo fato e o agrupamento deixou de fora (falso negativo)."""
+    ids = [r["id"] for r in rows if r["kind"] == "missing_member"]
+    if not ids:
+        return
+    ms = conn.execute(_MISSING, (ids,)).fetchall()
+    yes = [m for m in ms if m["verdict"] == "ok"]
+    log(f"\nFALTOU AGRUPAR: {len(ms)} candidatos avaliados em {len({m['story_id'] for m in ms})} stories; "
+        f"{len(yes)} eram do mesmo fato (agrupamento deixou passar), {len(ms) - len(yes)} corretamente fora")
+    if not yes:
+        return
+
+    def origem(m):
+        if not m["julgado"]:
+            return "não chegou ao juiz"
+        return "juiz disse sim, barrado pela ligação completa" if m["juiz"] else "juiz disse não"
+
+    por: dict = {}
+    for m in ms:
+        por.setdefault(origem(m), [0, 0])[m["verdict"] == "ok"] += 1
+    for k, (no, ok) in sorted(por.items()):
+        log(f"  {k:<46} mesmo fato {ok} / outro assunto {no}")
+    for m in yes:
+        log(f"    + [{m['source_name']}] {m['title'][:80]}  (cos {m['cos']:.2f}, {origem(m)})  ← story {m['story_id']}")

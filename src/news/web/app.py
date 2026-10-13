@@ -14,7 +14,9 @@ from markupsafe import Markup, escape
 
 from ..classify import AREAS
 from ..db import connect
+from ..judge import MODEL
 
+MISSING_COS, MISSING_MAX = 0.85, 8  # candidatos "faltou agrupar": abaixo do corte do juiz (0,90) para medir o recall
 TZ = ZoneInfo("America/Sao_Paulo")
 app = FastAPI(title="news")
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -148,6 +150,21 @@ def story(request: Request, story_id: int, area: Optional[str] = None, local: Op
     for r in conn.execute("SELECT kind, verdict, article_id, area FROM feedback WHERE story_id=%s", (story_id,)):
         fb[(r["kind"], r["article_id"] or r["area"])] = r["verdict"]
     all_areas = list(AREAS)
+    # artigos de FORA da story parecidos com algum membro: para você apontar o que o juiz deixou de agrupar
+    # (juiz = None: nunca julgado, ficou abaixo do corte de candidatos; False: o juiz disse "não")
+    missing = conn.execute("""
+        WITH mem AS (SELECT id, embedding, published_at FROM article WHERE story_id=%s AND embedding IS NOT NULL)
+        SELECT a.id, a.title, a.url_original, a.published_at, a.story_id, so.name source_name,
+               max(1-(a.embedding <=> m.embedding)) cos,
+               (SELECT bool_or(pj.same_fact) FROM pair_judgement pj WHERE pj.model=%s AND
+                  ((pj.article_a=a.id AND pj.article_b IN (SELECT id FROM mem))
+                   OR (pj.article_b=a.id AND pj.article_a IN (SELECT id FROM mem)))) juiz
+        FROM mem m JOIN article a ON a.id<>m.id AND a.embedding IS NOT NULL AND NOT a.auto_generated
+             AND a.story_id IS DISTINCT FROM %s
+             AND a.published_at BETWEEN m.published_at - interval '12 hours' AND m.published_at + interval '12 hours'
+        JOIN source so ON so.id=a.source_id
+        GROUP BY a.id, so.name HAVING max(1-(a.embedding <=> m.embedding)) >= %s
+        ORDER BY cos DESC LIMIT %s""", (story_id, MODEL, story_id, MISSING_COS, MISSING_MAX)).fetchall()
     # vizinhos na mesma ordem e com os mesmos filtros da lista (mais recente primeiro)
     fargs = _fargs(area, local, de, ate)
     newer = conn.execute(f"SELECT s.id FROM story s WHERE {STORY_FILTER} AND (s.last_seen_at, s.id) > (%s, %s) "
@@ -157,7 +174,7 @@ def story(request: Request, story_id: int, area: Optional[str] = None, local: Op
     qs = urlencode({k: v for k, v in (("area", area), ("local", local), ("de", de), ("ate", ate)) if v})
     nav = {"prev": newer["id"] if newer else None, "next": older["id"] if older else None,
            "qs": ("?" + qs) if qs else ""}
-    return _render(request, "story.html", st=st, cols=cols, an=an, names=names, fb=fb, all_areas=all_areas, nav=nav)
+    return _render(request, "story.html", st=st, cols=cols, an=an, names=names, fb=fb, all_areas=all_areas, nav=nav, missing=missing)
 
 
 @app.post("/feedback")
@@ -165,10 +182,11 @@ def feedback(payload: dict = Body(...)):
     """verdict 'ok'/'no' grava (upsert); verdict null desfaz."""
     kind, verdict = payload.get("kind"), payload.get("verdict")
     story_id, article_id, area = payload.get("story_id"), payload.get("article_id"), payload.get("area")
-    if kind not in ("grouping", "area", "area_missing") or verdict not in ("ok", "no", None):
+    if kind not in ("grouping", "area", "area_missing", "missing_member") or verdict not in ("ok", "no", None):
         raise HTTPException(422, "feedback inválido")
-    if (kind == "grouping") != (article_id is not None) or (kind != "grouping" and not area):
-        raise HTTPException(422, "grouping exige article_id; area/area_missing exigem area")
+    if (kind in ("grouping", "missing_member")) != (article_id is not None) or (
+            kind not in ("grouping", "missing_member") and not area):
+        raise HTTPException(422, "grouping/missing_member exigem article_id; area/area_missing exigem area")
     conn = connect()
     st = conn.execute("SELECT title FROM story WHERE id=%s", (story_id,)).fetchone()
     if not st:

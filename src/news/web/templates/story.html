@@ -111,6 +111,21 @@
     exclusivas e omissões são verificadas por programa. Isto descreve diferenças observáveis, não atribui orientação política nem diz quem está certo.</p>
 {% endif %}
 </div>
+{% if missing %}
+<div class="card" style="margin-top:16px">
+  <h2>Faltou agrupar?</h2>
+  <p class="mute">Matérias de fora desta story que se parecem com ela. Marque ✓ se for o <b>mesmo fato</b> (o agrupamento deixou passar) e ✗ se for outro assunto.</p>
+  {% for m in missing %}
+  <div style="margin:10px 0;padding-top:8px;border-top:1px solid var(--line)">
+    <span class="chip">{{ m.source_name }}</span> <a href="{{ m.url_original }}" target="_blank" rel="noopener">{{ m.title }}</a>
+    {{ fbbtns('missing_member', m.id, None) }}
+    <div class="mute" style="font-size:13px">{{ m.published_at|dt }} · similaridade {{ '%.2f'|format(m.cos) }} ·
+      {% if m.juiz is none %}não chegou ao juiz{% elif m.juiz %}juiz disse sim (barrado pela ligação completa){% else %}juiz disse não{% endif %}
+      {% if m.story_id %}· está na <a href="/story/{{ m.story_id }}">story {{ m.story_id }}</a>{% endif %}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
 <div class="storynav" style="display:flex;justify-content:space-between;gap:8px;margin:8px 0">
   {% if nav.prev %}<a class="btn" href="/story/{{ nav.prev }}{{ nav.qs }}" title="Mais recente (←)">← Anterior</a>{% else %}<span></span>{% endif %}
   {% if nav.next %}<a class="btn" href="/story/{{ nav.next }}{{ nav.qs }}" title="Próxima (→)">Próxima →</a>{% else %}<span class="mute">fim da lista</span>{% endif %}
@@ -131,7 +146,7 @@ document.querySelectorAll('.fb').forEach(box => box.addEventListener('click', as
   const verdict = btn.classList.contains('sel-' + btn.dataset.v) ? null : btn.dataset.v;
   const kind = box.dataset.kind;
   try {
-    await send({kind, verdict, article_id: kind === 'grouping' ? +box.dataset.article : null, area: box.dataset.area || null});
+    await send({kind, verdict, article_id: (kind === 'grouping' || kind === 'missing_member') ? +box.dataset.article : null, area: box.dataset.area || null});
     box.querySelectorAll('button').forEach(b => b.className = '');
     if (verdict) btn.className = 'sel-' + verdict;
   } catch (err) { alert('Não salvou: ' + err.message); }

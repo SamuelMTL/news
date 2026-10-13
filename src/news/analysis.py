@@ -174,6 +174,18 @@ def input_hash(article_ids: List[int], texts: Optional[List[str]] = None) -> str
 TOPIC_COS = 0.85  # e5 comprime scores: abaixo disso nem o assunto é parecido
 
 
+def refresh_coverage(conn) -> tuple:
+    """Recalcula só a cobertura por fonte das análises existentes (SQL puro, sem LLM). Retorna (total, alteradas)."""
+    rows = conn.execute("SELECT story_id, coverage_gap FROM story_analysis").fetchall()
+    changed = 0
+    for r in rows:
+        new = coverage_gap(conn, r["story_id"])
+        if [f["source_id"] for f in new["fontes"]] != [f["source_id"] for f in r["coverage_gap"]["fontes"]]:
+            changed += 1
+        conn.execute("UPDATE story_analysis SET coverage_gap=%s WHERE story_id=%s", (Jsonb(new), r["story_id"]))
+    return len(rows), changed
+
+
 def coverage_gap(conn, story_id: int) -> dict:
     """Fontes que publicavam na janela da story mas não têm NENHUMA matéria sequer parecida com ela.
 
