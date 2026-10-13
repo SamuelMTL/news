@@ -14,7 +14,9 @@ from .cluster import rebuild_stories
 from .collector import collect_once
 from .db import connect
 from .embed import embed_pending
+from .feedback import export as export_feedback, report as report_feedback
 from .extract import extract_pending, reclean_bodies
+from .classify import classify_pending
 from .pairs import judge_candidates
 from .simhash import backfill as simhash_backfill
 
@@ -79,11 +81,11 @@ def show(conn, story_id: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="news")
-    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "clean", "judge", "cluster", "analyze", "show", "web", "run", "stats"])
+    ap.add_argument("cmd", choices=["seed", "collect", "extract", "embed", "simhash", "clean", "judge", "cluster", "analyze", "classify", "feedback", "show", "web", "run", "stats"])
     ap.add_argument("story_id", nargs="?", type=int)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--since-hours", type=float, default=None,
-                    help="judge: só pares em que os dois artigos foram publicados nas últimas N horas")
+                    help="judge: só pares em que os dois artigos foram publicados nas últimas N horas; feedback: só avaliações do período")
     ap.add_argument("--with-llm", action="store_true",
                     help="run: também julga pares e analisa stories a cada ciclo (mantém o Ollama carregado)")
     args = ap.parse_args()
@@ -108,10 +110,16 @@ def main() -> None:
         print(f"{simhash_backfill(conn)} hashes calculados; {rebuild_stories(conn)} stories reagrupadas")
     elif args.cmd == "judge":
         print(f"{judge_candidates(conn, limit=100000, since_hours=args.since_hours)} pares julgados; {rebuild_stories(conn)} stories")
+        print(f"{classify_pending(conn)} stories classificadas")  # story nova/renomeada ainda não tem área
     elif args.cmd == "cluster":
         print(f"{rebuild_stories(conn)} stories")
     elif args.cmd == "analyze":
         print(f"{analyze_pending(conn, limit=100000, force=args.force)} stories analisadas")
+    elif args.cmd == "classify":
+        print(f"{classify_pending(conn, force=args.force)} stories classificadas")
+    elif args.cmd == "feedback":
+        report_feedback(conn, args.since_hours)
+        print(f"\n{export_feedback(conn, since_hours=args.since_hours)} linhas exportadas")
     elif args.cmd == "show":
         show(conn, args.story_id)
     elif args.cmd == "stats":
@@ -126,6 +134,7 @@ def main() -> None:
                 try:  # Ollama fora do ar não pode derrubar a coleta
                     if judge_candidates(conn, limit=50):
                         rebuild_stories(conn)
+                    classify_pending(conn, limit=5)
                     analyze_pending(conn, limit=2)
                 except Exception as exc:  # noqa: BLE001
                     print(f"juiz indisponível: {exc}", flush=True)

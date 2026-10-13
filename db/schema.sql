@@ -129,3 +129,7 @@ ALTER TABLE article ADD COLUMN IF NOT EXISTS search_tsv tsvector GENERATED ALWAY
   setweight(to_tsvector('portuguese', f_unaccent(coalesce(left(body, 20000), ''))), 'C')
 ) STORED;
 CREATE INDEX IF NOT EXISTS article_search_idx ON article USING gin (search_tsv);
+
+-- Área por conteúdo (classify.py): story.areas deixou de ser herdada da fonte; locations = siglas de UF.
+ALTER TABLE story ADD COLUMN IF NOT EXISTS locations TEXT[];
+ALTER TABLE story ADD COLUMN IF NOT EXISTS area_basis TEXT;  -- título classificado; se mudar, reclassifica

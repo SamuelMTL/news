@@ -185,8 +185,7 @@ def coverage_gap(conn, story_id: int) -> dict:
         WITH st AS (SELECT first_seen_at f, last_seen_at l, areas, centroid FROM story WHERE id=%s)
         SELECT s.id, s.name FROM source s, st
         WHERE s.active AND s.consecutive_failures = 0
-          AND (s.areas && array_remove(st.areas, 'geral') OR 'geral' = ANY(s.areas)
-               OR st.areas = ARRAY['geral']::text[])
+          AND (s.areas && st.areas OR 'geral' = ANY(s.areas) OR st.areas IS NULL)
           AND EXISTS (SELECT 1 FROM article a WHERE a.source_id=s.id
                       AND a.published_at BETWEEN st.f - interval '12 hours' AND st.l + interval '12 hours')
           AND NOT EXISTS (SELECT 1 FROM article a WHERE a.source_id=s.id AND a.embedding IS NOT NULL

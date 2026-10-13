@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ st.title }} · news{% endblock %}
 {% block content %}
-<p class="mute"><a href="/">← Stories</a></p>
+<p class="mute"><a href="/{{ nav.qs }}">← Stories</a></p>
+<div class="storynav" style="display:flex;justify-content:space-between;gap:8px;margin:8px 0">
+  {% if nav.prev %}<a class="btn" href="/story/{{ nav.prev }}{{ nav.qs }}" title="Mais recente (←)">← Anterior</a>{% else %}<span></span>{% endif %}
+  {% if nav.next %}<a class="btn" href="/story/{{ nav.next }}{{ nav.qs }}" title="Próxima (→)">Próxima →</a>{% else %}<span class="mute">fim da lista</span>{% endif %}
+</div>
+
 <h1>{{ st.title }}</h1>
 <p class="mute">{{ st.article_count }} artigos, {{ st.distinct_source_count }} fonte{{ '' if st.distinct_source_count == 1 else 's' }} com texto próprio · {{ st.first_seen_at|dt }} a {{ st.last_seen_at|dt }}
-  {% for a in (st.areas or []) %} · {{ a }}{% endfor %}</p>
+  {% for a in (st.areas or []) %} · {{ a|area }}{% endfor %}{% for l in (st.locations or []) %} · 📍{{ l }}{% endfor %}</p>
 
 <style>
   .fb { display:inline-flex; gap:4px; vertical-align:middle; }
@@ -28,10 +33,10 @@
 </span>{% endmacro %}
 
 <div class="areafb"><span class="mute">Esta story é de:</span>
-  {% for a in (st.areas or []) %}<span><span class="chip">{{ a }}</span>{{ fbbtns('area', None, a) }}</span>{% endfor %}
+  {% for a in (st.areas or []) %}<span><span class="chip">{{ a|area }}</span>{{ fbbtns('area', None, a) }}</span>{% endfor %}
   <span class="mute">faltou área?</span>
   <select id="area-missing"><option value="">—</option>
-    {% for a in all_areas if a not in (st.areas or []) %}<option value="{{ a }}" {{ 'selected' if fb.get(('area_missing', a)) == 'ok' }}>{{ a }}</option>{% endfor %}
+    {% for a in all_areas if a not in (st.areas or []) %}<option value="{{ a }}" {{ 'selected' if fb.get(('area_missing', a)) == 'ok' }}>{{ a|area }}</option>{% endfor %}
   </select>
 </div>
 
@@ -106,8 +111,17 @@
     exclusivas e omissões são verificadas por programa. Isto descreve diferenças observáveis, não atribui orientação política nem diz quem está certo.</p>
 {% endif %}
 </div>
+<div class="storynav" style="display:flex;justify-content:space-between;gap:8px;margin:8px 0">
+  {% if nav.prev %}<a class="btn" href="/story/{{ nav.prev }}{{ nav.qs }}" title="Mais recente (←)">← Anterior</a>{% else %}<span></span>{% endif %}
+  {% if nav.next %}<a class="btn" href="/story/{{ nav.next }}{{ nav.qs }}" title="Próxima (→)">Próxima →</a>{% else %}<span class="mute">fim da lista</span>{% endif %}
+</div>
 <script>
 const STORY = {{ st.id }};
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const a = document.querySelector(e.key === 'ArrowRight' ? 'a[title^="Próxima"]' : e.key === 'ArrowLeft' ? 'a[title^="Mais recente"]' : null);
+  if (a) location.href = a.href;
+});
 async function send(body) {
   const r = await fetch('/feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({story_id:STORY, ...body})});
   if (!r.ok) throw new Error(await r.text());

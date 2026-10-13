@@ -97,9 +97,7 @@ def rebuild_stories(conn) -> int:
                                      count(DISTINCT source_id) FILTER (WHERE republication_of IS NULL) d
                               FROM article WHERE story_id IS NOT NULL
                               GROUP BY story_id) x WHERE x.story_id=s.id""")
-        conn.execute("""UPDATE story s SET centroid=(SELECT avg(embedding) FROM article a WHERE a.story_id=s.id),
-                        areas=(SELECT array_agg(DISTINCT ar) FROM article a JOIN source so ON so.id=a.source_id,
-                               unnest(so.areas) ar WHERE a.story_id=s.id)""")
+        conn.execute("""UPDATE story s SET centroid=(SELECT avg(embedding) FROM article a WHERE a.story_id=s.id)""")
         conn.execute("""UPDATE story s SET title=(SELECT a.title FROM article a WHERE a.story_id=s.id
                         ORDER BY a.embedding <=> s.centroid LIMIT 1)""")
         conn.execute("""UPDATE story SET status = CASE

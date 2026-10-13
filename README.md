@@ -13,7 +13,7 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/pytest
 ```
 
-`news run` só coleta/extrai/embeda (leve). O LLM roda em lote: `ollama serve` (ou `brew services start ollama`), depois `news judge` e `news analyze`, e `brew services stop ollama` ao terminar. `news run --with-llm` mantém o juiz no loop (usa ~10 GB de RAM).
+`news run` só coleta/extrai/embeda (leve). O LLM roda em lote: `ollama serve` (ou `brew services start ollama`), depois `news judge` (que já agrupa e classifica as áreas das stories novas) e `news analyze`, e `brew services stop ollama` ao terminar. `news run --with-llm` mantém o juiz no loop (usa ~10 GB de RAM).
 
 `DATABASE_URL` sobrescreve a conexão padrão (`postgresql://news:news@localhost:5432/news`).
 

@@ -6,7 +6,7 @@
   <label>Fonte <select name="fonte" onchange="this.form.submit()"><option value="">todas</option>
     {% for s in sources %}<option value="{{ s.id }}" {{ 'selected' if s.id == fonte }}>{{ s.name }}</option>{% endfor %}</select></label>
   <label>Área <select name="area" onchange="this.form.submit()"><option value="">todas</option>
-    {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a }}</option>{% endfor %}</select></label>
+    {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a|area }}</option>{% endfor %}</select></label>
   <label><input type="checkbox" name="auto" value="1" {{ 'checked' if auto }} onchange="this.form.submit()"> mostrar reportagens automáticas</label>
   <span class="mute">{{ rows|length }} mais recentes</span>
 </form>

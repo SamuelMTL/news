@@ -12,6 +12,7 @@ from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 
+from ..classify import AREAS
 from ..db import connect
 
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -63,37 +64,57 @@ def _date(v: Optional[str]) -> Optional[str]:
         return None
 
 
+LABELS = {"politica": "Política", "economia": "Economia", "esportes": "Esportes", "internacional": "Internacional",
+          "justica_seguranca": "Justiça e segurança", "saude": "Saúde", "ciencia_tecnologia": "Ciência e tecnologia",
+          "cultura_entretenimento": "Cultura e entretenimento", "cotidiano": "Cotidiano", "geral": "Geral"}
+templates.env.filters["area"] = lambda a: LABELS.get(a, a)
+
+# filtros da lista de stories (área, local, intervalo de datas); usado pela lista e pela navegação
+STORY_FILTER = """(%s::text IS NULL OR %s = ANY(s.areas))
+          AND (%s::text IS NULL OR %s = ANY(s.locations))
+          AND (%s::date IS NULL OR s.last_seen_at >= %s::date::timestamp AT TIME ZONE 'America/Sao_Paulo')
+          AND (%s::date IS NULL OR s.last_seen_at < (%s::date + 1)::timestamp AT TIME ZONE 'America/Sao_Paulo')"""
+
+
+def _fargs(area, local, de, ate):
+    return (area, area, local, local, de, de, ate, ate)
+
+
 def _render(request: Request, name: str, **ctx):
     return templates.TemplateResponse(request, name, ctx)
 
 
 @app.get("/")
-def index(request: Request, area: Optional[str] = None, de: Optional[str] = None,
+def index(request: Request, area: Optional[str] = None, local: Optional[str] = None, de: Optional[str] = None,
           ate: Optional[str] = None, pagina: int = 1):
+    area, local = area or None, local or None
     de, ate = _date(de), _date(ate)
     pagina = max(pagina, 1)
     conn = connect()
     areas = [r["a"] for r in conn.execute(
         "SELECT DISTINCT unnest(areas) a FROM story ORDER BY a")]
+    locais = [r["a"] for r in conn.execute(
+        "SELECT DISTINCT unnest(locations) a FROM story ORDER BY a")]
     stories = conn.execute("""
-        SELECT s.id, s.title, s.areas, s.article_count, s.distinct_source_count, s.last_seen_at, s.status,
+        SELECT s.id, s.title, s.areas, s.locations, s.article_count, s.distinct_source_count, s.last_seen_at, s.status,
                (an.story_id IS NOT NULL) analyzed,
                (SELECT array_agg(so.name ORDER BY so.name) FROM article a JOIN source so ON so.id=a.source_id
                 WHERE a.story_id=s.id AND a.republication_of IS NULL) sources,
                (SELECT count(*) FROM article a WHERE a.story_id=s.id AND a.republication_of IS NOT NULL) copies
         FROM story s LEFT JOIN story_analysis an ON an.story_id=s.id
-        WHERE (%s::text IS NULL OR %s = ANY(s.areas))
-          AND (%s::date IS NULL OR s.last_seen_at >= %s::date::timestamp AT TIME ZONE 'America/Sao_Paulo')
-          AND (%s::date IS NULL OR s.last_seen_at < (%s::date + 1)::timestamp AT TIME ZONE 'America/Sao_Paulo')
+        WHERE """ + STORY_FILTER + """
         ORDER BY s.last_seen_at DESC LIMIT %s OFFSET %s""",
-        (area, area, de, de, ate, ate, PAGE + 1, (pagina - 1) * PAGE)).fetchall()
+        _fargs(area, local, de, ate) + (PAGE + 1, (pagina - 1) * PAGE)).fetchall()
     more = len(stories) > PAGE
-    return _render(request, "index.html", stories=stories[:PAGE], areas=areas, area=area,
+    return _render(request, "index.html", stories=stories[:PAGE], areas=areas, area=area, locais=locais, local=local,
                    de=de, ate=ate, pagina=pagina, more=more)
 
 
 @app.get("/story/{story_id}")
-def story(request: Request, story_id: int):
+def story(request: Request, story_id: int, area: Optional[str] = None, local: Optional[str] = None,
+          de: Optional[str] = None, ate: Optional[str] = None):
+    area, local = area or None, local or None
+    de, ate = _date(de), _date(ate)
     conn = connect()
     st = conn.execute("SELECT * FROM story WHERE id=%s", (story_id,)).fetchone()
     if not st:
@@ -126,8 +147,17 @@ def story(request: Request, story_id: int):
     fb = {}
     for r in conn.execute("SELECT kind, verdict, article_id, area FROM feedback WHERE story_id=%s", (story_id,)):
         fb[(r["kind"], r["article_id"] or r["area"])] = r["verdict"]
-    all_areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
-    return _render(request, "story.html", st=st, cols=cols, an=an, names=names, fb=fb, all_areas=all_areas)
+    all_areas = list(AREAS)
+    # vizinhos na mesma ordem e com os mesmos filtros da lista (mais recente primeiro)
+    fargs = _fargs(area, local, de, ate)
+    newer = conn.execute(f"SELECT s.id FROM story s WHERE {STORY_FILTER} AND (s.last_seen_at, s.id) > (%s, %s) "
+                         "ORDER BY s.last_seen_at, s.id LIMIT 1", fargs + (st["last_seen_at"], story_id)).fetchone()
+    older = conn.execute(f"SELECT s.id FROM story s WHERE {STORY_FILTER} AND (s.last_seen_at, s.id) < (%s, %s) "
+                         "ORDER BY s.last_seen_at DESC, s.id DESC LIMIT 1", fargs + (st["last_seen_at"], story_id)).fetchone()
+    qs = urlencode({k: v for k, v in (("area", area), ("local", local), ("de", de), ("ate", ate)) if v})
+    nav = {"prev": newer["id"] if newer else None, "next": older["id"] if older else None,
+           "qs": ("?" + qs) if qs else ""}
+    return _render(request, "story.html", st=st, cols=cols, an=an, names=names, fb=fb, all_areas=all_areas, nav=nav)
 
 
 @app.post("/feedback")
@@ -161,7 +191,7 @@ def feedback(payload: dict = Body(...)):
 def search(request: Request, q: str = "", area: Optional[str] = None):
     q = q.strip()[:200]
     conn = connect()
-    areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
+    areas = list(AREAS)
     hits = []
     if q:
         rows = conn.execute("""
@@ -172,7 +202,7 @@ def search(request: Request, q: str = "", area: Optional[str] = None):
                                'MaxWords=35, MinWords=15, StartSel=\u0001, StopSel=\u0002') snippet
             FROM article a JOIN source so ON so.id=a.source_id, qq
             WHERE a.search_tsv @@ qq.tsq AND NOT a.auto_generated
-              AND (%s::text IS NULL OR %s = ANY(so.areas))
+              AND (%s::text IS NULL OR a.story_id IN (SELECT id FROM story WHERE %s = ANY(areas)))
             ORDER BY rank DESC, a.published_at DESC LIMIT 100""", (q, q, area, area)).fetchall()
         titles = {r["id"]: r["title"] for r in conn.execute(
             "SELECT id, title FROM story WHERE id = ANY(%s)", ([r["story_id"] for r in rows if r["story_id"]],))}
@@ -188,11 +218,11 @@ def articles(request: Request, fonte: Optional[int] = None, area: Optional[str] 
                a.republication_of, a.auto_generated,
                so.id source_id, so.name source_name
         FROM article a JOIN source so ON so.id=a.source_id
-        WHERE (%s::int IS NULL OR so.id=%s) AND (%s::text IS NULL OR %s = ANY(so.areas))
+        WHERE (%s::int IS NULL OR so.id=%s) AND (%s::text IS NULL OR a.story_id IN (SELECT id FROM story WHERE %s = ANY(areas)))
           AND (%s = 1 OR NOT a.auto_generated)
         ORDER BY a.published_at DESC LIMIT 200""", (fonte, fonte, area, area, auto)).fetchall()
     sources = conn.execute("SELECT id, name FROM source ORDER BY name").fetchall()
-    areas = [r["a"] for r in conn.execute("SELECT DISTINCT unnest(areas) a FROM source ORDER BY a")]
+    areas = list(AREAS)
     return _render(request, "articles.html", rows=rows, sources=sources, areas=areas, fonte=fonte, area=area, auto=auto)
 
 

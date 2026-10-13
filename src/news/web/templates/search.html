@@ -5,7 +5,7 @@
 <form class="filters" method="get">
   <input type="search" name="q" value="{{ q }}" placeholder="termos, \"frase exata\", -excluir" style="width:min(360px,100%)">
   <select name="area" onchange="this.form.submit()"><option value="">todas as áreas</option>
-    {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a }}</option>{% endfor %}</select>
+    {% for a in areas %}<option value="{{ a }}" {{ 'selected' if a == area }}>{{ a|area }}</option>{% endfor %}</select>
   <button type="submit">Buscar</button>
   {% if q %}<span class="mute">{{ hits|length }}{{ '+' if hits|length == 100 }} resultado{{ '' if hits|length == 1 else 's' }}</span>{% endif %}
 </form>
