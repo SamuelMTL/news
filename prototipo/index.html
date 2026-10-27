@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claro — protótipo</title>
+<style>
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --ink: #1f2430; --muted: #5d6572; --line: #e6e0d6;
+  --brand: #2a5d8f; --brand-ink: #ffffff; --brand-soft: #e4eef8;
+  --esq: #2f7d8c; --cen: #7a808c; --dir: #c27a1f; --int: #6b5bb5;
+  --ok: #2e7d4f; --warn-bg: #fff4d6; --warn-ink: #6b5200;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(31,36,48,.06), 0 4px 14px rgba(31,36,48,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181e; --surface: #1e232c; --ink: #eef0f4; --muted: #a2a9b6; --line: #2f3643;
+    --brand: #7fb2e8; --brand-ink: #10202f; --brand-soft: #22344a;
+    --esq: #5bb6c6; --cen: #a0a6b2; --dir: #e3a04a; --int: #a395e6;
+    --ok: #6cc592; --warn-bg: #3a3218; --warn-ink: #f0d98a; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body.modal-open { overflow: hidden; }
+a { color: var(--brand); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3, p { margin-top: 0; }
+p { margin-bottom: 12px; }
+
+/* Topo */
+.demo-banner {
+  background: var(--warn-bg); color: var(--warn-ink); font-size: 14px; line-height: 1.4;
+  padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; align-items: center;
+}
+.seg-toggle { display: inline-flex; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
+.seg-toggle button { background: none; border: 0; padding: 3px 12px; font-size: 14px; }
+.seg-toggle button[aria-pressed="true"] { background: var(--warn-ink); color: var(--warn-bg); }
+header.top { max-width: 1240px; margin: 0 auto; padding: 14px 20px 6px; display: flex; align-items: baseline; gap: 16px; }
+.logo { font-weight: 800; font-size: 26px; letter-spacing: -.5px; text-decoration: none; color: var(--ink); }
+.logo span { color: var(--brand); }
+.today { color: var(--muted); font-size: 15px; }
+.link-btn { background: none; border: 0; color: var(--brand); text-decoration: underline; padding: 8px 0; font-size: 15px; text-align: left; }
+
+/* Onboarding */
+.narrow { max-width: 720px; margin: 0 auto; padding: 8px 20px 80px; }
+.narrow h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.5px; margin: 16px 0 8px; }
+.lead { color: var(--muted); font-size: 19px; }
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+.chip {
+  display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface);
+  border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; min-height: 64px; box-shadow: var(--shadow);
+}
+.chip .emoji { font-size: 26px; }
+.chip[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+.btn {
+  display: inline-block; background: var(--brand); color: var(--brand-ink); border: 0;
+  border-radius: 999px; padding: 14px 28px; font-weight: 700; min-height: 48px;
+}
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.hint { color: var(--muted); font-size: 15px; }
+@media (min-width: 600px) { .chips { grid-template-columns: repeat(3, 1fr); } }
+
+/* Imagem da notícia (espaço reservado) */
+.thumb {
+  position: relative; overflow: hidden; background: linear-gradient(135deg, var(--a), var(--b));
+  aspect-ratio: 16 / 9; display: grid; place-items: center;
+}
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb-ic { font-size: 54px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+.thumb-tag {
+  position: absolute; left: 8px; bottom: 8px; font-size: 11px; background: rgba(0,0,0,.45); color: #fff;
+  padding: 2px 8px; border-radius: 999px;
+}
+
+/* Briefing */
+.layout { max-width: 1240px; margin: 0 auto; padding: 8px 20px 96px; display: grid; grid-template-columns: 210px 1fr; gap: 36px; align-items: start; }
+.side-nav { position: sticky; top: 16px; min-width: 0; }
+.main-col { min-width: 0; }
+.side-nav h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 8px 0 6px; }
+.side-nav ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.side-nav a.nav-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px;
+  border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 600;
+}
+.side-nav a.nav-item:hover { background: var(--brand-soft); }
+.side-nav .count { font-size: 13px; color: var(--muted); font-weight: 500; }
+.summary { font-size: 14px; color: var(--muted); margin: 12px 12px 0; }
+.main-col h1 { font-size: 30px; letter-spacing: -.5px; margin: 8px 0 2px; }
+.main-col .lead { font-size: 17px; margin-bottom: 20px; }
+
+.highlights { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; margin-bottom: 8px; }
+.highlights.solo { grid-template-columns: 1fr; }
+.hero {
+  display: grid; grid-template-columns: 1.15fr 1fr; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: var(--shadow);
+}
+.hero:hover, .card:hover, .mini:hover { border-color: var(--brand); }
+.hero .thumb { aspect-ratio: auto; min-height: 260px; }
+.hero .thumb-ic { font-size: 84px; }
+.hero-body { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+.hero h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.4px; margin-bottom: 10px; }
+.hero p { color: var(--muted); font-size: 18px; }
+.mini-col { display: flex; flex-direction: column; gap: 16px; }
+.mini {
+  display: grid; grid-template-columns: 112px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 12px; color: inherit; text-decoration: none; box-shadow: var(--shadow); flex: 1; align-items: center;
+}
+.mini .thumb { border-radius: 10px; aspect-ratio: 1; }
+.mini .thumb-ic { font-size: 36px; }
+.mini h3 { font-size: 16px; line-height: 1.3; margin-bottom: 6px; }
+
+.areas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px 28px; margin-top: 36px; }
+.area-sec { min-width: 0; }
+@media (min-width: 1001px) {
+  .areas { grid-template-columns: 1fr 1fr; }
+  .area-sec.full { grid-column: 1 / -1; }
+  .area-sec.half .grid { grid-template-columns: 1fr; }
+  .area-sec.half .card { flex-direction: row; }
+  .area-sec.half .card .thumb { width: 38%; aspect-ratio: auto; flex: none; }
+  .area-sec.half .thumb-ic { font-size: 40px; }
+  .area-sec.half .thumb-tag { display: none; }
+}
+.area-sec h2 { font-size: 22px; letter-spacing: -.3px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.card {
+  display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; color: inherit; text-decoration: none; box-shadow: var(--shadow);
+}
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { font-size: 18px; line-height: 1.3; margin: 0; }
+.card p { color: var(--muted); font-size: 15px; margin: 0; }
+.card .meta { margin-top: auto; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: var(--muted); align-items: center; }
+.dots { display: inline-flex; gap: 3px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: var(--c); }
+.g-esq { --c: var(--esq); } .g-cen { --c: var(--cen); } .g-dir { --c: var(--dir); } .g-int { --c: var(--int); }
+.more { margin-top: 14px; }
+.more button { background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 2px 10px;
+  border-radius: 999px; background: var(--brand-soft); color: var(--brand); border: 0;
+}
+.badge.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+button.badge { cursor: pointer; font-size: 13px; padding: 4px 12px; }
+.note { font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 36px; }
+
+@media (max-width: 1000px) {
+  .highlights { grid-template-columns: 1fr; }
+  .mini-col { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .side-nav { position: sticky; top: 0; z-index: 5; background: var(--bg); margin: 0 -20px; padding: 8px 20px; border-bottom: 1px solid var(--line); }
+  .side-nav h2, .summary { display: none; }
+  .side-nav ul { display: flex; gap: 8px; overflow-x: auto; margin: 0; padding-bottom: 2px; scrollbar-width: none; }
+  .side-nav ul::-webkit-scrollbar { display: none; }
+  .side-nav li { flex: none; }
+  .side-nav a.nav-item { border: 1px solid var(--line); background: var(--surface); padding: 6px 14px; }
+  .side-nav .link-btn { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero .thumb { min-height: 0; aspect-ratio: 16 / 9; }
+  .mini-col { grid-template-columns: 1fr; }
+}
+
+/* Pop-up da história */
+dialog { color: var(--ink); background: var(--surface); padding: 0; border: 0; }
+dialog::backdrop { background: rgba(10, 14, 22, .55); }
+#story {
+  width: min(860px, 96vw); max-width: none; max-height: none; height: min(94vh, 960px);
+  border-radius: 22px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+#story[open] { display: flex; flex-direction: column; }
+.story-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.story-nav { display: flex; gap: 6px; align-items: center; }
+.round-btn {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 40px; font-weight: 600;
+}
+.round-btn[disabled] { opacity: .4; cursor: default; }
+.story-scroll { overflow-y: auto; flex: 1; }
+.story-head { padding: 24px 32px 8px; }
+.story-head .thumb { border-radius: 16px; aspect-ratio: 3 / 1; margin-bottom: 16px; }
+.story-head .thumb-ic { font-size: 56px; }
+.story-head h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.5px; margin-bottom: 10px; }
+.story-head .lead { margin: 0; font-size: 18px; }
+.tabs {
+  position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 12px 32px 0; background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  background: none; border: 0; border-bottom: 4px solid transparent; padding: 10px 6px 12px; margin-right: 18px;
+  font-weight: 700; font-size: 17px; color: var(--muted);
+}
+.tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.story-body { padding: 24px 32px 8px; max-width: 760px; }
+.story-body h2 { font-size: 22px; margin: 0 0 16px; }
+.block { margin-bottom: 26px; }
+.block h3 { margin: 0 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .6px; color: var(--brand); }
+.block p, .block li { font-size: 18px; line-height: 1.65; }
+.block ul { margin: 0; padding-left: 22px; }
+.block li { margin-bottom: 6px; }
+.next-step { margin: 8px 0 24px; }
+.term { background: none; border: 0; padding: 0; font-weight: 700; border-bottom: 2px dotted var(--brand); cursor: help; }
+.track { display: grid; grid-template-columns: 1fr 1fr 1fr; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+.seg { padding: 8px 4px 10px; text-align: center; border-right: 1px solid var(--line); min-height: 84px; }
+.seg:last-child { border-right: 0; }
+.seg-name { font-size: 12px; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+.src-btn {
+  display: block; width: 100%; background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 999px;
+  padding: 3px 6px; margin: 4px 0; font-size: 12.5px; line-height: 1.3;
+}
+.empty { font-size: 12px; color: var(--muted); font-style: italic; padding: 0 4px; }
+.axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+.intl { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 8px 12px; margin-bottom: 8px; }
+.intl .src-btn { display: inline-block; width: auto; margin: 4px 6px 4px 0; padding: 3px 12px; }
+.group { background: var(--bg); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+.group h3 { color: var(--c); margin-bottom: 0; font-size: 17px; }
+.group .names { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.group p { margin-bottom: 6px; }
+.group dl { margin: 0; }
+.group dt { font-weight: 700; font-size: 14px; margin-top: 6px; }
+.group dd { margin: 0; }
+.story-foot { padding: 8px 32px 28px; max-width: 760px; }
+.feedback { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.fb-btn { background: var(--bg); border: 2px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 42px; }
+.fb-btn[aria-pressed="true"] { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+@media (max-width: 860px) {
+  #story { width: 100vw; height: 100dvh; border-radius: 0; }
+  .story-head { padding: 16px 16px 8px; }
+  .story-head .thumb { aspect-ratio: 16 / 7; }
+  .tabs { padding: 8px 16px 0; }
+  .tab { margin-right: 8px; font-size: 16px; }
+  .story-body { padding: 20px 16px 8px; }
+  .story-foot { padding: 0 16px 24px; }
+  .story-head h1 { font-size: 26px; }
+}
+
+/* Janela pequena (glossário, fonte, método) */
+#sheet { width: min(520px, 94vw); max-width: none; border-radius: 20px; padding: 22px 24px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.35); margin: auto; }
+#sheet h3 { font-size: 20px; margin-bottom: 8px; padding-right: 40px; }
+#sheet .close { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 28px; line-height: 1; padding: 4px 10px; color: var(--muted); }
+#sheet ul { padding-left: 22px; margin-top: 0; }
+@media (max-width: 860px) { #sheet { width: 100vw; margin: auto 0 0; border-radius: 20px 20px 0 0; } }
+</style>
+</head>
+<body>
+<div class="demo-banner">
+  <span>Protótipo de teste. Notícias, fontes e classificações são <strong>fictícias</strong>.</span>
+  <span>Simular o dia:
+    <span class="seg-toggle" id="dia-toggle">
+      <button data-dia="calmo" aria-pressed="false">Calmo</button><button data-dia="cheio" aria-pressed="true">Cheio</button>
+    </span>
+  </span>
+</div>
+<header class="top"><a class="logo" href="#/briefing">Cla<span>ro</span></a><span class="today" id="today"></span></header>
+<div id="app"></div>
+
+<dialog id="story" aria-labelledby="story-title"></dialog>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+
+<script>
+/* ---------- Dados de exemplo (fictícios) ---------- */
+const AREAS = [
+  { id: "politica", nome: "Política", emoji: "🏛️" },
+  { id: "economia", nome: "Economia", emoji: "💰" },
+  { id: "saude", nome: "Saúde", emoji: "🩺" },
+  { id: "educacao", nome: "Educação", emoji: "🎓" },
+  { id: "meio-ambiente", nome: "Meio ambiente", emoji: "🌱" },
+  { id: "internacional", nome: "Mundo", emoji: "🌍" },
+];
+const GRUPOS = { esq: "Esquerda", cen: "Centro", dir: "Direita", int: "Visão internacional" };
+
+const FONTES = {
+  "Voz do Povo":     { g: "esq", why: "Fonte fictícia. Editoriais costumam defender um papel maior do Estado e dão destaque a pautas sociais e trabalhistas." },
+  "Diário Popular":  { g: "esq", why: "Fonte fictícia. Pauta próxima de movimentos sociais; opinião e notícia aparecem bem separadas." },
+  "Jornal da Praça": { g: "cen", why: "Fonte fictícia. Editoriais variam de posição conforme o tema e a cobertura tende a ouvir governo e oposição." },
+  "Agência Nacional":{ g: "cen", why: "Fonte fictícia. Agência de notícias com texto factual e poucos adjetivos." },
+  "Gazeta Liberal":  { g: "dir", why: "Fonte fictícia. Editoriais costumam defender menos impostos e menos intervenção do Estado na economia." },
+  "Tribuna Livre":   { g: "dir", why: "Fonte fictícia. Dá destaque a pautas de segurança e de contas públicas." },
+  "Global Courier (EUA)":         { g: "int", why: "Fonte fictícia, dos EUA. Olha para o Brasil de fora e costuma explicar o contexto para quem não conhece o país." },
+  "Courrier Atlantique (França)": { g: "int", why: "Fonte fictícia, da França. Cobre o Brasil com foco em economia, meio ambiente e relações internacionais." },
+};
+
+const GLOSSARIO = {
+  "projeto-de-lei": ["Projeto de lei", "Uma proposta de lei que ainda não virou lei. Ela precisa ser aprovada pela Câmara dos Deputados e pelo Senado, e depois sancionada (aceita) pelo presidente."],
+  "subsidio": ["Subsídio", "Dinheiro público que o governo paga para que algo custe menos para as pessoas. Aqui, seria o governo cobrindo parte do custo do ônibus."],
+  "plenario": ["Plenário", "O grande salão onde todos os deputados votam. É a etapa final da votação na Câmara."],
+  "selic": ["Taxa Selic", "A taxa básica de juros do país. Ela influencia o preço do crédito e o rendimento de investimentos: quando sobe, empréstimos ficam mais caros."],
+  "inflacao": ["Inflação", "O aumento geral dos preços ao longo do tempo. Quando é alta, o seu dinheiro compra menos coisas do que antes."],
+  "copom": ["Copom", "O comitê do Banco Central que se reúne várias vezes por ano para decidir a taxa Selic."],
+  "cop": ["Cúpula do clima", "Encontro anual de países para negociar como reduzir a poluição que esquenta o planeta."],
+  "meta-climatica": ["Meta climática", "Um compromisso de reduzir a poluição que esquenta o planeta até uma certa data."],
+  "enem": ["Enem", "Exame nacional que serve de porta de entrada para muitas universidades públicas e programas de bolsa."],
+  "cesta-basica": ["Cesta básica", "Conjunto de alimentos essenciais para uma família, usado para medir o custo de vida."],
+  "mercosul": ["Mercosul", "Bloco econômico formado por Brasil, Argentina, Paraguai e Uruguai, para facilitar o comércio entre eles."],
+  "sus": ["SUS", "O Sistema Único de Saúde, a rede pública de saúde do Brasil, gratuita para todos."],
+  "brigadista": ["Brigadista", "Profissional treinado para combater incêndios em áreas de mata."],
+};
+
+/* Espaço da imagem: [cor A, cor B, ícone]. Depois trocamos por foto real (campo `imagem`). */
+const IMGS = {
+  "transporte-domingo": ["#2a5d8f", "#6fb1e6", "🚌"], "salario-minimo": ["#8a5a2b", "#e0b36a", "💵"],
+  "juros": ["#2e6f5e", "#7cc6a8", "🏦"], "vacina-gripe": ["#a13e5e", "#f09ab5", "💉"],
+  "cupula-clima": ["#2f7d4f", "#8fd3a6", "🌎"], "enem-calendario": ["#5b4aa8", "#a999ee", "📝"],
+  "propaganda-online": ["#3b4a6b", "#8ea0c9", "📱"], "cesta-basica": ["#b0572b", "#f0a56d", "🛒"],
+  "fila-hospitais": ["#2b7a8c", "#7fd0e0", "🏥"], "educ-financeira": ["#7a6a1f", "#e0d06a", "📚"],
+  "queimadas": ["#a34a1f", "#f0a070", "🔥"], "acordo-mercosul": ["#31567a", "#8fb7de", "🤝"],
+  "eleicao-eua": ["#6a3f8a", "#bf93e0", "🗳️"],
+};
+
+const HISTORIAS = [
+  {
+    id: "transporte-domingo", area: "politica", min: 4, revisado: true,
+    titulo: "Câmara aprova passe livre no transporte público aos domingos",
+    resumo: "Deputados aprovaram um projeto que torna o ônibus gratuito aos domingos. Agora o texto segue para o Senado.",
+    o_que: "A Câmara dos Deputados aprovou, por 281 votos a 190, um [[projeto de lei|projeto-de-lei]] que torna o transporte público gratuito aos domingos nas cidades com mais de 500 mil habitantes. O texto ainda precisa passar pelo Senado.",
+    por_que: "A medida afeta quem usa ônibus e metrô nos fins de semana, e levanta a pergunta de quem vai pagar a conta. O texto prevê que a União cubra parte do custo por meio de [[subsídio|subsidio]].",
+    como: ["O projeto foi apresentado há dois anos e passou por três comissões antes de chegar ao [[plenário|plenario]].", "A votação foi adiada duas vezes por falta de acordo sobre quem pagaria.", "O texto final divide o custo entre União e prefeituras."],
+    quem: ["Deputados da base do governo (favoráveis)", "Parte da oposição (contrária, pelo custo)", "Prefeituras (receiam ter que pagar)", "Empresas de ônibus (querem garantias de pagamento)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo", "Diário Popular"], destaca: "O benefício para quem trabalha aos domingos e para famílias de baixa renda.", omite: "O custo para as prefeituras.", texto: "Tratam a aprovação como uma vitória para quem mais depende do transporte." },
+      { g: "cen", fontes: ["Jornal da Praça", "Agência Nacional"], destaca: "O placar da votação e o que ainda falta para virar lei.", omite: "Estimativas de impacto no dia a dia.", texto: "Descrevem o passo a passo da votação e as dúvidas sobre o financiamento." },
+      { g: "dir", fontes: ["Gazeta Liberal"], destaca: "A conta: R$ 4 bilhões por ano que o texto não diz de onde virão.", omite: "Os dados sobre quem usa o ônibus aos domingos.", texto: "Questionam o custo e pedem uma fonte de dinheiro definida." },
+      { g: "int", fontes: ["Global Courier (EUA)"], destaca: "Compara com cidades europeias que adotaram medidas parecidas.", omite: "Os detalhes da política brasileira.", texto: "Explicam o projeto como parte de um movimento mundial por transporte barato." },
+    ],
+  },
+  {
+    id: "salario-minimo", area: "politica", min: 3, revisado: false,
+    titulo: "Governo propõe nova regra para reajustar o salário mínimo",
+    resumo: "A proposta muda a fórmula do reajuste. Entenda o que muda e por que o assunto divide opiniões.",
+    o_que: "O governo enviou ao Congresso uma proposta que muda a forma de calcular o aumento anual do salário mínimo. Hoje o reajuste leva em conta a [[inflação|inflacao]] do ano anterior. A proposta passa a considerar também o crescimento da economia, com um teto.",
+    por_que: "O salário mínimo serve de base para aposentadorias e outros benefícios. Mudar a regra muda o quanto o governo gasta e o quanto milhões de pessoas recebem.",
+    como: ["A regra atual existe há mais de uma década e já foi alterada outras vezes.", "O governo diz que precisa equilibrar as contas."],
+    quem: ["Governo (autor da proposta)", "Centrais sindicais (contrárias)", "Economistas (divididos)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo"], destaca: "O risco de perda de renda para aposentados.", omite: "O crescimento dos gastos públicos.", texto: "Veem na proposta um corte disfarçado." },
+      { g: "cen", fontes: ["Agência Nacional", "Jornal da Praça"], destaca: "Simulações de quanto seria o reajuste nos dois modelos.", omite: "Opiniões de aposentados.", texto: "Comparam as duas regras com números." },
+      { g: "dir", fontes: ["Gazeta Liberal", "Tribuna Livre"], destaca: "O peso do benefício nas contas do governo.", omite: "O efeito sobre quem recebe um salário mínimo.", texto: "Apoiam a mudança como medida de responsabilidade fiscal." },
+    ],
+  },
+  {
+    id: "propaganda-online", area: "politica", min: 3, revisado: false,
+    titulo: "Senado discute regras mais duras para propaganda eleitoral na internet",
+    resumo: "Senadores debatem como controlar anúncios políticos em redes sociais antes da eleição.",
+    o_que: "Uma comissão do Senado começou a discutir um texto que obriga as redes sociais a identificar quem paga cada anúncio político e a retirar rapidamente conteúdo falso sobre o processo eleitoral.",
+    por_que: "Boa parte da campanha hoje acontece nas redes. As regras definem o que pode ser dito, quem pode pagar para impulsionar e o que acontece com mentiras eleitorais.",
+    como: ["A última eleição teve milhares de denúncias de conteúdo enganoso.", "As plataformas dizem que já têm regras próprias, mas elas variam de uma rede para outra."],
+    quem: ["Senadores (propõem e votam)", "Redes sociais (terão que cumprir)", "Justiça Eleitoral (fiscaliza)"],
+    grupos: [
+      { g: "esq", fontes: ["Diário Popular"], destaca: "A responsabilidade das empresas pelo conteúdo que circula.", omite: "Riscos de excesso de controle.", texto: "Defendem regras mais duras para as plataformas." },
+      { g: "cen", fontes: ["Agência Nacional"], destaca: "O que o texto prevê e o que ainda está em discussão.", omite: "Reação do público.", texto: "Explicam o conteúdo da proposta artigo por artigo." },
+      { g: "dir", fontes: ["Tribuna Livre", "Gazeta Liberal"], destaca: "O risco de limitar a liberdade de expressão.", omite: "O volume de denúncias de conteúdo falso.", texto: "Alertam para possível censura." },
+    ],
+  },
+  {
+    id: "juros", area: "economia", min: 3, revisado: true,
+    titulo: "Banco Central mantém os juros e diz que vai esperar mais dados",
+    resumo: "A taxa básica ficou onde estava. Entenda o que isso significa para o seu bolso.",
+    o_que: "O [[Copom|copom]] decidiu manter a [[taxa Selic|selic]] em 10,50% ao ano. Era o que a maioria dos analistas esperava.",
+    por_que: "Juros altos deixam o crédito mais caro (financiamentos, cartão), mas ajudam a segurar a [[inflação|inflacao]]. Manter a taxa indica que o Banco Central quer ver mais sinais de que os preços estão sob controle antes de baixar.",
+    como: ["A taxa foi subindo ao longo do ano passado para combater a inflação.", "Nas últimas reuniões, o Banco Central sinalizou que poderia começar a baixar.", "Desta vez ele preferiu esperar."],
+    quem: ["Banco Central (decide a taxa)", "Governo (pressiona por juros menores)", "Mercado financeiro (acompanha e opina)"],
+    grupos: [
+      { g: "esq", fontes: ["Diário Popular"], destaca: "O impacto dos juros altos para quem tem dívida.", omite: "O efeito sobre a inflação.", texto: "Criticam a decisão e pedem queda mais rápida." },
+      { g: "cen", fontes: ["Agência Nacional", "Jornal da Praça"], destaca: "A explicação técnica do Banco Central.", omite: "Reações de consumidores.", texto: "Relatam a decisão e o que o comitê disse." },
+      { g: "dir", fontes: ["Gazeta Liberal"], destaca: "A importância de manter a disciplina contra a inflação.", omite: "O custo do crédito para famílias.", texto: "Aprovam a cautela do Banco Central." },
+      { g: "int", fontes: ["Courrier Atlantique (França)"], destaca: "Como o Brasil se compara com outros países com juros altos.", omite: "Detalhes da política interna.", texto: "Situam a decisão num cenário mundial de juros ainda elevados." },
+    ],
+  },
+  {
+    id: "cesta-basica", area: "economia", min: 2, revisado: false,
+    titulo: "Preço da cesta básica sobe pelo terceiro mês seguido",
+    resumo: "Alimentos como arroz e carne ficaram mais caros. Veja o que puxou a alta.",
+    o_que: "O custo da [[cesta básica|cesta-basica]] subiu pelo terceiro mês seguido em quase todas as capitais, segundo um levantamento sobre os preços dos alimentos essenciais.",
+    por_que: "Quando a comida fica mais cara, as famílias de menor renda sentem primeiro, porque gastam uma parte maior do que ganham com alimentação. Isso também pesa na [[inflação|inflacao]].",
+    como: ["A alta começou com chuvas que prejudicaram colheitas.", "O custo do transporte dos produtos também subiu."],
+    quem: ["Famílias (sentem no bolso)", "Produtores rurais", "Governo (avalia medidas)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo"], destaca: "O peso da alta para quem ganha menos.", omite: "Os efeitos do clima na colheita.", texto: "Cobram medidas do governo para segurar os preços." },
+      { g: "cen", fontes: ["Agência Nacional"], destaca: "Os números por cidade e por produto.", omite: "Reações de consumidores.", texto: "Trazem a lista de itens que mais subiram." },
+      { g: "dir", fontes: ["Gazeta Liberal"], destaca: "Os impostos que pesam sobre os alimentos.", omite: "O efeito da alta nas famílias de baixa renda.", texto: "Defendem reduzir tributos em vez de controlar preços." },
+    ],
+  },
+  {
+    id: "vacina-gripe", area: "saude", min: 3, revisado: false,
+    titulo: "Vacina da gripe passa a ser oferecida para todas as idades",
+    resumo: "O Ministério da Saúde ampliou a vacinação. Quem pode tomar e por que a dose é anual.",
+    o_que: "O Ministério da Saúde anunciou que a vacina contra a gripe estará disponível nos postos para todas as pessoas a partir de 6 meses de idade. Antes, só estavam incluídos grupos prioritários, como idosos e crianças pequenas.",
+    por_que: "A gripe pode causar complicações sérias. Ampliar a vacina reduz a circulação do vírus, o que protege também quem não pode ser vacinado.",
+    como: ["A vacina é atualizada todo ano, porque o vírus da gripe muda.", "Nos últimos anos sobraram doses nos postos, o que motivou a ampliação."],
+    quem: ["Ministério da Saúde (anuncia)", "Secretarias municipais (aplicam a vacina)", "Sociedades médicas (apoiam)"],
+    grupos: [
+      { g: "esq", fontes: ["Diário Popular"], destaca: "A importância do acesso gratuito no sistema público.", omite: "Quantas doses estão disponíveis.", texto: "Celebram a ampliação e cobram campanhas de divulgação." },
+      { g: "cen", fontes: ["Agência Nacional", "Jornal da Praça"], destaca: "Quem pode tomar, onde e a partir de quando.", omite: "Dúvidas sobre a logística.", texto: "Trazem o serviço: datas, locais e quem pode tomar." },
+      { g: "dir", fontes: ["Tribuna Livre"], destaca: "O estoque de doses e o custo da ampliação.", omite: "Os benefícios para a saúde pública.", texto: "Perguntam se haverá doses suficientes." },
+    ],
+  },
+  {
+    id: "fila-hospitais", area: "saude", min: 3, revisado: false,
+    titulo: "Hospitais públicos terão sistema único para a fila de espera",
+    resumo: "Pacientes poderão acompanhar a posição na fila de cirurgias e exames pelo celular.",
+    o_que: "O governo vai criar um sistema nacional em que quem espera por cirurgia ou exame no [[SUS|sus]] poderá ver a própria posição na fila e uma previsão de data.",
+    por_que: "Hoje cada hospital controla a sua fila e muita gente não sabe quanto tempo vai esperar. Um sistema único pode dar transparência e ajudar a reduzir filas.",
+    como: ["Pacientes reclamam há anos da falta de informação.", "Alguns estados já testaram sistemas parecidos."],
+    quem: ["Ministério da Saúde (cria o sistema)", "Hospitais (precisam alimentar os dados)", "Pacientes (acompanham a fila)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo"], destaca: "O direito do paciente de saber sua posição.", omite: "O custo de implantar o sistema.", texto: "Veem a medida como um passo para um SUS mais transparente." },
+      { g: "cen", fontes: ["Agência Nacional"], destaca: "Como o sistema vai funcionar e a data de início.", omite: "Críticas de especialistas.", texto: "Descrevem o funcionamento." },
+    ],
+  },
+  {
+    id: "enem-calendario", area: "educacao", min: 2, revisado: false,
+    titulo: "MEC divulga calendário do próximo Enem",
+    resumo: "As datas de inscrição e de prova já estão definidas. Veja o que muda.",
+    o_que: "O Ministério da Educação divulgou o calendário do próximo [[Enem|enem]]: as inscrições abrem em maio e as provas serão aplicadas em dois domingos de novembro.",
+    por_que: "O Enem é a porta de entrada para muitas universidades públicas e programas de bolsa. Saber as datas cedo ajuda a se organizar.",
+    como: ["Nos últimos anos, as provas foram em dois domingos seguidos.", "Neste ano, o MEC manteve o formato."],
+    quem: ["Ministério da Educação (organiza)", "Estudantes (candidatos)"],
+    grupos: [
+      { g: "cen", fontes: ["Agência Nacional", "Jornal da Praça"], destaca: "As datas, o valor da taxa e quem tem isenção.", omite: "Críticas ao formato.", texto: "Trazem o serviço, com datas e orientações." },
+      { g: "dir", fontes: ["Tribuna Livre"], destaca: "O custo da aplicação do exame.", omite: "Quem pode pedir isenção.", texto: "Citam o gasto público com o exame." },
+    ],
+  },
+  {
+    id: "educ-financeira", area: "educacao", min: 3, revisado: false,
+    titulo: "Escolas terão aulas de educação financeira a partir do próximo ano",
+    resumo: "Alunos aprenderão a lidar com dinheiro, dívidas e investimentos desde o ensino fundamental.",
+    o_que: "O MEC aprovou a inclusão de educação financeira no currículo. Os alunos vão aprender a fazer orçamento, entender juros e evitar dívidas.",
+    por_que: "Muitos adultos se endividam por falta de informação sobre crédito. Aprender isso na escola pode ajudar as próximas gerações.",
+    como: ["O tema já aparecia em algumas escolas como atividade opcional.", "Agora passa a ser obrigatório, dentro de matérias como matemática."],
+    quem: ["MEC (define o currículo)", "Escolas e professores (aplicam)", "Estudantes"],
+    grupos: [
+      { g: "cen", fontes: ["Agência Nacional"], destaca: "O que será ensinado em cada etapa.", omite: "A preparação dos professores.", texto: "Descrevem o conteúdo previsto." },
+      { g: "dir", fontes: ["Gazeta Liberal"], destaca: "A importância de ensinar a poupar e investir.", omite: "Desafios das escolas públicas.", texto: "Aplaudem a medida como estímulo à responsabilidade individual." },
+      { g: "esq", fontes: ["Voz do Povo"], destaca: "A falta de professores preparados.", omite: "O conteúdo do currículo.", texto: "Pedem investimento em formação antes da mudança." },
+    ],
+  },
+  {
+    id: "cupula-clima", area: "meio-ambiente", min: 5, revisado: true,
+    titulo: "Cúpula do clima termina com acordo parcial entre os países",
+    resumo: "Os países chegaram a um acordo sobre dinheiro para nações pobres, mas não sobre reduzir combustíveis fósseis.",
+    o_que: "A [[cúpula do clima|cop]] terminou com um acordo para criar um fundo que ajuda países mais pobres a lidar com os efeitos do aquecimento. Não houve acordo sobre uma data para reduzir o uso de petróleo, carvão e gás.",
+    por_que: "Países em desenvolvimento sofrem os efeitos do clima, mas emitiram menos poluição ao longo da história. O dinheiro do fundo pode definir quanto eles conseguem se proteger. Já a falta de acordo sobre combustíveis mostra o quanto o tema ainda divide.",
+    como: ["Desde o primeiro acordo mundial, os países prometem [[metas climáticas|meta-climatica]], mas o mundo segue esquentando.", "O Brasil sediará a próxima edição e quer se posicionar como mediador."],
+    quem: ["Países ricos (maiores pagadores do fundo)", "Países em desenvolvimento (beneficiários)", "Países produtores de petróleo (resistem às metas)", "Brasil (próximo anfitrião)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo"], destaca: "A dívida histórica dos países ricos.", omite: "O papel do Brasil como produtor de petróleo.", texto: "Cobram valores maiores para o fundo." },
+      { g: "cen", fontes: ["Agência Nacional"], destaca: "O que foi decidido e o que ficou para depois.", omite: "Críticas de organizações ambientais.", texto: "Resumem os pontos do acordo." },
+      { g: "dir", fontes: ["Gazeta Liberal", "Tribuna Livre"], destaca: "O custo para a economia brasileira.", omite: "Os efeitos do clima no país.", texto: "Alertam para riscos de metas que prejudiquem a produção." },
+      { g: "int", fontes: ["Global Courier (EUA)", "Courrier Atlantique (França)"], destaca: "A disputa entre países ricos e pobres e o papel do Brasil como próximo anfitrião.", omite: "Detalhes da política interna brasileira.", texto: "Tratam o acordo como um avanço limitado e olham com atenção para o Brasil." },
+    ],
+  },
+  {
+    id: "queimadas", area: "meio-ambiente", min: 3, revisado: false,
+    titulo: "Governo reforça equipes contra queimadas nas regiões mais secas",
+    resumo: "Mais brigadas e aviões entram em ação antes do período de seca.",
+    o_que: "O governo anunciou a contratação de mais [[brigadistas|brigadista]] e o uso de aviões para combater focos de incêndio nas regiões que costumam ficar mais secas nos próximos meses.",
+    por_que: "Queimadas prejudicam a saúde, fecham aeroportos por causa da fumaça e destroem vegetação que leva décadas para voltar.",
+    como: ["Nos últimos anos a área queimada cresceu a cada seca.", "Especialistas pedem ação preventiva e não só combate."],
+    quem: ["Governo federal (financia)", "Brigadistas (atuam no campo)", "Governos estaduais (apoiam)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo", "Diário Popular"], destaca: "Pedem fiscalização contra quem provoca incêndios criminosos.", omite: "O custo do reforço.", texto: "Cobram prevenção e punição." },
+      { g: "cen", fontes: ["Jornal da Praça"], destaca: "O número de brigadistas e as regiões atendidas.", omite: "Opinião de moradores.", texto: "Descrevem o plano." },
+      { g: "int", fontes: ["Courrier Atlantique (França)"], destaca: "O efeito da fumaça no clima do planeta.", omite: "Detalhes locais.", texto: "Ligam o tema ao debate climático mundial." },
+    ],
+  },
+  {
+    id: "acordo-mercosul", area: "internacional", min: 4, revisado: false,
+    titulo: "Países europeus retomam negociação de acordo comercial com o Mercosul",
+    resumo: "O acordo poderia baratear produtos, mas divide produtores dos dois lados do oceano.",
+    o_que: "Representantes de países europeus e do [[Mercosul|mercosul]] voltaram à mesa para tentar fechar um acordo de comércio que reduziria impostos sobre produtos vendidos entre os dois blocos.",
+    por_que: "O acordo pode baratear carros e vinhos que vêm da Europa e facilitar a venda de carne e soja brasileiras. Mas agricultores europeus e indústrias brasileiras temem a concorrência.",
+    como: ["As conversas duram mais de vinte anos.", "O principal impasse hoje são as exigências ambientais europeias."],
+    quem: ["Governos europeus", "Países do Mercosul", "Agricultores e indústrias dos dois lados"],
+    grupos: [
+      { g: "esq", fontes: ["Diário Popular"], destaca: "O risco para a indústria nacional e para empregos.", omite: "Os ganhos para exportadores.", texto: "Pedem cautela com a abertura." },
+      { g: "cen", fontes: ["Agência Nacional"], destaca: "O ponto em que as negociações estão.", omite: "Críticas de especialistas.", texto: "Resumem o estágio das conversas." },
+      { g: "dir", fontes: ["Gazeta Liberal"], destaca: "Os ganhos de exportação e de preços para o consumidor.", omite: "O impacto sobre a indústria.", texto: "Defendem o acordo como oportunidade." },
+      { g: "int", fontes: ["Courrier Atlantique (França)", "Global Courier (EUA)"], destaca: "A resistência de agricultores europeus e as exigências ambientais.", omite: "O ponto de vista dos produtores brasileiros.", texto: "Tratam o acordo como polêmico na Europa." },
+    ],
+  },
+  {
+    id: "eleicao-eua", area: "internacional", min: 4, revisado: true,
+    titulo: "Eleições nos EUA: o que o resultado pode significar para o Brasil",
+    resumo: "A relação comercial e o debate ambiental são os pontos em que o Brasil mais sente a mudança.",
+    o_que: "Com o fim da apuração nos Estados Unidos, analistas tentam entender como a nova política do país pode afetar o Brasil, sobretudo no comércio e no meio ambiente.",
+    por_que: "Os EUA são um dos maiores parceiros comerciais do Brasil. Mudanças em impostos de importação, juros e política ambiental americanos chegam aqui por vários caminhos, como o dólar.",
+    como: ["O novo governo prometeu mudar regras de comércio.", "O dólar já reagiu à notícia nas últimas horas."],
+    quem: ["Governo americano eleito", "Exportadores brasileiros", "Governo brasileiro (negocia)"],
+    grupos: [
+      { g: "esq", fontes: ["Voz do Povo"], destaca: "O risco para a política ambiental e para direitos sociais.", omite: "Oportunidades comerciais.", texto: "Veem riscos para a agenda ambiental." },
+      { g: "cen", fontes: ["Jornal da Praça", "Agência Nacional"], destaca: "O efeito esperado no dólar e nas exportações.", omite: "Reação de organizações civis.", texto: "Apresentam cenários possíveis." },
+      { g: "dir", fontes: ["Tribuna Livre"], destaca: "A chance de aproximação comercial.", omite: "Os riscos ambientais.", texto: "Enxergam oportunidades de negócios." },
+      { g: "int", fontes: ["Global Courier (EUA)"], destaca: "A política interna americana e suas promessas.", omite: "O efeito no Brasil.", texto: "Focam nas prioridades do novo governo nos EUA." },
+    ],
+  },
+];
+
+/* ---------- Estado ---------- */
+const store = {
+  get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+let areas = store.get("claro.areas", []);
+let dia = store.get("claro.dia", "cheio");
+const expandidas = new Set();
+let briefingPronto = false;
+
+/* ---------- Utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const app = $("#app"), story = $("#story"), sheet = $("#sheet");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const withTerms = (t) => esc(t).replace(/\[\[(.+?)\|(.+?)\]\]/g, '<button class="term" data-term="$2">$1</button>');
+const nFontes = (h) => h.grupos.reduce((n, g) => n + g.fontes.length, 0);
+const byFontes = (a, b) => nFontes(b) - nFontes(a);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+{ const d = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); $("#today").textContent = d[0].toUpperCase() + d.slice(1); }
+
+function thumb(h, tag = true) {
+  const [a, b, ic] = IMGS[h.id] || ["#444", "#888", "📰"];
+  const media = h.imagem ? `<img src="${esc(h.imagem)}" alt="${esc(h.imagem_alt || "")}">` : `<span class="thumb-ic" aria-hidden="true">${ic}</span>`;
+  return `<div class="thumb" style="--a:${a};--b:${b}">${media}${tag && !h.imagem ? '<span class="thumb-tag">Espaço da imagem</span>' : ""}</div>`;
+}
+const badge = (h) => `<span class="badge ${h.revisado ? "ok" : ""}">${h.revisado ? "✓ Revisado" : "Resumo automático"}</span>`;
+const dotsOf = (h) => [...new Set(h.grupos.map((g) => g.g))].map((g) => `<span class="dot g-${g}"></span>`).join("");
+const metaOf = (h) => `<div class="meta"><span class="dots" aria-hidden="true">${dotsOf(h)}</span><span>${nFontes(h)} fontes</span><span>· ${h.min} min</span>${badge(h)}</div>`;
+
+/* Quais histórias aparecem hoje, por área */
+function doDia() {
+  let pool = HISTORIAS.filter((h) => areas.includes(h.area)).sort(byFontes);
+  if (dia === "calmo") pool = pool.slice(0, 3);
+  return AREAS.filter((a) => areas.includes(a.id)).map((a) => ({ area: a, itens: pool.filter((h) => h.area === a.id) })).filter((s) => s.itens.length);
+}
+const ordemVisivel = () => doDia().flatMap((s) => s.itens);
+
+/* ---------- Pop-up pequeno (glossário, fonte, método) ---------- */
+function openSheet(html) {
+  sheet.innerHTML = `<button class="close" aria-label="Fechar">×</button>${html}`;
+  if (!sheet.open) sheet.showModal();
+}
+sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".close")) sheet.close(); });
+function metodoSheet() {
+  openSheet(`<h3 id="sheet-title">Como classificamos as fontes</h3>
+    <p>Classificar veículos por posição política é delicado. Por isso explicamos o critério, e você pode discordar dele.</p>
+    <p><strong>O que olhamos:</strong></p>
+    <ul><li>Posições dos editoriais (a opinião oficial do veículo).</li><li>Quais temas o veículo costuma destacar.</li><li>Quem ele costuma ouvir nas reportagens.</li></ul>
+    <p><strong>O que isso não significa:</strong> a classificação diz de que lado o veículo costuma estar, não se ele erra ou acerta.</p>
+    <p><strong>Quem decide:</strong> por enquanto, uma pessoa, seguindo este critério. No futuro, leitores poderão sugerir mudanças, com justificativa e revisão.</p>`);
+}
+function provSheet() {
+  openSheet(`<h3 id="sheet-title">De onde vem este texto?</h3>
+    <p>O resumo e a explicação são escritos por um programa a partir das matérias das fontes listadas.</p>
+    <p>Um segundo programa confere se cada afirmação aparece em pelo menos uma matéria. Quando uma pessoa revisa o texto, aparece o selo <strong>Revisado</strong>.</p>
+    <p>Se encontrar um erro, avise: isso ajuda a melhorar.</p>`);
+}
+
+/* ---------- Telas ---------- */
+function telaOnboarding() {
+  briefingPronto = false;
+  const sel = new Set(areas);
+  app.innerHTML = `<div class="narrow">
+    <h1>Entenda o que está acontecendo, sem complicação</h1>
+    <p class="lead">Todo dia, as notícias mais importantes explicadas com calma, com o contexto que falta e a visão de mais de uma fonte.</p>
+    <h2 style="margin:28px 0 4px;font-size:22px">Sobre o que você quer acompanhar?</h2>
+    <p class="hint">Escolha quantas quiser. Você pode mudar depois.</p>
+    <div class="chips" id="chips">${AREAS.map((a) => `<button class="chip" data-id="${a.id}" aria-pressed="${sel.has(a.id)}"><span class="emoji" aria-hidden="true">${a.emoji}</span>${a.nome}</button>`).join("")}</div>
+    <button class="btn" id="go" ${sel.size ? "" : "disabled"}>Montar meu briefing</button>
+    <p class="hint" id="go-hint">${sel.size ? "" : "Escolha pelo menos uma área para continuar."}</p></div>`;
+  $("#chips").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    sel.has(b.dataset.id) ? sel.delete(b.dataset.id) : sel.add(b.dataset.id);
+    b.setAttribute("aria-pressed", sel.has(b.dataset.id));
+    $("#go").disabled = sel.size === 0;
+    $("#go-hint").textContent = sel.size ? "" : "Escolha pelo menos uma área para continuar.";
+  });
+  $("#go").addEventListener("click", () => { areas = [...sel]; store.set("claro.areas", areas); location.hash = "#/briefing"; });
+}
+
+function telaBriefing() {
+  briefingPronto = true;
+  const secoes = doDia();
+  const todas = secoes.flatMap((s) => s.itens).sort(byFontes);
+  const total = todas.reduce((m, h) => m + h.min, 0);
+  const destaques = todas.slice(0, 3);
+  const vazias = AREAS.filter((a) => areas.includes(a.id) && !secoes.some((s) => s.area.id === a.id)).map((a) => a.nome);
+
+  const hero = destaques[0], minis = destaques.slice(1);
+  const idsDestaque = new Set(destaques.map((h) => h.id));
+  const restoDe = (s) => s.itens.filter((h) => !idsDestaque.has(h.id));
+  const heroHtml = hero ? `
+    <a class="hero" href="#/historia/${hero.id}">
+      ${thumb(hero)}
+      <div class="hero-body"><div class="eyebrow">Em destaque hoje · ${esc(AREAS.find((a) => a.id === hero.area).nome)}</div>
+        <h2>${esc(hero.titulo)}</h2><p>${esc(hero.resumo)}</p>${metaOf(hero)}</div>
+    </a>` : "";
+  const miniHtml = minis.map((h) => `
+    <a class="mini" href="#/historia/${h.id}">${thumb(h, false)}<div><h3>${esc(h.titulo)}</h3>${metaOf(h)}</div></a>`).join("");
+
+  app.innerHTML = `<div class="layout">
+    <nav class="side-nav" aria-label="Áreas">
+      <h2>Suas áreas</h2>
+      <ul>${secoes.map((s) => `<li><a class="nav-item" href="#" data-scroll="${restoDe(s).length ? "area-" + s.area.id : "destaques"}"><span>${s.area.emoji} ${s.area.nome}</span><span class="count">${s.itens.length}</span></a></li>`).join("")}
+        <li><button class="link-btn" id="edit-areas">Mudar áreas</button></li></ul>
+      <p class="summary">${todas.length} ${todas.length === 1 ? "notícia" : "notícias"} · cerca de ${total} min de leitura</p>
+    </nav>
+    <div class="main-col">
+      <h1>Seu briefing de hoje</h1>
+      <p class="lead">${todas.length} ${todas.length === 1 ? "notícia importante" : "notícias importantes"} · cerca de ${total} minutos de leitura</p>
+      ${todas.length ? `<div class="highlights ${minis.length ? "" : "solo"}" id="destaques">${heroHtml}${minis.length ? `<div class="mini-col">${miniHtml}</div>` : ""}</div>` : '<p>Ainda não há notícias nas áreas escolhidas.</p>'}
+      <div class="areas">${secoes.filter((s) => restoDe(s).length).map((s) => {
+        const resto = restoDe(s);
+        const aberto = expandidas.has(s.area.id), lim = 4;
+        const lista = aberto ? resto : resto.slice(0, lim);
+        return `<section class="area-sec ${resto.length >= 3 ? "full" : "half"}" id="area-${s.area.id}" aria-labelledby="h-${s.area.id}">
+          <h2 id="h-${s.area.id}"><span aria-hidden="true">${s.area.emoji}</span>${s.area.nome}</h2>
+          <div class="grid">${lista.map(cardHtml).join("")}</div>
+          ${resto.length > lim ? `<div class="more"><button data-more="${s.area.id}">${aberto ? "Mostrar menos" : `Ver todas as ${resto.length} notícias de ${s.area.nome}`}</button></div>` : ""}
+        </section>`;
+      }).join("")}</div>
+      ${vazias.length ? `<p class="hint" style="margin-top:28px">Sem notícias hoje em: ${vazias.join(", ")}.</p>` : ""}
+      <p class="note">Em cada área mostramos as notícias mais importantes do dia, mesmo as que você não pediu, para você não ficar só com o que já conhece. <button class="link-btn" id="metodo-link" style="display:inline">Como classificamos as fontes</button></p>
+    </div></div>`;
+}
+
+function cardHtml(h) {
+  return `<a class="card" href="#/historia/${h.id}">${thumb(h)}<div class="body"><h3>${esc(h.titulo)}</h3><p>${esc(h.resumo)}</p>${metaOf(h)}</div></a>`;
+}
+
+/* ---------- História (pop-up) ---------- */
+function abrirHistoria(id) {
+  const h = HISTORIAS.find((x) => x.id === id);
+  if (!h) { location.hash = "#/briefing"; return; }
+  const ordem = ordemVisivel(), i = ordem.findIndex((x) => x.id === id);
+  const ant = ordem[i - 1], prox = ordem[i + 1];
+  const grupo = (g) => h.grupos.find((x) => x.g === g);
+  const seg = (g) => {
+    const gr = grupo(g);
+    return `<div class="seg g-${g}"><div class="seg-name">${GRUPOS[g]}</div>${gr ? gr.fontes.map((f) => `<button class="src-btn" data-src="${esc(f)}">${esc(f)}</button>`).join("") : '<div class="empty">Nenhuma fonte cobriu.</div>'}</div>`;
+  };
+  const intl = grupo("int");
+  story.innerHTML = `
+    <div class="story-top">
+      <button class="badge ${h.revisado ? "ok" : ""}" id="prov">${h.revisado ? "✓ Revisado por uma pessoa" : "Resumo automático"} · saiba mais</button>
+      <div class="story-nav">
+        <button class="round-btn" data-go="${ant ? ant.id : ""}" ${ant ? "" : "disabled"} aria-label="Notícia anterior">←</button>
+        <button class="round-btn" data-go="${prox ? prox.id : ""}" ${prox ? "" : "disabled"} aria-label="Próxima notícia">→</button>
+        <button class="round-btn" id="story-close">Fechar ✕</button>
+      </div>
+    </div>
+    <div class="story-scroll" id="story-scroll">
+      <div class="story-head">
+        ${thumb(h)}
+        <div class="eyebrow">${esc(AREAS.find((a) => a.id === h.area).nome)} · ${h.min} min</div>
+        <h1 id="story-title">${esc(h.titulo)}</h1><p class="lead">${esc(h.resumo)}</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Seções da notícia">
+        <button class="tab" role="tab" id="tab-entenda" data-tab="entenda" aria-controls="panel-entenda" aria-selected="true">Entenda</button>
+        <button class="tab" role="tab" id="tab-lados" data-tab="lados" aria-controls="panel-lados" aria-selected="false" tabindex="-1">Como cada lado contou</button>
+      </div>
+      <div class="story-body">
+        <section role="tabpanel" id="panel-entenda" aria-labelledby="tab-entenda">
+          <h2>Entenda em 1 minuto</h2>
+          <div class="block"><h3>O que aconteceu</h3><p>${withTerms(h.o_que)}</p></div>
+          <div class="block"><h3>Por que isso importa</h3><p>${withTerms(h.por_que)}</p></div>
+          <div class="block"><h3>Como chegamos até aqui</h3><ul>${h.como.map((c) => `<li>${withTerms(c)}</li>`).join("")}</ul></div>
+          <div class="block"><h3>Quem são os envolvidos</h3><ul>${h.quem.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>
+          <p class="hint">As palavras sublinhadas têm explicação. É só tocar.</p>
+          <div class="next-step"><button class="btn" data-tab-go="lados">Ver como cada lado contou →</button></div>
+        </section>
+        <section role="tabpanel" id="panel-lados" aria-labelledby="tab-lados" hidden>
+          <h2>Como cada lado contou</h2>
+          <p class="hint" style="margin-bottom:14px">Veículos diferentes destacam coisas diferentes. Isso não quer dizer que algum esteja mentindo, mas ajuda a ver o quadro todo. Toque em uma fonte para saber por que ela foi classificada assim.</p>
+          <div class="track" role="group" aria-label="Fontes por posição">${seg("esq")}${seg("cen")}${seg("dir")}</div>
+          <div class="axis" aria-hidden="true"><span>← esquerda</span><span>direita →</span></div>
+          <div class="intl g-int"><div class="seg-name">${GRUPOS.int}</div>${intl ? intl.fontes.map((f) => `<button class="src-btn" data-src="${esc(f)}">${esc(f)}</button>`).join("") : '<div class="empty">Nenhuma fonte internacional cobriu.</div>'}</div>
+          ${h.grupos.map((g) => `<div class="group g-${g.g}"><h3>${GRUPOS[g.g]}</h3><div class="names">${g.fontes.map(esc).join(" · ")}</div>
+            <p>${esc(g.texto)}</p><dl><dt>Destacou</dt><dd>${esc(g.destaca)}</dd><dt>Deixou de lado</dt><dd>${esc(g.omite)}</dd></dl></div>`).join("")}
+          <div class="next-step"><button class="round-btn" data-tab-go="entenda">← Voltar ao “Entenda”</button></div>
+        </section>
+      </div>
+      <div class="story-foot">
+        <p class="hint">As matérias originais ficam nos sites de cada veículo. Aqui mostramos apenas um resumo, para você ler a fonte completa se quiser.
+          <button class="link-btn" id="metodo-link" style="display:inline;padding:0">Como classificamos as fontes</button></p>
+        <div class="feedback"><span>Isso ficou claro para você?</span>
+          <button class="fb-btn" aria-pressed="false">👍 Sim</button><button class="fb-btn" aria-pressed="false">🤔 Mais ou menos</button><button class="fb-btn" aria-pressed="false">👎 Não</button></div>
+      </div>
+    </div>`;
+  if (!story.open) { story.showModal(); document.body.classList.add("modal-open"); }
+  $("#story-scroll").scrollTop = 0;
+}
+function setTab(nome, rolar = true) {
+  story.querySelectorAll(".tab").forEach((t) => {
+    const on = t.dataset.tab === nome;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    document.getElementById("panel-" + t.dataset.tab).hidden = !on;
+  });
+  if (rolar) { const sc = $("#story-scroll"), head = story.querySelector(".story-head"); if (sc.scrollTop > head.offsetHeight) sc.scrollTop = head.offsetHeight; }
+}
+function fecharHistoria() { if (story.open) story.close(); }
+story.addEventListener("close", () => {
+  document.body.classList.remove("modal-open");
+  if (location.hash.startsWith("#/historia/")) history.replaceState(null, "", "#/briefing");
+});
+story.addEventListener("click", (e) => {
+  if (e.target === story) { story.close(); return; }
+  if (e.target.closest("#story-close")) { story.close(); return; }
+  const tab = e.target.closest("[data-tab], [data-tab-go]");
+  if (tab) { setTab(tab.dataset.tab || tab.dataset.tabGo); if (tab.dataset.tabGo) { const sc = $("#story-scroll"); sc.scrollTop = story.querySelector(".story-head").offsetHeight; } if (tab.dataset.tab) tab.focus(); return; }
+  const go = e.target.closest("[data-go]");
+  if (go && go.dataset.go) { location.hash = "#/historia/" + go.dataset.go; return; }
+  const t = e.target.closest(".term");
+  if (t) { const [nome, def] = GLOSSARIO[t.dataset.term]; openSheet(`<h3 id="sheet-title">${esc(nome)}</h3><p>${esc(def)}</p>`); return; }
+  const s = e.target.closest(".src-btn");
+  if (s) {
+    const f = FONTES[s.dataset.src];
+    openSheet(`<h3 id="sheet-title">${esc(s.dataset.src)}</h3><p><span class="badge">${GRUPOS[f.g]}</span></p><p>${esc(f.why)}</p>
+      <p><button class="link-btn" id="sheet-metodo" style="padding:0">Como classificamos as fontes</button></p>`);
+    return;
+  }
+  if (e.target.closest("#prov")) { provSheet(); return; }
+  if (e.target.closest("#metodo-link")) { metodoSheet(); return; }
+  const fb = e.target.closest(".fb-btn");
+  if (fb) story.querySelectorAll(".fb-btn").forEach((b) => b.setAttribute("aria-pressed", b === fb));
+});
+sheet.addEventListener("click", (e) => { if (e.target.id === "sheet-metodo") metodoSheet(); });
+story.addEventListener("keydown", (e) => {
+  if (!e.target.classList.contains("tab") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const nome = e.target.dataset.tab === "entenda" ? "lados" : "entenda";
+  setTab(nome, false); document.getElementById("tab-" + nome).focus();
+});
+
+/* ---------- Eventos do briefing ---------- */
+app.addEventListener("click", (e) => {
+  const sc = e.target.closest("[data-scroll]");
+  if (sc) { e.preventDefault(); document.getElementById(sc.dataset.scroll).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; }
+  const more = e.target.closest("[data-more]");
+  if (more) { const id = more.dataset.more; expandidas.has(id) ? expandidas.delete(id) : expandidas.add(id); telaBriefing(); document.getElementById("area-" + id).scrollIntoView({ block: "nearest" }); return; }
+  if (e.target.closest("#edit-areas")) { location.hash = "#/escolher"; return; }
+  if (e.target.closest("#metodo-link")) metodoSheet();
+});
+
+/* Simulador de dia */
+function syncDia() { document.querySelectorAll("#dia-toggle button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.dia === dia)); }
+$("#dia-toggle").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  dia = b.dataset.dia; store.set("claro.dia", dia); syncDia();
+  if (briefingPronto) { telaBriefing(); if (story.open) route(); }
+});
+syncDia();
+
+/* ---------- Rotas ---------- */
+function route() {
+  const h = location.hash || "#/";
+  const comAreas = areas.length > 0;
+  if (h.startsWith("#/historia/") && comAreas) {
+    if (!briefingPronto) telaBriefing();
+    abrirHistoria(h.split("/")[2]);
+    return;
+  }
+  fecharHistoria();
+  if (h.startsWith("#/escolher") || !comAreas) { telaOnboarding(); window.scrollTo(0, 0); }
+  else if (!briefingPronto) { telaBriefing(); window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

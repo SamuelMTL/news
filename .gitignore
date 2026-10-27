@@ -7,3 +7,8 @@ data/rotular.html
 data/revisar.html
 data/revisar_*.html
 data/grupos.html
+experimentos/ollama.log
+experimentos/historias.json
+experimentos/candidatos.json
+experimentos/rodada.log
+data/*.log

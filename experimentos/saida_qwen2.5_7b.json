@@ -1,0 +1,331 @@
+{
+ "flavio-eua": {
+  "medidas": {
+   "segundos": 37.5,
+   "tokens_entrada": 2800,
+   "tokens_saida": 480,
+   "pico_ram_ollama_mb": 4796,
+   "swap_usado_mb": -1,
+   "nao_encontrado_nas_materias": [
+    "Carta",
+    "Publicações",
+    "Revista"
+   ]
+  },
+  "saida": {
+   "em_uma_frase": "Advogado de Trump afirma que Flávio Bolsonaro chegou aos EUA com ajuda de Rubio, mas nenhuma autoridade oficial confirma.",
+   "o_que_aconteceu": "Advogado mexicano Simón Levy afirmou que Flávio Bolsonaro chegou aos EUA, liderando a oposição contra Lula, com a ajuda de Marco Rubio, secretário de Estado dos EUA. Nenhuma autoridade oficial confirmou a saída do Brasil.",
+   "por_que_importa": "Isso pode indicar uma tentativa de exilar Flávio Bolsonaro, o que tem implicações políticas e jurídicas no Brasil.",
+   "como_chegamos_ate_aqui": [
+    "Decisão judicial de Moraes",
+    "Descumprimento de Flávio",
+    "Publicações de Levy"
+   ],
+   "quem_sao_os_envolvidos": [
+    "Simón Levy (advogado de Trump)",
+    "Flávio Bolsonaro (senador)",
+    "Marco Rubio (secretário de Estado dos EUA)"
+   ],
+   "termos": [
+    {
+     "termo": "descumprimento",
+     "explicacao": "ação de não seguir uma decisão judicial"
+    },
+    {
+     "termo": "segurança",
+     "explicacao": "proteção de alguém, geralmente em situações de risco"
+    }
+   ],
+   "por_fonte": [
+    {
+     "fonte": "Agência Brasil",
+     "destacou": "publicação de Levy e possível fuga",
+     "deixou_de_lado": "não confirmou saída oficial"
+    },
+    {
+     "fonte": "CartaCapital",
+     "destacou": "fuga articulada por Rubio",
+     "deixou_de_lado": "não confirmou saída oficial"
+    },
+    {
+     "fonte": "Gazeta do Povo",
+     "destacou": "saída confirmada por fontes policiais",
+     "deixou_de_lado": "não confirmou saída oficial"
+    },
+    {
+     "fonte": "Revista Oeste",
+     "destacou": "publicação de Levy e possível fuga",
+     "deixou_de_lado": "não confirmou saída oficial"
+    }
+   ]
+  },
+  "fontes": [
+   "Agência Brasil",
+   "CartaCapital",
+   "Gazeta do Povo (República)",
+   "Revista Oeste"
+  ]
+ },
+ "mercado-reeleicao": {
+  "medidas": {
+   "segundos": 57.2,
+   "tokens_entrada": 4719,
+   "tokens_saida": 661,
+   "pico_ram_ollama_mb": 5050,
+   "swap_usado_mb": -1,
+   "nao_encontrado_nas_materias": [
+    "360",
+    "Folha",
+    "Gazeta"
+   ]
+  },
+  "saida": {
+   "em_uma_frase": "A reeleição de Lula trouxe incertezas econômicas e desafios fiscais para o governo.",
+   "o_que_aconteceu": "A Bolsa caiu fortemente após a reeleição de Lula, enquanto o dólar subiu, e o mercado espera ajustes fiscais.",
+   "por_que_importa": "As incertezas econômicas podem afetar a economia e os investimentos, enquanto ajustes fiscais são necessários para equilibrar as contas públicas.",
+   "como_chegamos_ate_aqui": [
+    "A reeleição de Lula",
+    "A Bolsa e o dólar reagiram negativamente",
+    "Investidores esperam ajustes fiscais",
+    "Desafios internos e externos para a economia"
+   ],
+   "quem_sao_os_envolvidos": [
+    "Luiz Inácio Lula da Silva (PT, presidente reeleito)",
+    "Marcos Bassani (estrategista de investimentos)",
+    "Dario Durigan (ministro da Fazenda)",
+    "Silvia Matos (economista da FGV)"
+   ],
+   "termos": [
+    {
+     "termo": "circuit breaker",
+     "explicacao": "mecanismo que pausa as negociações na bolsa para evitar panicos"
+    },
+    {
+     "termo": "arcabouço fiscal",
+     "explicacao": "conjunto de leis e políticas que regem as finanças públicas"
+    },
+    {
+     "termo": "primário",
+     "explicacao": "diferença entre receitas e despesas do governo, sem considerar juros"
+    }
+   ],
+   "por_fonte": [
+    {
+     "fonte": "Poder360",
+     "destacou": "cotações da Bolsa e do dólar, e a cautela do mercado",
+     "deixou_de_lado": "nada relevante"
+    },
+    {
+     "fonte": "Gazeta do Povo",
+     "destacou": "impacto na economia e na política",
+     "deixou_de_lado": "a vitória de Flávio Bolsonaro no primeiro turno"
+    },
+    {
+     "fonte": "Brasil de Fato",
+     "destacou": "necessidade de ajuste fiscal e aliança patriótica",
+     "deixou_de_lado": "vitória de Lula como expressão de um projeto de Brasil soberano"
+    },
+    {
+     "fonte": "InfoMoney",
+     "destacou": "desafios econômicos e a necessidade de uma equipe técnica",
+     "deixou_de_lado": "a vitória de Lula como expressão de um projeto de Brasil soberano"
+    },
+    {
+     "fonte": "Folha de S.Paulo",
+     "destacou": "desafios fiscais e a necessidade de ajustes",
+     "deixou_de_lado": "a vitória de Lula como expressão de um projeto de Brasil soberano"
+    }
+   ]
+  },
+  "fontes": [
+   "Poder360",
+   "Gazeta do Povo (República)",
+   "Brasil de Fato",
+   "InfoMoney",
+   "Folha de S.Paulo"
+  ]
+ },
+ "trump-bannon-eleicao": {
+  "medidas": {
+   "segundos": 37.1,
+   "tokens_entrada": 2805,
+   "tokens_saida": 523,
+   "pico_ram_ollama_mb": 5117,
+   "swap_usado_mb": -1,
+   "nao_encontrado_nas_materias": [
+    "Fato",
+    "Gazeta"
+   ]
+  },
+  "saida": {
+   "em_uma_frase": "Trump criticou as eleições brasileiras, mas Lula foi reeleito e Alckmin rebateu as acusações.",
+   "o_que_aconteceu": "O presidente dos EUA, Donald Trump, criticou a legitimidade das eleições brasileiras, enquanto o vice-presidente reeleito, Geraldo Alckmin, rebateu as acusações. Lula venceu a eleição.",
+   "por_que_importa": "Trump criticou a eleição, o que pode afetar a relação entre os dois países. Alckmin rebateu as acusações, mantendo a continuidade das negociações com os EUA.",
+   "como_chegamos_ate_aqui": [
+    "Trump fez declarações sobre as eleições",
+    "Alckmin rebateu as acusações",
+    "Lula venceu a eleição"
+   ],
+   "quem_sao_os_envolvidos": [
+    "Donald Trump (presidente dos EUA)",
+    "Geraldo Alckmin (vice-presidente reeleito)",
+    "Luiz Inácio Lula da Silva (presidente reeleito)"
+   ],
+   "termos": [
+    {
+     "termo": "fraude",
+     "explicacao": "acusações de que o processo eleitoral foi manipulado ou não foi justo"
+    },
+    {
+     "termo": "prorrogação",
+     "explicacao": "decisão de estender o horário de votação para resolver problemas de deslocamento de eleitores"
+    }
+   ],
+   "por_fonte": [
+    {
+     "fonte": "Gazeta do Povo (República)",
+     "destacou": "declarações de Amorim sobre a suposta fraude",
+     "deixou_de_lado": "não mencionou a prorrogação do horário de votação"
+    },
+    {
+     "fonte": "Brasil de Fato",
+     "destacou": "declarações de Alckmin sobre a soberania nacional",
+     "deixou_de_lado": "não mencionou as acusações de fraude da campanha de Bolsonaro"
+    },
+    {
+     "fonte": "BBC News Brasil",
+     "destacou": "declarações de Trump sobre a fraude e a prorrogação",
+     "deixou_de_lado": "não mencionou as acusações de fraude da campanha de Bolsonaro"
+    }
+   ]
+  },
+  "fontes": [
+   "Gazeta do Povo (República)",
+   "Brasil de Fato",
+   "BBC News Brasil"
+  ]
+ },
+ "alcolumbre": {
+  "medidas": {
+   "segundos": 42.0,
+   "tokens_entrada": 3465,
+   "tokens_saida": 551,
+   "pico_ram_ollama_mb": 5116,
+   "swap_usado_mb": -1,
+   "nao_encontrado_nas_materias": [
+    "360",
+    "Apelo",
+    "Detalhes",
+    "Folha",
+    "Paulo"
+   ]
+  },
+  "saida": {
+   "em_uma_frase": "União Brasil e PP apoiam reeleição de Davi Alcolumbre para presidente do Senado, fortalecendo sua posição.",
+   "o_que_aconteceu": "União Brasil e PP declararam apoio à reeleição de Davi Alcolumbre para presidente do Senado, em 27 de outubro de 2026.",
+   "por_que_importa": "Isso fortalece a candidatura de Alcolumbre e dificulta a concorrência de Tereza Cristina, alinhando com a estabilidade institucional.",
+   "como_chegamos_ate_aqui": [
+    "União Brasil e PP anunciaram apoio",
+    "Alcolumbre já vinha articulando sua reeleição",
+    "Lula foi reeleito presidente",
+    "Tereza Cristina manifestou interesse em concorrer"
+   ],
+   "quem_sao_os_envolvidos": [
+    "Davi Alcolumbre (União-AP) (presidente do Senado)",
+    "União Brasil (partido)",
+    "PP (Progressistas) (partido)",
+    "Tereza Cristina (PP-MS) (senadora)",
+    "Flávio Bolsonaro (PL-RJ) (ex-candidato à presidência)"
+   ],
+   "termos": [
+    {
+     "termo": "União Progressista",
+     "explicacao": "Federação formada pelo União Brasil e PP"
+    },
+    {
+     "termo": "centrão",
+     "explicacao": "Grupos políticos mais à direita, como o PL"
+    }
+   ],
+   "por_fonte": [
+    {
+     "fonte": "Poder360",
+     "destacou": "Apelo à estabilidade institucional e continuidade de Alcolumbre",
+     "deixou_de_lado": "Mobilização de senadores do PL para eleger Marinho"
+    },
+    {
+     "fonte": "G1",
+     "destacou": "Apoio de União Brasil e PP e fortalecimento da candidatura de Alcolumbre",
+     "deixou_de_lado": "Detalhes sobre a divisão interna do PP"
+    },
+    {
+     "fonte": "Folha de S.Paulo",
+     "destacou": "Apoio de União Brasil e PP à reeleição de Alcolumbre e divisão interna do PP",
+     "deixou_de_lado": "Detalhes sobre a divisão interna do PP e a estratégia de Alcolumbre"
+    }
+   ]
+  },
+  "fontes": [
+   "Poder360",
+   "Gazeta do Povo (República)",
+   "G1",
+   "Folha de S.Paulo"
+  ]
+ },
+ "enem": {
+  "medidas": {
+   "segundos": 28.2,
+   "tokens_entrada": 1945,
+   "tokens_saida": 423,
+   "pico_ram_ollama_mb": 5116,
+   "swap_usado_mb": -1,
+   "nao_encontrado_nas_materias": [
+    "Agência",
+    "Detalhes",
+    "Fato",
+    "Informações",
+    "Portal"
+   ]
+  },
+  "saida": {
+   "em_uma_frase": "O Inep divulgou os locais das provas do Enem 2026 para os candidatos.",
+   "o_que_aconteceu": "Os participantes do Enem 2026 já podem conferir os locais de prova no site do Inep.",
+   "por_que_importa": "É importante para evitar erros no dia da prova, já que as provas serão aplicadas em dois domingos de novembro.",
+   "como_chegamos_ate_aqui": [
+    "Inep divulgou o Cartão de Confirmação de Inscrição",
+    "Candidatos podem acessar a Página do Participante",
+    "Informações sobre os locais de prova foram divulgadas"
+   ],
+   "quem_sao_os_envolvidos": [
+    "Inep (Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira)",
+    "Candidatos do Enem 2026"
+   ],
+   "termos": [
+    {
+     "termo": "Cartão de Confirmação de Inscrição",
+     "explicacao": "Documento que contém informações sobre o local de prova, horário, número de inscrição e outros dados importantes"
+    },
+    {
+     "termo": "Página do Participante",
+     "explicacao": "Portal onde os candidatos podem acessar e consultar suas informações"
+    }
+   ],
+   "por_fonte": [
+    {
+     "fonte": "Agência Brasil",
+     "destacou": "Informações sobre o local de prova e como acessar o Cartão de Confirmação",
+     "deixou_de_lado": "Detalhes sobre os programas federais de financiamento estudantil"
+    },
+    {
+     "fonte": "Brasil de Fato",
+     "destacou": "Informações sobre o local de prova e como acessar o Cartão de Confirmação",
+     "deixou_de_lado": "Detalhes sobre os programas federais de financiamento estudantil"
+    }
+   ]
+  },
+  "fontes": [
+   "Agência Brasil",
+   "Brasil de Fato"
+  ]
+ }
+}
