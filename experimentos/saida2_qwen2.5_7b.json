@@ -1,0 +1,699 @@
+{
+ "flavio-eua": {
+  "medidas": {
+   "segundos": 59.3,
+   "pico_ram_ollama_mb": 5147
+  },
+  "fatos": [
+   {
+    "fato": "Flávio Bolsonaro fugiu do Brasil e está nos Estados Unidos.",
+    "citacao": "Como relatei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos.",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "Marco Rubio teria articulado a fuga de Flávio Bolsonaro.",
+    "citacao": "O cérebro por trás dessa operação é o Secretário de Estado dos EUA Marco Rubio.",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "Flávio Bolsonaro descumpriu uma determinação judicial de entregar seus passaportes à Polícia Federal.",
+    "citacao": "Flávio não apresentou os documentos, e a PF cancelou os passaportes brasileiro e diplomático do senador em seus sistemas – o que não impede o senador de usar os documentos para entrar em outro País.",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "Flávio Bolsonaro deixou o Brasil rumo aos Estados Unidos, dois dias após a derrota nas eleições presidenciais.",
+    "citacao": "“Posso confirmar que Flávio Bolsonaro não está mais no Brasil e está a caminho dos Estados Unidos. Uma operação de proteção dos EUA está em andamento para garantir a sua segurança”",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Flávio Bolsonaro deixou o Brasil em uma aeronave de pequeno porte com matrícula da Argentina.",
+    "citacao": "Flávio teria deixado o Brasil em uma aeronave de pequeno porte com matrícula da Argentina e, por isso, não teria registro de navegabilidade no espaço aéreo brasilero da Agência Nacional de Aviação Civil (Anac).",
+    "fonte": "Revista Oeste"
+   },
+   {
+    "fato": "Luiz Inácio Lula da Silva foi eleito presidente reeleito do Brasil.",
+    "citacao": "Luiz Inácio Lula da Silva a partir do território norte-americano.",
+    "fonte": "Revista Oeste"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "Flávio Bolsonaro chegou aos Estados Unidos.",
+    "citacao": "\"Como relatei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos.\"",
+    "motivo": "citação não é literal",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "A operação foi liderada pelo secretário de Estado dos EUA, Marco Rubio.",
+    "citacao": "\"O cérebro por trás dessa operação é o Secretário de Estado dos EUA Marco Rubio.\"",
+    "motivo": "citação não é literal",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "Simón Levy, um aliado de Trump, anunciou a chegada de Flávio Bolsonaro aos EUA.",
+    "citacao": "\"Como relatei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos. O cérebro por trás dessa operação é o Secretário de Estado dos EUA Marco Rubio.\"",
+    "motivo": "citação não é literal",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "Flávio Bolsonaro chegou aos Estados Unidos.",
+    "citacao": "\"Como informei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos.\"",
+    "motivo": "citação não é literal",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Marco Rubio teria arquitetado a operação de proteção de Flávio Bolsonaro.",
+    "citacao": "\"O mentor por trás desta operação é o secretário de Estado dos EUA, Marco Rubio.\"",
+    "motivo": "citação não é literal",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Flávio Bolsonaro chegou aos Estados Unidos com ajuda de Marco Rubio.",
+    "citacao": "\"O responsável pela articulação dessa operação é o secretário de Estado dos EUA, Marco Rubio.\"",
+    "motivo": "citação não é literal",
+    "fonte": "Revista Oeste"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "Flávio Bolsonaro fugiu do Brasil e foi para os Estados Unidos.",
+   "o_que_aconteceu": [
+    "Flávio Bolsonaro fugiu do Brasil e está nos Estados Unidos [F1].",
+    "Marco Rubio teria articulado a fuga de Flávio Bolsonaro [F2].",
+    "Flávio Bolsonaro deixou o Brasil em uma aeronave de pequeno porte rumo aos Estados Unidos, dois dias após a derrota nas eleições presidenciais [F4,F5]."
+   ],
+   "por_que_importa": [
+    "Flávio Bolsonaro descumpriu uma determinação judicial de entregar seus passaportes à Polícia Federal [F3]."
+   ],
+   "termos": [
+    {
+     "termo": "fugir",
+     "explicacao": "ir embora de um lugar rapidamente, geralmente para evitar problemas ou situações difíceis."
+    },
+    {
+     "termo": "articulação",
+     "explicacao": "ação de planejar ou organizar algo, geralmente algo que envolve várias pessoas ou partes."
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "Flávio Bolsonaro fugiu do Brasil e foi para os Estados Unidos.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Agência Brasil",
+    "destacou": [],
+    "deixou_de_lado": [
+     "Flávio Bolsonaro deixou o Brasil em uma aeronave de pequeno porte com matrícula da Argentina. (Revista Oeste)",
+     "Luiz Inácio Lula da Silva foi eleito presidente reeleito do Brasil. (Revista Oeste)"
+    ]
+   },
+   {
+    "fonte": "CartaCapital",
+    "destacou": [
+     "Flávio Bolsonaro fugiu do Brasil e está nos Estados Unidos.",
+     "Marco Rubio teria articulado a fuga de Flávio Bolsonaro."
+    ],
+    "deixou_de_lado": [
+     "Luiz Inácio Lula da Silva foi eleito presidente reeleito do Brasil. (Revista Oeste)"
+    ]
+   },
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "Flávio Bolsonaro deixou o Brasil rumo aos Estados Unidos, dois dias após a derrota nas eleições presidenciais."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "Revista Oeste",
+    "destacou": [
+     "Flávio Bolsonaro deixou o Brasil em uma aeronave de pequeno porte com matrícula da Argentina.",
+     "Luiz Inácio Lula da Silva foi eleito presidente reeleito do Brasil."
+    ],
+    "deixou_de_lado": []
+   }
+  ]
+ },
+ "mercado-reeleicao": {
+  "medidas": {
+   "segundos": 99.4,
+   "pico_ram_ollama_mb": 5274
+  },
+  "fatos": [
+   {
+    "fato": "A Bolsa brasileira caiu após a reeleição de Lula.",
+    "citacao": "A Bolsa brasileira voltou a operar em queda nesta 3ª feira depois de ensaiar uma recuperação na abertura.",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "O Ibovespa caiu 0,51%.",
+    "citacao": "O Ibovespa, principal índice da B3, caiu 0,51%, aos 175.710,05 pontos.",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "A vitória de Lula causou uma forte reversão das expectativas no mercado financeiro.",
+    "citacao": "A virada de Luiz Inácio Lula da Silva (PT) nas eleições presidenciais caiu como um balde de água fria no mercado financeiro, que passou de um cenário de otimismo para um estado de alerta em menos de 24 horas.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "O Ibovespa registrou uma forte queda após a confirmação da vitória de Lula.",
+    "citacao": "Na segunda-feira (26), durante o primeiro pregão após o resultado definitivo da eleição, o Ibovespa chegou a cair mais de 17%, levando a B3 a acionar o circuit breaker pela primeira vez desde março de 2020, época do início da pandemia de Covid-19.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "O dólar comercial teve uma alta significativa após a vitória de Lula.",
+    "citacao": "O dólar comercial disparou 8,21%, para R$ 5,403, a maior alta diária da moeda americana desde janeiro de 1999.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "O autor se opõe a qualquer iniciativa de ajuste fiscal.",
+    "citacao": "Sou e serei um inimigo contumaz de qualquer iniciativa do governo neste sentido.",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "A vitória de Lula é considerada uma vitória para a esquerda e para a população brasileira.",
+    "citacao": "Essa vitória pertence a cada brasileiro, a cada estudante, cada jovem, cada idoso, cada trabalhador, cada mulher e cada homem que fez dessa batalha, a maior batalha das suas vidas.",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "O autor acredita que a luta política no país alcançou um novo patamar.",
+    "citacao": "A luta política no país alcança novo patamar.",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "A derrota de Lula foi considerada uma derrota estratégica para o imperialismo.",
+    "citacao": "Passaremos por tempos de intensa luta, pois o inimigo não reconhecerá a derrota. A sombra do golpe e da desestabilização estará sempre à espreita.",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "O objetivo do governo Lula 4 é replicar o sucesso econômico do governo Lula 1.",
+    "citacao": "O objetivo do Lula 4 é ser Lula 1. Não precisa inventar nada",
+    "fonte": "InfoMoney"
+   },
+   {
+    "fato": "A vitória do PT não implica necessariamente em continuidade da política econômica anterior.",
+    "citacao": "Ficou claro que a vitória do PT não é uma vitória endossando a política econômica do PT. Metade da população faz uma avaliação muito ruim da economia",
+    "fonte": "InfoMoney"
+   },
+   {
+    "fato": "O governo terá que promover um severo ajuste de rota para escapar de uma recessão e de uma crise de popularidade.",
+    "citacao": "o governo eleito precisará promover um severo ajuste de rota para escapar de uma recessão e de uma crise de popularidade, formando uma equipe econômica técnica, autônoma e com forte capacidade de diálogo",
+    "fonte": "InfoMoney"
+   },
+   {
+    "fato": "O Brasil enfrenta um orçamento público extremamente rígido e uma dívida elevada.",
+    "citacao": "O Brasil lida hoje com um orçamento público extremamente rígido, em que os gastos obrigatórios consomem a maior parte dos recursos, além de ter uma dívida elevada",
+    "fonte": "InfoMoney"
+   },
+   {
+    "fato": "Lula herda um cenário fiscal mais desafiador do que o de 2003.",
+    "citacao": "Lula herda de si mesmo um fiscal muito pior, mas pode resgatar o espírito de 2003.",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "O ajuste fiscal terá que envolver tanto arrecadação quanto gastos sociais.",
+    "citacao": "Mas isso não bastará, e Lula terá de suar a camisa na sua nova vertente digital para convencer a sociedade de que ajustes nos gastos sociais também serão necessários.",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "As medidas socialmente impopulares propostas pelos economistas não seriam suficientes para resolver o problema fiscal.",
+    "citacao": "Deixaríamos de ter uma dívida pública bruta de 120% do PIB em 2035 para 111% do PIB. Seria necessário mais do que isso para gerar um primário adicional de 2% do PIB e talvez estabilizar a dívida em 90% do PIB.",
+    "fonte": "Folha de S.Paulo"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "O dólar comercial fechou em queda.",
+    "citacao": "O dólar comercial fechou em queda de 0,97%, a R$ 5,350, nesta 3ª fev.2026.",
+    "motivo": "citação não é literal",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "O mercado mantém cautela diante das incertezas fiscais e dos sinais do governo.",
+    "citacao": "Mercado tenta se recuperar das perdas de 2ª fev. e mantém cautela diante das incertezas fiscais e dos sinais do governo",
+    "motivo": "citação não é literal",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "O ministro da Fazenda prepara medidas para buscar o centro da meta fiscal.",
+    "citacao": "O ministro da Fazenda, Dario Durigan, afirmou nesta 3ª fev. (27.out) que o governo prepara medidas para buscar o centro da meta fiscal.",
+    "motivo": "citação não é literal",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "O cenário fiscal é ainda mais desafiador devido à tendência do juro real permanecer próximo de 8% ao longo de 2027.",
+    "citacao": "Mudar isso passa não apenas pela escolha de uma equipe econômica crível mas também por uma mudança de mentalidade do governo; senão, corremos o risco de repetir os erros de 2015,",
+    "motivo": "número do fato fora da citação",
+    "fonte": "Folha de S.Paulo"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "A Bolsa de valores caiu após a reeleição de Lula, refletindo mudanças nas expectativas do mercado.",
+   "o_que_aconteceu": [
+    "A Bolsa brasileira caiu após a reeleição de Lula [F1].",
+    "O Ibovespa caiu 0,51% [F2].",
+    "O Ibovespa registrou uma forte queda após a confirmação da vitória de Lula [F4].",
+    "O dólar comercial teve uma alta significativa após a vitória de Lula [F5]."
+   ],
+   "por_que_importa": [
+    "A vitória de Lula causou uma forte reversão das expectativas no mercado financeiro [F3].",
+    "O ajuste fiscal terá que envolver tanto arrecadação quanto gastos sociais [F15]."
+   ],
+   "termos": [
+    {
+     "termo": "Ibovespa",
+     "explicacao": "Índice que mede o desempenho das ações das maiores empresas da bolsa de valores brasileira."
+    },
+    {
+     "termo": "ajuste fiscal",
+     "explicacao": "Medidas tomadas pelo governo para controlar o déficit público, geralmente envolvendo cortes de gastos ou aumento de impostos."
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "A Bolsa de valores caiu após a reeleição de Lula, refletindo mudanças nas expectativas do mercado.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Poder360",
+    "destacou": [
+     "A Bolsa brasileira caiu após a reeleição de Lula.",
+     "O Ibovespa caiu 0,51%."
+    ],
+    "deixou_de_lado": [
+     "A vitória de Lula causou uma forte reversão das expectativas no mercado financeiro. (Gazeta do Povo (República))",
+     "O autor se opõe a qualquer iniciativa de ajuste fiscal. (Brasil de Fato)",
+     "A vitória de Lula é considerada uma vitória para a esquerda e para a população brasileira. (Brasil de Fato)"
+    ]
+   },
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "A vitória de Lula causou uma forte reversão das expectativas no mercado financeiro.",
+     "O Ibovespa registrou uma forte queda após a confirmação da vitória de Lula."
+    ],
+    "deixou_de_lado": [
+     "O autor se opõe a qualquer iniciativa de ajuste fiscal. (Brasil de Fato)",
+     "O autor acredita que a luta política no país alcançou um novo patamar. (Brasil de Fato)",
+     "A derrota de Lula foi considerada uma derrota estratégica para o imperialismo. (Brasil de Fato)"
+    ]
+   },
+   {
+    "fonte": "Brasil de Fato",
+    "destacou": [
+     "O autor se opõe a qualquer iniciativa de ajuste fiscal.",
+     "A vitória de Lula é considerada uma vitória para a esquerda e para a população brasileira."
+    ],
+    "deixou_de_lado": [
+     "A Bolsa brasileira caiu após a reeleição de Lula. (Poder360)",
+     "O Ibovespa caiu 0,51%. (Poder360)",
+     "O Ibovespa registrou uma forte queda após a confirmação da vitória de Lula. (Gazeta do Povo (República))"
+    ]
+   },
+   {
+    "fonte": "InfoMoney",
+    "destacou": [
+     "O objetivo do governo Lula 4 é replicar o sucesso econômico do governo Lula 1.",
+     "A vitória do PT não implica necessariamente em continuidade da política econômica anterior."
+    ],
+    "deixou_de_lado": [
+     "A Bolsa brasileira caiu após a reeleição de Lula. (Poder360)",
+     "O Ibovespa caiu 0,51%. (Poder360)",
+     "O Ibovespa registrou uma forte queda após a confirmação da vitória de Lula. (Gazeta do Povo (República))"
+    ]
+   },
+   {
+    "fonte": "Folha de S.Paulo",
+    "destacou": [
+     "Lula herda um cenário fiscal mais desafiador do que o de 2003.",
+     "O ajuste fiscal terá que envolver tanto arrecadação quanto gastos sociais."
+    ],
+    "deixou_de_lado": [
+     "A Bolsa brasileira caiu após a reeleição de Lula. (Poder360)",
+     "O Ibovespa caiu 0,51%. (Poder360)",
+     "A vitória de Lula causou uma forte reversão das expectativas no mercado financeiro. (Gazeta do Povo (República))"
+    ]
+   }
+  ]
+ },
+ "trump-bannon-eleicao": {
+  "medidas": {
+   "segundos": 53.4,
+   "pico_ram_ollama_mb": 5244
+  },
+  "fatos": [
+   {
+    "fato": "Donald Trump afirmou que as eleições brasileiras pareceram fraudadas sem apresentar provas.",
+    "citacao": "\"Para mim, pareceu terrível. Não tomei partido [na eleição], mas pareceu mais uma eleição fraudada. As eleições precisam ser incontestáveis. E aquilo [a prorrogação da votação] me pareceu muito ruim\", declarou Trump a jornalistas.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Celso Amorim afirmou que Trump está mal informado sobre as eleições brasileiras.",
+    "citacao": "\"Ele [Trump] está mal informado. Declaração contraditória, depois diz que gosta do Lula. Quem tentou fraudar a eleição foi a Meta, obstruindo e restringindo as nossas colocações. Só se ele está se referindo à Meta\", disse Amorim em entrevista ao portal g1.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "A campanha de Lula acusa a Meta de suposta interferência nas eleições, mas a plataforma negou ter atuado para influenciar o pleito.",
+    "citacao": "A campanha do presidente Luiz Inácio Lula da Silva (PT), que foi reeleito neste domingo (25), acusa a Meta de suposta interferência no alcance de publicações para favorecer seu adversário, o senador Flávio Bolsonaro (PL-SP). A plataforma admitiu que falhas pontuais afetaram os perfis do petista, mas negou ter atuado para influenciar as eleições.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Alckmin rebateu as críticas de Trump sobre a eleição brasileira.",
+    "citacao": "O vice-presidente reeleito, Geraldo Alckmin (PSB), classificou como “totalmente equivocada” a declaração do presidente dos Estados Unidos, Donald Trump, que questionou a legitimidade das eleições brasileiras.",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Alckmin defendeu a urna eletrônica e a segurança jurídica do sistema eleitoral brasileiro.",
+    "citacao": "Aliás, o Brasil é um exemplo para o mundo, de urna eletrônica, de segurança jurídica.",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Trump criticou a prorrogação do horário de votação no segundo turno das eleições brasileiras.",
+    "citacao": "Trump questionou horário de votação\nMais cedo, Trump criticou o processo eleitoral brasileiro e classificou como “muito estranha” a decisão de estender o horário de votação no segundo turno, realizado no domingo (25).",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Trump declarou que as eleições brasileiras pareceram fraudadas.",
+    "citacao": "\"Eu não tomei partido, mas pareceu mais uma eleição fraudada\"",
+    "fonte": "BBC News Brasil"
+   },
+   {
+    "fato": "Trump afirmou que as eleições precisam ser incontestáveis e que isso lhe pareceu muito ruim.",
+    "citacao": "\"As eleições precisam ser incontestáveis, e isso me pareceu muito ruim\"",
+    "fonte": "BBC News Brasil"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "Trump disse que não estaria governando o Brasil, mas que gostava do Lula e se dava bem com ele.",
+    "citacao": "\"Eu não estou governando o Brasil. Estou governando os Estados Unidos. Eu gosto do Lula. Me dou muito bem com ele\"",
+    "motivo": "citação não é literal",
+    "fonte": "BBC News Brasil"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "Trump criticou as eleições brasileiras, mas Celso Amorim disse que ele está mal informado.",
+   "o_que_aconteceu": [
+    "Trump afirmou que as eleições brasileiras pareceram fraudadas [F1,F7,F8]",
+    "Celso Amorim afirmou que Trump está mal informado sobre as eleições brasileiras [F2]"
+   ],
+   "por_que_importa": [],
+   "termos": [
+    {
+     "termo": "fraudadas",
+     "explicacao": "referindo-se a alegações de irregularidades ou manipulação nas eleições"
+    },
+    {
+     "termo": "mal informado",
+     "explicacao": "sugere que Trump não tem conhecimento adequado sobre o sistema eleitoral brasileiro"
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "Trump criticou as eleições brasileiras, mas Celso Amorim disse que ele está mal informado.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "Donald Trump afirmou que as eleições brasileiras pareceram fraudadas sem apresentar provas.",
+     "Celso Amorim afirmou que Trump está mal informado sobre as eleições brasileiras."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "Brasil de Fato",
+    "destacou": [
+     "Alckmin rebateu as críticas de Trump sobre a eleição brasileira.",
+     "Alckmin defendeu a urna eletrônica e a segurança jurídica do sistema eleitoral brasileiro."
+    ],
+    "deixou_de_lado": [
+     "A campanha de Lula acusa a Meta de suposta interferência nas eleições, mas a plataforma negou ter atuado para influenciar o pleito. (Gazeta do Povo (República))"
+    ]
+   },
+   {
+    "fonte": "BBC News Brasil",
+    "destacou": [
+     "Trump declarou que as eleições brasileiras pareceram fraudadas.",
+     "Trump afirmou que as eleições precisam ser incontestáveis e que isso lhe pareceu muito ruim."
+    ],
+    "deixou_de_lado": [
+     "A campanha de Lula acusa a Meta de suposta interferência nas eleições, mas a plataforma negou ter atuado para influenciar o pleito. (Gazeta do Povo (República))",
+     "Alckmin defendeu a urna eletrônica e a segurança jurídica do sistema eleitoral brasileiro. (Brasil de Fato)"
+    ]
+   }
+  ]
+ },
+ "alcolumbre": {
+  "medidas": {
+   "segundos": 89.6,
+   "pico_ram_ollama_mb": 5042
+  },
+  "fatos": [
+   {
+    "fato": "A permanência de Alcolumbre contribui para a estabilidade institucional.",
+    "citacao": "A experiência de Davi Alcolumbre na condução do Senado Federal e do Congresso Nacional, especialmente em momentos de grandes desafios políticos, reafirma sua capacidade de promover o diálogo, construir consensos e preservar a independência do Parlamento e a harmonia entre os Poderes",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "Alcolumbre terá apoio de 12 dos 81 senadores para permanecer no comando da Casa Alta.",
+    "citacao": "Somando as bancadas dos 2 partidos na nova composição de 2027, Alcolumbre terá apoio de 12 dos 81 senadores. O senador amapaense precisa de 41 votos favoráveis para permanecer no comanda da Casa Alta.",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "Os presidentes dos partidos União Brasil e PP anunciaram apoio à reeleição de Davi Alcolumbre.",
+    "citacao": "Os presidentes dos partidos União Brasil e PP, Antônio Rueda e Ciro Nogueira, anunciaram nesta terça-feira (27) o apoio à reeleição do atual presidente do Senado, Davi Alcolumbre (União-AP), na próxima legislatura da Casa a partir de fevereiro do ano que vem.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "A aliança entre União Progressista e Flávio Bolsonaro foi quebrada após a derrota nas urnas.",
+    "citacao": "Flávio era apoiado pela federação União Progressista no segundo turno da eleição presidencial, mas perdeu a aliança em meio à derrota nas urnas e após ser revelado que deixou o Brasil mais cedo rumo aos Estados Unidos.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Alcolumbre tem experiência em conduzir o Senado Federal e o Congresso Nacional.",
+    "citacao": "A experiência de Davi Alcolumbre na condução do Senado Federal e do Congresso Nacional, especialmente em momentos de grandes desafios políticos, reafirma sua capacidade de promover o diálogo, construir consensos e preservar a independência do Parlamento e a harmonia entre os Poderes",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Alcolumbre tem resistido a pedidos de impeachment de Moraes.",
+    "citacao": "Ao longo deste ano, Alcolumbre barrou pedidos de impedimento protocolados pela oposição contra Moraes, por suposta perseguição a parlamentares da direita e ao ex-presidente Jair Bolsonaro (PL), o que despertou um forte discurso que elegeu vários senadores na eleição deste ano.",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "A federação União Brasil e PP anunciou apoio à reeleição de Davi Alcolumbre para a presidência do Senado.",
+    "citacao": "A federação formada por União Brasil e PP anunciou, nesta terça-feira (27), apoio à reeleição de Davi Alcolumbre (União-AP) à presidência do Senado.",
+    "fonte": "G1"
+   },
+   {
+    "fato": "A eleição para a presidência do Senado será realizada em fevereiro de 2027.",
+    "citacao": "A eleição no Congresso será em fevereiro de 2027.",
+    "fonte": "G1"
+   },
+   {
+    "fato": "A federação União Brasil e PP terá 12 senadores a partir do ano que vem, sendo 6 de cada legenda.",
+    "citacao": "Juntos, os dois partidos terão 12 senadores a partir do ano que vem, sendo 6 de cada legenda.",
+    "fonte": "G1"
+   },
+   {
+    "fato": "Otto Alencar (PSD-BA) manifestou apoio à reeleição de Alcolumbre.",
+    "citacao": "\"Eu tive a oportunidade de exercer o meu voto favorável à sua Presidência e posso exercê-lo de novo pelo trabalho, pela sua perseverança, pela sua presença no Senado Federal discutindo as matérias\", afirmou Otto Alencar.",
+    "fonte": "G1"
+   },
+   {
+    "fato": "União Brasil e PP apoiam a reeleição de Davi Alcolumbre para presidente do Senado.",
+    "citacao": "O presidente do Senado, Davi Alcolumbre (União Brasil-AP), recebeu nesta terça (27) o apoio formal de União Brasil e PP à reeleição para o comando da Casa, num movimento para esvaziar a candidatura da senadora Tereza Cristina (PP-MS).",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "A votação para a reeleição de Alcolumbre é individual e secreta.",
+    "citacao": "A votação é individual e secreta.",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "Tereza Cristina (PP-MS) pretende manter a candidatura à presidência do Senado.",
+    "citacao": "Além de Tereza, que pretende manter a candidatura, há senadores como Guilherme Derrite (SP), eleito com apoio da direita e publicamente contrário à reeleição do presidente do Senado, e dr Hiran (RR), que representa um estado onde o bolsonarismo é muito forte.",
+    "fonte": "Folha de S.Paulo"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "A Federação União Progressista, formada pelo União Brasil e pelo PP, declarou apoio à reeleição de Davi Alcolumbre.",
+    "citacao": "A Federação União Progressista, formada pelo União Brasil e pelo PP (Progressistas), declarou nesta 3ª fev. (27.out.2026) apoio à recondução do senador Davi Alcolumbre (União Brasil-AP) à Presidência do Senado e ao Congresso Nacional.",
+    "motivo": "citação não é literal",
+    "fonte": "Poder360"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "Alcolumbre terá apoio de 12 senadores para ser reeleito presidente do Senado em 2027.",
+   "o_que_aconteceu": [
+    "Alcolumbre terá apoio de 12 dos 81 senadores para permanecer no comando da Casa Alta [F2].",
+    "A federação União Brasil e PP anunciaram apoio à reeleição de Davi Alcolumbre para a presidência do Senado [F7].",
+    "A eleição para a presidência do Senado será realizada em fevereiro de 2027 [F8].",
+    "Tereza Cristina (PP-MS) pretende manter a candidatura à presidência do Senado [F13]."
+   ],
+   "por_que_importa": [
+    "A permanência de Alcolumbre contribui para a estabilidade institucional [F1].",
+    "Alcolumbre tem experiência em conduzir o Senado Federal e o Congresso Nacional [F5]"
+   ],
+   "termos": [
+    {
+     "termo": "reeleição",
+     "explicacao": "processo de ser eleito novamente para um cargo que já ocupou"
+    },
+    {
+     "termo": "federação",
+     "explicacao": "aliança entre partidos políticos para eleger um candidato comum"
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "Alcolumbre terá apoio de 12 senadores para ser reeleito presidente do Senado em 2027.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Poder360",
+    "destacou": [
+     "A permanência de Alcolumbre contribui para a estabilidade institucional.",
+     "Alcolumbre terá apoio de 12 dos 81 senadores para permanecer no comando da Casa Alta."
+    ],
+    "deixou_de_lado": [
+     "A aliança entre União Progressista e Flávio Bolsonaro foi quebrada após a derrota nas urnas. (Gazeta do Povo (República))",
+     "Alcolumbre tem resistido a pedidos de impeachment de Moraes. (Gazeta do Povo (República))",
+     "Tereza Cristina (PP-MS) pretende manter a candidatura à presidência do Senado. (Folha de S.Paulo)"
+    ]
+   },
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "Os presidentes dos partidos União Brasil e PP anunciaram apoio à reeleição de Davi Alcolumbre.",
+     "A aliança entre União Progressista e Flávio Bolsonaro foi quebrada após a derrota nas urnas."
+    ],
+    "deixou_de_lado": [
+     "A permanência de Alcolumbre contribui para a estabilidade institucional. (Poder360)",
+     "Tereza Cristina (PP-MS) pretende manter a candidatura à presidência do Senado. (Folha de S.Paulo)"
+    ]
+   },
+   {
+    "fonte": "G1",
+    "destacou": [
+     "A federação União Brasil e PP anunciou apoio à reeleição de Davi Alcolumbre para a presidência do Senado.",
+     "A eleição para a presidência do Senado será realizada em fevereiro de 2027."
+    ],
+    "deixou_de_lado": [
+     "A aliança entre União Progressista e Flávio Bolsonaro foi quebrada após a derrota nas urnas. (Gazeta do Povo (República))",
+     "Alcolumbre tem resistido a pedidos de impeachment de Moraes. (Gazeta do Povo (República))"
+    ]
+   },
+   {
+    "fonte": "Folha de S.Paulo",
+    "destacou": [
+     "União Brasil e PP apoiam a reeleição de Davi Alcolumbre para presidente do Senado.",
+     "A votação para a reeleição de Alcolumbre é individual e secreta."
+    ],
+    "deixou_de_lado": []
+   }
+  ]
+ },
+ "enem": {
+  "medidas": {
+   "segundos": 42.2,
+   "pico_ram_ollama_mb": 5088
+  },
+  "fatos": [
+   {
+    "fato": "As provas do Enem 2026 serão aplicadas nos dias 8 e 15 de novembro.",
+    "citacao": "Os participantes do Exame Nacional do Ensino Médio (Enem) 2026 já podem conferir os locais onde farão as prova nos domingos 8 e 15 de novembro.",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "Os candidatos podem conferir os locais de prova no Cartão de Confirmação de Inscrição do Enem.",
+    "citacao": "Os participantes do Exame Nacional do Ensino Médio (Enem) 2026 já podem conferir os locais onde farão a prova nos domingos, 8 e 15 de novembro.",
+    "fonte": "Brasil de Fato"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "O Inep disponibilizou o Cartão de Confirmação de Inscrição do Enem 2026.",
+    "citacao": "O Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) disponibilizou, nesta terça-feira (27), o Cartão de Confirmação de Inscrição do Enem com a informação.",
+    "motivo": "número do fato fora da citação",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "O Enem 2026 terá dois dias de provas, com cinco horas e 30 minutos cada.",
+    "citacao": "Dois dias de provas\nAs provas serão aplicadas em dois domingos de novembro, nos dias 8 e 15, no turno da tarde, nas 27 unidades da federação.",
+    "motivo": "número do fato fora da citação",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "As provas do Enem 2026 serão aplicadas em dois domingos consecutivos, nos dias 8 e 15 de novembro.",
+    "citacao": "As provas serão aplicadas em dois domingos de novembro, nos dias 8 e 15, no turno da tarde, nas 27 unidades da federação.",
+    "motivo": "número do fato fora da citação",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "O Enem 2026 avaliará competências e habilidades esperadas no fim do ensino médio, além de certificar a conclusão do ensino médio para candidatos a partir dos 18 anos.",
+    "citacao": "Desde a edição de 2025, o Enem também voltou a certificar a conclusão do ensino médio para os candidatos a partir dos 18 anos. Pela primeira vez, o Enem também terá como objetivo avaliar o domínio das competências e habilidades esperadas no fim do ensino médio, integrando o Sistema de Avaliação da Educação Básica (Saeb).",
+    "motivo": "número do fato fora da citação",
+    "fonte": "Brasil de Fato"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "As provas do Enem 2026 serão realizadas nos dias 8 e 15 de novembro e os candidatos podem verificar os locais de prova.",
+   "o_que_aconteceu": [
+    "As provas do Enem 2026 serão aplicadas nos dias 8 e 15 de novembro [F1].",
+    "Os candidatos podem conferir os locais de prova no Cartão de Confirmação de Inscrição do Enem [F2]."
+   ],
+   "por_que_importa": [],
+   "termos": [
+    {
+     "termo": "Enem",
+     "explicacao": "Exame Nacional do Ensino Médio, um teste importante para estudantes no Brasil."
+    },
+    {
+     "termo": "Cartão de Confirmação de Inscrição",
+     "explicacao": "Documento fornecido aos candidatos que contém informações sobre a data, local e horário das provas."
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "As provas do Enem 2026 serão realizadas nos dias 8 e 15 de novembro e os candidatos podem verificar os locais de prova.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Agência Brasil",
+    "destacou": [
+     "As provas do Enem 2026 serão aplicadas nos dias 8 e 15 de novembro."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "Brasil de Fato",
+    "destacou": [
+     "Os candidatos podem conferir os locais de prova no Cartão de Confirmação de Inscrição do Enem."
+    ],
+    "deixou_de_lado": []
+   }
+  ]
+ }
+}

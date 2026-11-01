@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claro — revisão</title>
+<style>
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --ink: #1f2430; --muted: #5d6572; --line: #e6e0d6;
+  --brand: #2a5d8f; --brand-ink: #ffffff; --brand-soft: #e4eef8;
+  --ok: #2e7d4f; --ok-soft: #e3f3ea; --bad: #b3372f; --bad-soft: #fbe7e5; --warn-bg: #fff4d6; --warn-ink: #6b5200;
+  --radius: 16px; --shadow: 0 1px 2px rgba(31,36,48,.06), 0 4px 14px rgba(31,36,48,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181e; --surface: #1e232c; --ink: #eef0f4; --muted: #a2a9b6; --line: #2f3643;
+    --brand: #7fb2e8; --brand-ink: #10202f; --brand-soft: #22344a;
+    --ok: #6cc592; --ok-soft: #1d3326; --bad: #f0877e; --bad-soft: #3b2220; --warn-bg: #3a3218; --warn-ink: #f0d98a; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+a { color: var(--brand); }
+.banner { background: var(--warn-bg); color: var(--warn-ink); font-size: 14px; padding: 8px 16px; text-align: center; }
+header.top { max-width: 1200px; margin: 0 auto; padding: 14px 20px 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: -.5px; }
+.logo span { color: var(--brand); }
+.progress { color: var(--muted); font-size: 15px; flex: 1; }
+.tools { display: flex; gap: 8px; }
+.btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 999px; padding: 8px 18px; font-weight: 700; min-height: 40px; }
+.btn.ghost { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
+.btn[disabled] { opacity: .4; cursor: not-allowed; }
+main { max-width: 1200px; margin: 0 auto; padding: 8px 20px 80px; display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+nav.lista { position: sticky; top: 8px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 800px) { nav.lista { position: static; } }
+.story-btn { text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+.story-btn[aria-current="true"] { border-color: var(--brand); background: var(--brand-soft); }
+.story-btn .t { font-weight: 700; line-height: 1.3; display: block; }
+.story-btn .m { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 9px; background: var(--line); color: var(--ink); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); } .tag.bad { background: var(--bad-soft); color: var(--bad); } .tag.warn { background: var(--warn-bg); color: var(--warn-ink); }
+h1 { font-size: 24px; line-height: 1.25; margin: 4px 0 6px; letter-spacing: -.3px; }
+.sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.item.aprovado { border-left-color: var(--ok); } .item.removido { border-left-color: var(--bad); opacity: .65; }
+.item .top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.item .campo { font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--brand); margin-right: 4px; }
+.item p.txt { font-size: 18px; margin: 4px 0 10px; }
+.item.removido p.txt { text-decoration: line-through; }
+textarea { width: 100%; min-height: 84px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--brand); border-radius: 12px; background: var(--bg); color: var(--ink); }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.acoes button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 16px; min-height: 38px; font-weight: 600; }
+.acoes button.on.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.acoes button.on.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 600; }
+.fato { border-top: 1px dashed var(--line); padding: 8px 0; font-size: 14px; }
+.fato .quem { color: var(--muted); }
+blockquote { margin: 6px 0 2px; padding: 6px 12px; border-left: 3px solid var(--brand); background: var(--brand-soft); border-radius: 0 8px 8px 0; font-size: 14px; }
+.check { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.rodape { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 18px 0; box-shadow: var(--shadow); }
+.rodape h2, .box h2 { font-size: 16px; margin: 0 0 6px; }
+.box { margin: 18px 0; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.box.alerta { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+.box ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
+.box li { margin-bottom: 8px; } .box .why { color: var(--muted); font-size: 13px; }
+.box.alerta .why { color: inherit; opacity: .85; }
+.hint { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="banner">Rascunhos escritos por um modelo local (qwen2.5:7b). <b>Nada vai para o ar sem a sua aprovação.</b> Sua revisão fica salva neste navegador.</div>
+<header class="top">
+  <div class="logo">Claro<span>.</span> revisão</div>
+  <div class="progress" id="progresso"></div>
+  <div class="tools"><button class="btn ghost" id="limpar">Limpar revisão</button><button class="btn" id="exportar">Exportar publicadas</button></div>
+</header>
+<main><nav class="lista" id="lista" aria-label="Histórias do dia"></nav><section id="detalhe"></section></main>
+<script>
+const DADOS = __DADOS__;
+const CHAVE = "claro-revisao-v1";
+let estado = {}; try { estado = JSON.parse(localStorage.getItem(CHAVE) || "{}"); } catch (e) {}
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {} };
+let atual = DADOS[0].id;
+
+function h(tag, attrs, ...filhos) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, ""); else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const f of filhos.flat()) if (f != null && f !== false) el.append(f.nodeType ? f : document.createTextNode(f));
+  return el;
+}
+function est(hist) {
+  const e = estado[hist.id] || (estado[hist.id] = { itens: {}, decisao: null });
+  hist.itens.forEach((it, i) => { const c = e.itens[i]; if (!c || c.orig !== it.texto) e.itens[i] = { orig: it.texto, estado: "pendente", texto: it.texto }; });
+  return e;
+}
+function resumo(hist) {
+  const e = est(hist), v = Object.values(e.itens);
+  return { pend: v.filter(x => x.estado === "pendente").length, apr: v.filter(x => x.estado === "aprovado").length, rem: v.filter(x => x.estado === "removido").length, decisao: e.decisao };
+}
+function pronto(hist) { const r = resumo(hist); return r.pend === 0 && r.apr > 0; }
+
+function desenhar() {
+  const feitas = DADOS.filter(d => est(d).decisao).length;
+  document.getElementById("progresso").textContent = `${feitas} de ${DADOS.length} histórias com decisão`;
+  const lista = document.getElementById("lista"); lista.replaceChildren(
+    ...DADOS.map(d => {
+      const r = resumo(d);
+      const tagDec = r.decisao ? h("span", { class: "tag " + (r.decisao === "publicar" ? "ok" : r.decisao === "descartar" ? "bad" : "warn") }, { publicar: "publicar", segurar: "segurar", descartar: "descartar" }[r.decisao]) : null;
+      return h("button", { class: "story-btn", "aria-current": d.id === atual, onclick: () => { atual = d.id; desenhar(); scrollTo(0, 0); } },
+        h("span", { class: "t" }, d.titulo),
+        h("span", { class: "m" }, `${d.materias.length} matérias`, r.pend ? `${r.pend} a revisar` : "tudo revisado",
+          d.revisao_humana_necessaria ? h("span", { class: "tag warn" }, "verificador achou problemas") : null, tagDec));
+    }));
+  desenharHistoria(DADOS.find(d => d.id === atual));
+}
+
+function cartaoItem(hist, i) {
+  const it = hist.itens[i], c = est(hist).itens[i];
+  const mudar = (s) => { c.estado = c.estado === s ? "pendente" : s; salvar(); desenhar(); };
+  const evid = it.fatos.map(n => hist.fatos[n - 1]).filter(Boolean);
+  const corpo = c.editando
+    ? h("div", {}, h("textarea", { id: "ta" + i }, c.texto),
+        h("div", { class: "acoes", style: "margin-top:8px" },
+          h("button", { class: "on ok", onclick: () => { c.texto = document.getElementById("ta" + i).value.trim() || it.texto; c.editando = false; if (c.estado === "pendente") c.estado = "aprovado"; salvar(); desenhar(); } }, "Salvar e aprovar"),
+          h("button", { onclick: () => { c.editando = false; desenhar(); } }, "Cancelar")))
+    : h("p", { class: "txt" }, c.texto, c.texto !== it.texto ? h("span", { class: "tag", style: "margin-left:8px" }, "editado") : null);
+  return h("article", { class: "item " + c.estado },
+    h("div", { class: "top" }, h("span", { class: "campo" }, it.campo), ...it.avisos.map(a => h("span", { class: "tag warn", title: a }, "⚠ " + a))),
+    corpo,
+    c.editando ? null : h("div", { class: "acoes" },
+      h("button", { class: "ok" + (c.estado === "aprovado" ? " on" : ""), "aria-pressed": c.estado === "aprovado", onclick: () => mudar("aprovado") }, "✓ Aprovar"),
+      h("button", { onclick: () => { c.editando = true; desenhar(); document.getElementById("ta" + i).focus(); } }, "✎ Editar"),
+      h("button", { class: "bad" + (c.estado === "removido" ? " on" : ""), "aria-pressed": c.estado === "removido", onclick: () => mudar("removido") }, "✕ Remover")),
+    evid.length || it.campo === "Glossário" ? h("details", { open: it.avisos.length > 0 && c.estado === "pendente" },
+      h("summary", {}, evid.length ? `Evidência: ${evid.length} ${evid.length === 1 ? "fato" : "fatos"} nas matérias` : "Sem fonte nas matérias"),
+      evid.map(f => h("div", { class: "fato" },
+        h("div", {}, h("b", {}, f.fonte), ` · publicada ${f.publicada}`, f.quando ? ` · “${f.quando}”` : "", " ",
+          f.url ? h("a", { href: f.url, target: "_blank", rel: "noopener" }, "abrir matéria ↗") : null),
+        h("div", { class: "quem" }, f.quem ? `Quem diz: ${f.quem}` : "Afirmado pelo próprio veículo"),
+        h("div", {}, "Fato extraído: ", f.fato), h("blockquote", {}, f.citacao))),
+      h("div", { class: "check" }, "Confira: o que foi dito, por quem, quando, e se ressalvas como “teria” foram mantidas.")) : null);
+}
+
+function desenharHistoria(hist) {
+  const r = resumo(hist), e = est(hist), det = document.getElementById("detalhe");
+  const decidir = (d) => { e.decisao = e.decisao === d ? null : d; salvar(); desenhar(); };
+  det.replaceChildren(
+    h("h1", {}, hist.titulo),
+    h("div", { class: "sub" }, `${r.apr} aprovados · ${r.rem} removidos · ${r.pend} a revisar`),
+    ...hist.itens.map((_, i) => cartaoItem(hist, i)),
+    hist.descartados.length ? h("div", { class: "box alerta" },
+      h("h2", {}, `O verificador descartou ${hist.descartados.length} ${hist.descartados.length === 1 ? "fato" : "fatos"} desta história`),
+      h("div", { class: "why" }, "O rascunho acima não os usa. Veja se falta algo importante (um número, um dia, um nome) — se faltar, segure a história."),
+      h("ul", {}, hist.descartados.map(x => h("li", {}, h("b", {}, x.fonte), `: ${x.fato}`, h("div", { class: "why" }, `“${x.citacao}” — motivo: ${x.motivo}`))))) : null,
+    h("div", { class: "box" }, h("h2", {}, "Matérias usadas"),
+      h("ul", {}, hist.materias.map(m => h("li", {}, h("b", {}, m.fonte), ": ", h("a", { href: m.url, target: "_blank", rel: "noopener" }, m.titulo))))),
+    h("div", { class: "rodape" }, h("h2", {}, "Decisão para esta história"),
+      h("div", { class: "acoes" },
+        h("button", { class: "ok" + (e.decisao === "publicar" ? " on" : ""), disabled: !pronto(hist) && e.decisao !== "publicar", onclick: () => decidir("publicar") }, "Publicar"),
+        h("button", { class: e.decisao === "segurar" ? "on ok" : "", onclick: () => decidir("segurar") }, "Segurar para depois"),
+        h("button", { class: "bad" + (e.decisao === "descartar" ? " on" : ""), onclick: () => decidir("descartar") }, "Descartar história")),
+      h("p", { class: "hint" }, pronto(hist) ? "Tudo revisado: pode publicar." : r.apr === 0 && r.pend === 0 ? "Aprove ao menos um item para poder publicar." : `Faltam ${r.pend} itens a revisar para poder publicar.`)));
+}
+
+document.getElementById("exportar").addEventListener("click", () => {
+  const saida = DADOS.filter(d => est(d).decisao === "publicar").map(d => ({
+    titulo: d.titulo, materias: d.materias,
+    itens: d.itens.map((it, i) => ({ campo: it.campo, texto: est(d).itens[i].texto, estado: est(d).itens[i].estado })).filter(x => x.estado === "aprovado").map(({ campo, texto }) => ({ campo, texto }))
+  }));
+  const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(saida, null, 1)], { type: "application/json" })), download: "publicadas.json" });
+  a.click(); URL.revokeObjectURL(a.href);
+});
+let confirmaLimpar = false;
+document.getElementById("limpar").addEventListener("click", ev => {
+  if (!confirmaLimpar) { confirmaLimpar = true; ev.target.textContent = "Clique de novo para apagar"; setTimeout(() => { confirmaLimpar = false; ev.target.textContent = "Limpar revisão"; }, 3000); return; }
+  estado = {}; salvar(); confirmaLimpar = false; ev.target.textContent = "Limpar revisão"; desenhar();
+});
+desenhar();
+</script>
+</body>
+</html>

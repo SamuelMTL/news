@@ -1,0 +1,858 @@
+{
+ "flavio-eua": {
+  "medidas": {
+   "segundos": 119.1,
+   "pico_ram_ollama_mb": 5283
+  },
+  "tentativas": 2,
+  "fatos": [
+   {
+    "fato": "Simón Levy afirmou que Flávio Bolsonaro chegou aos EUA.",
+    "citacao": "\"Como relatei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos\"",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 16:26",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "Marco Rubio teria liderado a operação de Flávio Bolsonaro para os EUA.",
+    "citacao": "\"O cérebro por trás dessa operação é o Secretário de Estado dos EUA Marco Rubio\"",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 16:26",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "A Agência Reuters confirmou a informação sobre a possível fuga de Flávio Bolsonaro.",
+    "citacao": "A possível fuga de Flávio, menos de 48 horas após perder as eleições presidenciais, também foi confirmada pela agência de notícias Reuters",
+    "quem_afirma": "Agência Reuters",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 16:26",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "Flávio Bolsonaro não entregou seus passaportes à Polícia Federal.",
+    "citacao": "A decisão está em segredo de justiça e foi tornada pública pelo senador em suas redes sociais. A ordem judicial faz parte do processo em que Flávio e o advogado Willer Tomaz são investigados no STF por lavagem de dinheiro. Por causa do descumprimento, os passaportes do parlamentar foram cancelados diretamente pela PF.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 16:26",
+    "fonte": "Agência Brasil"
+   },
+   {
+    "fato": "O empresário Simón Levy afirmou que Marco Rubio teria articulado a fuga de Flávio Bolsonaro para os EUA.",
+    "citacao": "O empresário mexicano Simón Levy, aliado do presidente dos EUA Donald Trump, afirmou nesta terça-feira 27 que o secretário de Estado norte-americano, Marco Rubio, teria articulado a fuga do candidato derrotado Flávio Bolsonaro (PL) do Brasil.",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira 27",
+    "publicada": "27/10 16:58",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "Flávio Bolsonaro chegou aos Estados Unidos de acordo com Simón Levy.",
+    "citacao": "Como relatei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos.",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira 27",
+    "publicada": "27/10 16:58",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "O secretário de Estado dos EUA, Marco Rubio, é considerado o principal responsável pela fuga de Flávio Bolsonaro.",
+    "citacao": "O cérebro por trás dessa operação é o Secretário de Estado dos EUA Marco Rubio.",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira 27",
+    "publicada": "27/10 16:58",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "Flávio Bolsonaro está liderando a oposição contra Lula dos Estados Unidos.",
+    "citacao": "Dos Estados Unidos, livre e seguro, Flávio liderará a oposição contra Lula",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira 27",
+    "publicada": "27/10 16:58",
+    "fonte": "CartaCapital"
+   },
+   {
+    "fato": "Flávio Bolsonaro chegou aos Estados Unidos.",
+    "citacao": "\"Como informei há algumas horas, Flávio Bolsonaro chegou em segurança aos Estados Unidos. O mentor por trás desta operação é o secretário de Estado dos EUA, Marco Rubio.\"",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 18:40",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Marco Rubio teria arquitetado a operação de proteção de Flávio Bolsonaro.",
+    "citacao": "\"O mentor por trás desta operação é o secretário de Estado dos EUA, Marco Rubio.\"",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 18:40",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Flávio Bolsonaro deixou o Brasil rumo aos Estados Unidos, dois dias após a derrota para Lula.",
+    "citacao": "“Posso confirmar que Flávio Bolsonaro não está mais no Brasil e está a caminho dos Estados Unidos. Uma operação de proteção dos EUA está em andamento para garantir a sua segurança”",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 18:40",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Flávio Bolsonaro teria viajado primeiramente à Argentina.",
+    "citacao": "Ele teria viajado primeiramente à Argentina, governada pelo aliado Javier Milei, cuja gestão, no entanto, disse que não tem registro da entrada do parlamentar no país e que não recebeu um pedido de asilo.",
+    "quem_afirma": "",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 18:40",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Flávio Bolsonaro chegou aos Estados Unidos.",
+    "citacao": "\"Como informei horas atrás, Flávio Bolsonaro chegou em segurança aos Estados Unidos\"",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira, 27",
+    "publicada": "27/10 19:59",
+    "fonte": "Revista Oeste"
+   },
+   {
+    "fato": "Marco Rubio teria sido responsável pela operação de trazer Flávio Bolsonaro aos EUA.",
+    "citacao": "\"O responsável pela articulação dessa operação é o secretário de Estado dos EUA, Marco Rubio\"",
+    "quem_afirma": "Simón Levy",
+    "quando": "nesta terça-feira, 27",
+    "publicada": "27/10 19:59",
+    "fonte": "Revista Oeste"
+   },
+   {
+    "fato": "Alexandre de Moraes, do STF, determinou a apreensão de passaportes e proibição de saída de Flávio do Brasil.",
+    "citacao": "O senador deixou o Brasil depois de o ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), determinar a apreensão de seus passaportes e proibi-lo de sair do território brasileiro.",
+    "quem_afirma": "",
+    "quando": "nesta terça-feira, 27",
+    "publicada": "27/10 19:59",
+    "fonte": "Revista Oeste"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "Flávio Bolsonaro deixou o Brasil em uma aeronave de pequeno porte com matrícula da Argentina.",
+    "citacao": "Flávio teria deixado o Brasil em uma aeronave de pequeno porte com matrícula da Argentina e, por isso, não teria registro de navegabilidade no espaço aéreo brasilero da Agência Nacional de Aviação Civil (Anac).",
+    "quem_afirma": "",
+    "quando": "nesta terça-feira, 27",
+    "motivo": "perdeu ressalva/atribuição (teria)",
+    "fonte": "Revista Oeste"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "Flávio Bolsonaro chegou aos EUA e Marco Rubio teria liderado a operação, segundo Simón Levy, Simón Levy, Agência Reuters, CartaCapital e Gazeta do Povo (República).",
+   "o_que_aconteceu": [
+    "Flávio Bolsonaro chegou aos EUA, segundo Simón Levy, Simón Levy, Agência Reuters, CartaCapital e Gazeta do Povo (República).",
+    "Marco Rubio teria liderado a operação de trazer Flávio Bolsonaro para os EUA, segundo Simón Levy, Simón Levy, CartaCapital e Revista Oeste."
+   ],
+   "por_que_importa": [
+    "A informação sobre a possível fuga de Flávio Bolsonaro para os EUA é relevante para entender suas ações após a derrota eleitoral, segundo Simón Levy, Simón Levy, CartaCapital e Gazeta do Povo (República)."
+   ],
+   "termos": [
+    {
+     "termo": "fuga",
+     "explicacao": "saída rápida e secreta de alguém de um país, geralmente para evitar prisão ou perseguição."
+    },
+    {
+     "termo": "operação",
+     "explicacao": "ação planejada e coordenada para alcançar um objetivo, neste caso, a saída de Flávio Bolsonaro para os EUA."
+    },
+    {
+     "termo": "Marco Rubio",
+     "explicacao": "político americano que, segundo as fontes, teria liderado a operação de trazer Flávio Bolsonaro para os EUA."
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "Flávio Bolsonaro chegou aos EUA e Marco Rubio teria liderado a operação, segundo Simón Levy, Simón Levy, Agência Reuters, CartaCapital e Gazeta do Povo (República).",
+    "motivo": "sem citação de fato válida"
+   },
+   {
+    "campo": "o_que_aconteceu",
+    "frase": "Flávio Bolsonaro chegou aos EUA, segundo Simón Levy, Simón Levy, Agência Reuters, CartaCapital e Gazeta do Povo (República).",
+    "motivo": "sem citação de fato válida"
+   },
+   {
+    "campo": "o_que_aconteceu",
+    "frase": "Marco Rubio teria liderado a operação de trazer Flávio Bolsonaro para os EUA, segundo Simón Levy, Simón Levy, CartaCapital e Revista Oeste.",
+    "motivo": "sem citação de fato válida"
+   },
+   {
+    "campo": "por_que_importa",
+    "frase": "A informação sobre a possível fuga de Flávio Bolsonaro para os EUA é relevante para entender suas ações após a derrota eleitoral, segundo Simón Levy, Simón Levy, CartaCapital e Gazeta do Povo (República).",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Agência Brasil",
+    "destacou": [
+     "Simón Levy afirmou que Flávio Bolsonaro chegou aos EUA.",
+     "Marco Rubio teria liderado a operação de Flávio Bolsonaro para os EUA."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "CartaCapital",
+    "destacou": [
+     "O empresário Simón Levy afirmou que Marco Rubio teria articulado a fuga de Flávio Bolsonaro para os EUA.",
+     "Flávio Bolsonaro chegou aos Estados Unidos de acordo com Simón Levy."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "Flávio Bolsonaro chegou aos Estados Unidos.",
+     "Marco Rubio teria arquitetado a operação de proteção de Flávio Bolsonaro."
+    ],
+    "deixou_de_lado": [
+     "Alexandre de Moraes, do STF, determinou a apreensão de passaportes e proibição de saída de Flávio do Brasil. (Revista Oeste)"
+    ]
+   },
+   {
+    "fonte": "Revista Oeste",
+    "destacou": [
+     "Flávio Bolsonaro chegou aos Estados Unidos.",
+     "Marco Rubio teria sido responsável pela operação de trazer Flávio Bolsonaro aos EUA."
+    ],
+    "deixou_de_lado": []
+   }
+  ]
+ },
+ "mercado-reeleicao": {
+  "medidas": {
+   "segundos": 110.3,
+   "pico_ram_ollama_mb": 5389
+  },
+  "tentativas": 2,
+  "fatos": [
+   {
+    "fato": "A Bolsa brasileira caiu novamente após a reeleição de Lula.",
+    "citacao": "A Bolsa brasileira voltou a operar em queda nesta 3ª feira depois de ensaiar uma recuperação na abertura.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 20:26",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "O Ibovespa caiu 0,51%.",
+    "citacao": "O Ibovespa, principal índice da B3, caiu 0,51%, aos 175.710,05 pontos.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 20:26",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "O mercado financeiro passou de um cenário de otimismo para um estado de alerta após a vitória de Lula.",
+    "citacao": "A virada de Luiz Inácio Lula da Silva (PT) nas eleições presidenciais caiu como um balde de água fria no mercado financeiro, que passou de um cenário de otimismo para um estado de alerta em menos de 24 horas.",
+    "quem_afirma": "",
+    "quando": "segunda-feira (26)",
+    "publicada": "27/10 15:05",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "O Brasil não precisa de um novo ajuste fiscal.",
+    "citacao": "A pauta da moda voltou a ser a necessidade de um ajuste fiscal.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 14:28",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Lula venceu as eleições e essa vitória tem grande impacto no país e no mundo.",
+    "citacao": "A vitória de Lula é épica e tem enorme alcance na vida do país e no mundo.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 14:28",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "A esquerda e o centro precisam construir uma aliança patriótica em defesa do Brasil e das conquistas sociais.",
+    "citacao": "Esquerda e centro terão como tarefa imediata deixar de lado suas diferenças e construir uma aliança patriótica em defesa do Brasil e das conquistas sociais.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 14:28",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "O objetivo do Lula 4 é ser Lula 1.",
+    "citacao": "\"O objetivo do Lula 4 é ser Lula 1. Não precisa inventar nada\".",
+    "quem_afirma": "Silvia Matos",
+    "quando": "",
+    "publicada": "27/10 19:12",
+    "fonte": "InfoMoney"
+   },
+   {
+    "fato": "A vitória do PT não é uma vitória endossando a política econômica do PT.",
+    "citacao": "\"Metade da população faz uma avaliação muito ruim da economia\".",
+    "quem_afirma": "Silvia Matos",
+    "quando": "",
+    "publicada": "27/10 19:12",
+    "fonte": "InfoMoney"
+   },
+   {
+    "fato": "Lula terá de implementar ajustes nos gastos sociais.",
+    "citacao": "Mas isso não bastará, e Lula terá de suar a camisa na sua nova vertente digital para convencer a sociedade de que ajustes nos gastos sociais também serão necessários.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 17:00",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "O ajuste fiscal terá que passar pelo social.",
+    "citacao": "Mas o grande problema é que parte importante do ajuste terá que passar pelo social, não tem escapatória.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 17:00",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "O governo anulou o superávit efetivo de R$ 18,6 bilhões previsto no Orçamento de 2027.",
+    "citacao": "Com os desajustes de poucas semanas, o governo anula o superávit efetivo de R$ 18,6 bilhões previsto no Orçamento de 2027 e consome quase todo o resultado esperado da meta.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 17:00",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "A meta primária de 0,5% do PIB já era inatingível antes dos desajustes recentes.",
+    "citacao": "A meta primária de 0,5% do PIB, ou R$ 73,2 bilhões, já era inatingível antes disso.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 17:00",
+    "fonte": "Folha de S.Paulo"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "O dólar comercial fechou em queda de 0,97%.",
+    "citacao": "O dólar comercial fechou em queda de 0,97%, a R$ 5,350, nesta 3ª fev (27.out).",
+    "quem_afirma": "Poder360",
+    "quando": "nesta 3ª fev (27.out)",
+    "motivo": "citação não é literal",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "As empresas listadas na B3 perderam R$ 734 bilhões em valor de mercado na véspera.",
+    "citacao": "Na 2ª fev (26.out), as empresas listadas na B3 perderam R$ 734 bilhões em valor de mercado.",
+    "quem_afirma": "Poder360",
+    "quando": "na 2ª fev (26.out)",
+    "motivo": "citação não é literal",
+    "fonte": "Poder360"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "A Bolsa brasileira caiu após a reeleição de Lula [F1,F2]",
+   "o_que_aconteceu": [
+    "A Bolsa brasileira caiu 0,51% após a reeleição de Lula [F1,F2]",
+    "O Ibovespa, que faz parte da Bolsa, também teve uma queda [F2]"
+   ],
+   "por_que_importa": [],
+   "termos": []
+  },
+  "problemas": [
+   {
+    "campo": "o_que_aconteceu",
+    "frase": "O Ibovespa, que faz parte da Bolsa, também teve uma queda [F2]",
+    "motivo": "palavras que não estão nos fatos citados: ['tambem']"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Poder360",
+    "destacou": [
+     "A Bolsa brasileira caiu novamente após a reeleição de Lula.",
+     "O Ibovespa caiu 0,51%."
+    ],
+    "deixou_de_lado": [
+     "O mercado financeiro passou de um cenário de otimismo para um estado de alerta após a vitória de Lula. (Gazeta do Povo (República))",
+     "Lula venceu as eleições e essa vitória tem grande impacto no país e no mundo. (Brasil de Fato)",
+     "A esquerda e o centro precisam construir uma aliança patriótica em defesa do Brasil e das conquistas sociais. (Brasil de Fato)"
+    ]
+   },
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "O mercado financeiro passou de um cenário de otimismo para um estado de alerta após a vitória de Lula."
+    ],
+    "deixou_de_lado": [
+     "Lula venceu as eleições e essa vitória tem grande impacto no país e no mundo. (Brasil de Fato)",
+     "A esquerda e o centro precisam construir uma aliança patriótica em defesa do Brasil e das conquistas sociais. (Brasil de Fato)",
+     "O objetivo do Lula 4 é ser Lula 1. (InfoMoney)"
+    ]
+   },
+   {
+    "fonte": "Brasil de Fato",
+    "destacou": [
+     "O Brasil não precisa de um novo ajuste fiscal.",
+     "Lula venceu as eleições e essa vitória tem grande impacto no país e no mundo."
+    ],
+    "deixou_de_lado": [
+     "A Bolsa brasileira caiu novamente após a reeleição de Lula. (Poder360)",
+     "O Ibovespa caiu 0,51%. (Poder360)",
+     "O objetivo do Lula 4 é ser Lula 1. (InfoMoney)"
+    ]
+   },
+   {
+    "fonte": "InfoMoney",
+    "destacou": [
+     "O objetivo do Lula 4 é ser Lula 1.",
+     "A vitória do PT não é uma vitória endossando a política econômica do PT."
+    ],
+    "deixou_de_lado": [
+     "A Bolsa brasileira caiu novamente após a reeleição de Lula. (Poder360)",
+     "O Ibovespa caiu 0,51%. (Poder360)",
+     "Lula venceu as eleições e essa vitória tem grande impacto no país e no mundo. (Brasil de Fato)"
+    ]
+   },
+   {
+    "fonte": "Folha de S.Paulo",
+    "destacou": [
+     "Lula terá de implementar ajustes nos gastos sociais.",
+     "O ajuste fiscal terá que passar pelo social."
+    ],
+    "deixou_de_lado": [
+     "A Bolsa brasileira caiu novamente após a reeleição de Lula. (Poder360)",
+     "O Ibovespa caiu 0,51%. (Poder360)",
+     "O mercado financeiro passou de um cenário de otimismo para um estado de alerta após a vitória de Lula. (Gazeta do Povo (República))"
+    ]
+   }
+  ]
+ },
+ "trump-bannon-eleicao": {
+  "medidas": {
+   "segundos": 105.7,
+   "pico_ram_ollama_mb": 5188
+  },
+  "tentativas": 2,
+  "fatos": [
+   {
+    "fato": "Donald Trump afirmou que as eleições brasileiras pareceram fraudadas.",
+    "citacao": "\"Para mim, pareceu terrível. Não tomei partido [na eleição], mas pareceu mais uma eleição fraudada. As eleições precisam ser incontestáveis. E aquilo [a prorrogação da votação] me pareceu muito ruim\"",
+    "quem_afirma": "Trump",
+    "quando": "nesta segunda-feira (26)",
+    "publicada": "26/10 23:31",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Celso Amorim disse que Trump está mal informado sobre as eleições brasileiras.",
+    "citacao": "\"Ele [Trump] está mal informado. Declaração contraditória, depois diz que gosta do Lula\"",
+    "quem_afirma": "Amorim",
+    "quando": "nesta segunda-feira (26)",
+    "publicada": "26/10 23:31",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Alckmin rebateu as críticas de Trump sobre a legitimidade das eleições brasileiras.",
+    "citacao": "\"Primeiro, não se interfere na política de outro país. Essa é uma regra basilar. Segundo, não tem nenhum referencial para dizer isso. Aliás, o Brasil é um exemplo para o mundo, de urna eletrônica, de segurança jurídica. Democracia é assim. Você ganha eleição, você perde a eleição, é o povo que decide\"",
+    "quem_afirma": "Alckmin",
+    "quando": "segunda-feira (26)",
+    "publicada": "27/10 11:46",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Trump criticou o horário estendido de votação no segundo turno das eleições brasileiras.",
+    "citacao": "Trump criticou o processo eleitoral brasileiro e classificou como “muito estranha” a decisão de estender o horário de votação no segundo turno, realizado no domingo (25).",
+    "quem_afirma": "",
+    "quando": "domingo (25)",
+    "publicada": "27/10 11:46",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Alckmin afirmou que o Brasil é um exemplo de urna eletrônica e segurança jurídica.",
+    "citacao": "\"Aliás, o Brasil é um exemplo para o mundo, de urna eletrônica, de segurança jurídica. Democracia é assim. Você ganha eleição, você perde a eleição, é o povo que decide\"",
+    "quem_afirma": "Alckmin",
+    "quando": "segunda-feira (26)",
+    "publicada": "27/10 11:46",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Lula venceu as eleições presidenciais com 51,79% dos votos válidos.",
+    "citacao": "Lula venceu a disputa presidencial com 51,79% dos votos válidos, contra 48,21% de Flávio Bolsonaro.",
+    "quem_afirma": "",
+    "quando": "segunda-feira (26)",
+    "publicada": "27/10 11:46",
+    "fonte": "Brasil de Fato"
+   },
+   {
+    "fato": "Trump afirmou que a eleição brasileira parecia ter sido fraudada.",
+    "citacao": "\"Eu não tomei partido, mas pareceu mais uma eleição fraudada\"",
+    "quem_afirma": "Trump",
+    "quando": "nesta segunda-feira (26/10)",
+    "publicada": "26/10 20:42",
+    "fonte": "BBC News Brasil"
+   },
+   {
+    "fato": "Trump disse que as eleições precisam ser incontestáveis e que isso lhe pareceu muito ruim.",
+    "citacao": "\"As eleições precisam ser incontestáveis, e isso me pareceu muito ruim\"",
+    "quem_afirma": "Trump",
+    "quando": "nesta segunda-feira (26/10)",
+    "publicada": "26/10 20:42",
+    "fonte": "BBC News Brasil"
+   },
+   {
+    "fato": "Flávio Bolsonaro, senador e filho do ex-presidente, recusou-se a reconhecer a derrota e alegou que a decisão do ministro Zanin mudou as regras do jogo.",
+    "citacao": "\"Derrotado nas eleições, o senador Flávio Bolsonaro (PL) recusou-se a reconhecer a derrota na domingo, alegando que a decisão do ministro Cristiano Zanin, do Supremo Tribunal Federal (STF), de adiar em duas horas o fim da eleição mudou 'as regras do jogo'.\"",
+    "quem_afirma": "",
+    "quando": "nesta segunda-feira (26/10)",
+    "publicada": "26/10 20:42",
+    "fonte": "BBC News Brasil"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "A campanha de Lula acusa a Meta de ter interferido nas eleições.",
+    "citacao": "A campanha do presidente Luiz Inácio Lula da Silva (PT), que foi reeleito neste domingo (25), acusa a Meta de suposta interferência no alcance de publicações para favorecer seu adversário, o senador Flávio Bolsonaro (PL-SP).",
+    "quem_afirma": "vazia",
+    "quando": "nesta segunda-feira (26)",
+    "motivo": "quem_afirma não aparece na matéria",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "O STF prorrogou o horário de votação em todo o país por duas horas.",
+    "citacao": "O ministro do Supremo Tribunal Federal (STF) Cristiano Zanin ordenou que as seções eleitorais ficassem abertas até às 19h em todo o país, duas horas a mais do que o previsto.",
+    "quem_afirma": "vazia",
+    "quando": "nesta segunda-feira (26)",
+    "motivo": "quem_afirma não aparece na matéria",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Um diplomata brasileiro disse que espera que não haja mudanças significativas na relação entre os dois países.",
+    "citacao": "segundo ele, o tom de Trump ao comentar o assunto indicaria que o presidente americano não deverá tomar nenhuma ação a respeito, pelo menos no curto prazo.",
+    "quem_afirma": "",
+    "quando": "nesta segunda-feira (26/10)",
+    "motivo": "perdeu ressalva/atribuição (segundo)",
+    "fonte": "BBC News Brasil"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "Trump criticou as eleições brasileiras, mas Alckmin rebateu.",
+   "o_que_aconteceu": [
+    "Nesta segunda-feira (26), Trump afirmou que as eleições brasileiras pareceram fraudadas [F1,F7,F8].",
+    "Alckmin rebateu as críticas de Trump sobre a legitimidade das eleições brasileiras [F3,F6].",
+    "Flávio Bolsonaro, senador e filho do ex-presidente, recusou-se a reconhecer a derrota [F9]."
+   ],
+   "por_que_importa": [],
+   "termos": [
+    {
+     "termo": "fraudadas",
+     "explicacao": "referindo-se a alegações de irregularidades nas eleições"
+    },
+    {
+     "termo": "rebater",
+     "explicacao": "responder ou negar uma afirmação"
+    },
+    {
+     "termo": "legitimidade",
+     "explicacao": "validade e legalidade das eleições"
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "Trump criticou as eleições brasileiras, mas Alckmin rebateu.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "Donald Trump afirmou que as eleições brasileiras pareceram fraudadas.",
+     "Celso Amorim disse que Trump está mal informado sobre as eleições brasileiras."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "Brasil de Fato",
+    "destacou": [
+     "Alckmin rebateu as críticas de Trump sobre a legitimidade das eleições brasileiras.",
+     "Trump criticou o horário estendido de votação no segundo turno das eleições brasileiras."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "BBC News Brasil",
+    "destacou": [
+     "Trump afirmou que a eleição brasileira parecia ter sido fraudada.",
+     "Trump disse que as eleições precisam ser incontestáveis e que isso lhe pareceu muito ruim."
+    ],
+    "deixou_de_lado": []
+   }
+  ]
+ },
+ "alcolumbre": {
+  "medidas": {
+   "segundos": 149.2,
+   "pico_ram_ollama_mb": 4926
+  },
+  "tentativas": 2,
+  "fatos": [
+   {
+    "fato": "A Federação União Progressista declarou apoio à reeleição de Davi Alcolumbre.",
+    "citacao": "A Federação União Progressista, formada pelo União Brasil e pelo PP (Progressistas), declarou nesta 3ª feira (27.out.2026) apoio à recondução do senador Davi Alcolumbre (União Brasil-AP) à Presidência do Senado e ao Congresso Nacional.",
+    "quem_afirma": "Federação União Progressista",
+    "quando": "nesta 3ª feira (27.out.2026)",
+    "publicada": "27/10 20:04",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "A Federação União Progressista afirma que a permanência de Alcolumbre contribui para a estabilidade institucional.",
+    "citacao": "A Federação União Progressista afirmou que a permanência de Alcolumbre no comando do Senado contribui para a estabilidade institucional.",
+    "quem_afirma": "Federação União Progressista",
+    "quando": "",
+    "publicada": "27/10 20:04",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "A Federação União Progressista destaca a experiência de Alcolumbre em promover diálogo e construir consensos.",
+    "citacao": "\"A experiência de Davi Alcolumbre na condução do Senado Federal e do Congresso Nacional, especialmente em momentos de grandes desafios políticos, reafirma sua capacidade de promover o diálogo, construir consensos e preservar a independência do Parlamento e a harmonia entre os Poderes\", declarou a federação.",
+    "quem_afirma": "Federação União Progressista",
+    "quando": "",
+    "publicada": "27/10 20:04",
+    "fonte": "Poder360"
+   },
+   {
+    "fato": "União Brasil e PP declararam apoio à reeleição de Davi Alcolumbre.",
+    "citacao": "\"A experiência de Davi Alcolumbre na condução do Senado Federal e do Congresso Nacional, especialmente em momentos de grandes desafios políticos, reafirma sua capacidade de promover o diálogo, construir consensos e preservar a independência do Parlamento e a harmonia entre os Poderes\"",
+    "quem_afirma": "Antônio Rueda e Ciro Nogueira",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 19:47",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Alcolumbre já havia barrado pedidos de impeachment de Moraes.",
+    "citacao": "Ao longo deste ano, Alcolumbre barrou pedidos de impedimento protocolados pela oposição contra Moraes, por suposta perseguição a parlamentares da direita e ao ex-presidente Jair Bolsonaro (PL), o que despertou um forte discurso que elegeu vários senadores na eleição deste ano.",
+    "quem_afirma": "",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 19:47",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "PP elegeu seis senadores e União Brasil cinco na eleição deste ano.",
+    "citacao": "Na eleição deste ano, o PP elegeu seis senadores e cinco para o União Brasil.",
+    "quem_afirma": "",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 19:47",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Federação União-PP anuncia apoio a reeleição de Alcolumbre para a presidência do Senado.",
+    "citacao": "A federação formada por União Brasil e PP anunciou, nesta terça-feira (27), apoio à reeleição de Davi Alcolumbre (União-AP) à presidência do Senado.",
+    "quem_afirma": "",
+    "quando": "nesta terça-feira (27)",
+    "publicada": "27/10 19:55",
+    "fonte": "G1"
+   },
+   {
+    "fato": "Alcolumbre já vinha articulando sua continuidade no comando do Senado.",
+    "citacao": "Alcolumbre já vinha articulando sua continuidade no comando do Senado independentemente de quem fosse o presidente da República a partir de 2027.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 19:55",
+    "fonte": "G1"
+   },
+   {
+    "fato": "A eleição no Congresso será em fevereiro de 2027.",
+    "citacao": "A eleição no Congresso será em fevereiro de 2027.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 19:55",
+    "fonte": "G1"
+   },
+   {
+    "fato": "União Brasil e PP apoiam a reeleição de Davi Alcolumbre para presidente do Senado.",
+    "citacao": "O presidente do Senado, Davi Alcolumbre (União Brasil-AP), recebeu nesta terça (27) o apoio formal de União Brasil e PP à reeleição para o comando da Casa, num movimento para esvaziar a candidatura da senadora Tereza Cristina (PP-MS).",
+    "quem_afirma": "",
+    "quando": "nesta terça (27)",
+    "publicada": "27/10 16:52",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "A oposição está dividida entre duas candidaturas: Tereza Cristina e Rogério Marinho.",
+    "citacao": "A oposição está dividida entre duas candidaturas: de Tereza e do senador Rogério Marinho (PL-RN), que coordenou a campanha de Flávio Bolsonaro à Presidência.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 16:52",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "Alcolumbre procurou os presidentes do PP e do União Brasil para construir a candidatura.",
+    "citacao": "Alcolumbre procurou os presidentes do PP, senador Ciro Nogueira (PI), e do União Brasil, Antônio Rueda, para construir a candidatura desde a vitória do presidente Lula (PT).",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 16:52",
+    "fonte": "Folha de S.Paulo"
+   },
+   {
+    "fato": "Tereza Cristina fez campanha para Flávio Bolsonaro e se enfraqueceu no centrão como alternativa.",
+    "citacao": "Tereza Cristina fez campanha para Flávio Bolsonaro e, por isso, se enfraqueceu no centrão como alternativa.",
+    "quem_afirma": "",
+    "quando": "",
+    "publicada": "27/10 16:52",
+    "fonte": "Folha de S.Paulo"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "Flávio Bolsonaro perdeu a eleição presidencial para Lula.",
+    "citacao": "Flávio era apoiado pela federação União Progressista no segundo turno da eleição presidencial, mas perdeu a aliança em meio à derrota nas urnas e após ser revelado que deixou o Brasil mais cedo rumo aos Estados Unidos.",
+    "quem_afirma": "",
+    "quando": "",
+    "motivo": "perdeu ressalva/atribuição (segundo)",
+    "fonte": "Gazeta do Povo (República)"
+   },
+   {
+    "fato": "Alcolumbre teria tido apoio de Eduardo Braga (AM) e Otto Alencar (PSD-BA) durante a sessão que aprovou o fim da escala 6x1.",
+    "citacao": "\"Eu tive a oportunidade de exercer o meu voto favorável à sua Presidência e posso exercê-lo de novo pelo trabalho, pela sua perseverança, pela sua presença no Senado Federal discutindo as matérias\", afirmou Otto Alencar.",
+    "quem_afirma": "G1",
+    "quando": "",
+    "motivo": "número do fato fora da citação",
+    "fonte": "G1"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "Federação União Progressista declarou apoio à reeleição de Davi Alcolumbre [F1,F7]",
+   "o_que_aconteceu": [
+    "Federação União Progressista declarou apoio à reeleição de Davi Alcolumbre [F1,F7]",
+    "Alcolumbre procurou os presidentes do PP e do União Brasil para construir a candidatura [F12]"
+   ],
+   "por_que_importa": [],
+   "termos": [
+    {
+     "termo": "Federação União Progressista",
+     "explicacao": "Organização política que declarou apoio a Davi Alcolumbre."
+    },
+    {
+     "termo": "reeleição",
+     "explicacao": "Processo de concorrer novamente a um cargo eletivo."
+    }
+   ]
+  },
+  "problemas": [],
+  "por_fonte": [
+   {
+    "fonte": "Poder360",
+    "destacou": [
+     "A Federação União Progressista declarou apoio à reeleição de Davi Alcolumbre.",
+     "A Federação União Progressista afirma que a permanência de Alcolumbre contribui para a estabilidade institucional."
+    ],
+    "deixou_de_lado": [
+     "Alcolumbre já havia barrado pedidos de impeachment de Moraes. (Gazeta do Povo (República))",
+     "A eleição no Congresso será em fevereiro de 2027. (G1)",
+     "A oposição está dividida entre duas candidaturas: Tereza Cristina e Rogério Marinho. (Folha de S.Paulo)"
+    ]
+   },
+   {
+    "fonte": "Gazeta do Povo (República)",
+    "destacou": [
+     "União Brasil e PP declararam apoio à reeleição de Davi Alcolumbre.",
+     "Alcolumbre já havia barrado pedidos de impeachment de Moraes."
+    ],
+    "deixou_de_lado": [
+     "Alcolumbre já vinha articulando sua continuidade no comando do Senado. (G1)",
+     "Tereza Cristina fez campanha para Flávio Bolsonaro e se enfraqueceu no centrão como alternativa. (Folha de S.Paulo)"
+    ]
+   },
+   {
+    "fonte": "G1",
+    "destacou": [
+     "Federação União-PP anuncia apoio a reeleição de Alcolumbre para a presidência do Senado.",
+     "Alcolumbre já vinha articulando sua continuidade no comando do Senado."
+    ],
+    "deixou_de_lado": [
+     "Alcolumbre já havia barrado pedidos de impeachment de Moraes. (Gazeta do Povo (República))",
+     "Tereza Cristina fez campanha para Flávio Bolsonaro e se enfraqueceu no centrão como alternativa. (Folha de S.Paulo)"
+    ]
+   },
+   {
+    "fonte": "Folha de S.Paulo",
+    "destacou": [
+     "União Brasil e PP apoiam a reeleição de Davi Alcolumbre para presidente do Senado.",
+     "A oposição está dividida entre duas candidaturas: Tereza Cristina e Rogério Marinho."
+    ],
+    "deixou_de_lado": [
+     "A eleição no Congresso será em fevereiro de 2027. (G1)"
+    ]
+   }
+  ]
+ },
+ "enem": {
+  "medidas": {
+   "segundos": 58.6,
+   "pico_ram_ollama_mb": 5178
+  },
+  "tentativas": 2,
+  "fatos": [
+   {
+    "fato": "O Enem 2026 terá dois dias de provas, com cinco horas e 30 minutos cada.",
+    "citacao": "O primeiro dia do Enem terá duração de cinco horas e 30 minutos.",
+    "quem_afirma": "Inep",
+    "quando": "",
+    "publicada": "27/10 13:41",
+    "fonte": "Agência Brasil"
+   }
+  ],
+  "rejeitados": [
+   {
+    "fato": "O Enem 2026 é considerado a principal forma de entrada na educação superior no Brasil.",
+    "citacao": "O Enem é considerado a principal forma de entrada na educação superior no Brasil, por meio de programas federais como o Sistema de Seleção Unificada (Sisu), o Programa Universidade para Todos (Prouni) e o Fundo de Financiamento Estudantil (Fies).",
+    "quem_afirma": "MEC",
+    "quando": "",
+    "motivo": "número do fato fora da citação",
+    "fonte": "Brasil de Fato"
+   }
+  ],
+  "saida": {
+   "em_uma_frase": "O Enem 2026 terá dois dias de provas, com cinco horas e 30 minutos cada [F1].",
+   "o_que_aconteceu": [
+    "O Enem 2026 terá dois dias de provas.",
+    "Cada dia de prova terá cinco horas e 30 minutos."
+   ],
+   "por_que_importa": [],
+   "termos": [
+    {
+     "termo": "Enem",
+     "explicacao": "Exame Nacional do Ensino Médio, um teste usado para avaliar o conhecimento de estudantes no Brasil."
+    },
+    {
+     "termo": "provas",
+     "explicacao": "Exercícios ou questões que os estudantes precisam resolver durante o exame."
+    }
+   ]
+  },
+  "problemas": [
+   {
+    "campo": "em_uma_frase",
+    "frase": "O Enem 2026 terá dois dias de provas, com cinco horas e 30 minutos cada [F1].",
+    "motivo": "perdeu a atribuição a Inep"
+   },
+   {
+    "campo": "o_que_aconteceu",
+    "frase": "O Enem 2026 terá dois dias de provas.",
+    "motivo": "sem citação de fato válida"
+   },
+   {
+    "campo": "o_que_aconteceu",
+    "frase": "Cada dia de prova terá cinco horas e 30 minutos.",
+    "motivo": "sem citação de fato válida"
+   }
+  ],
+  "por_fonte": [
+   {
+    "fonte": "Agência Brasil",
+    "destacou": [
+     "O Enem 2026 terá dois dias de provas, com cinco horas e 30 minutos cada."
+    ],
+    "deixou_de_lado": []
+   },
+   {
+    "fonte": "Brasil de Fato",
+    "destacou": [],
+    "deixou_de_lado": []
+   }
+  ]
+ }
+}
